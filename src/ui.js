@@ -13,11 +13,22 @@ const store = {
 };
 const K = k => PACK.id + "." + k;      // 저장 키: 팩마다 따로 보관
 const ro = w => { const c = String(w).charCodeAt(String(w).length - 1), j = c >= 0xac00 && c <= 0xd7a3 ? (c - 0xac00) % 28 : 0; return w + (j === 0 || j === 8 ? "로" : "으로"); };
-const TYPE_LABEL = { mc: "객관식", ox: "OX", sa: "단답형" };
+const TYPE_LABEL = { mc: "객관식", ox: "OX", sa: "단답형", blank: "괄호 넣기", essay: "서술형" };
 const fmtTime = s => { s = Math.max(0, Math.round(s)); return String(Math.floor(s / 60)).padStart(2, "0") + ":" + String(s % 60).padStart(2, "0"); };
 const pill = (t, c) => el("span", { class: "pill " + (c || "") }, t);
-const ansText = (q, v) => v === null || v === undefined || v === "" ? "미응답" : q.type === "sa" ? String(v) : (v + 1) + "번 " + q.opts[v].t;
-const rightText = q => q.type === "sa" ? q.ansText : (q.ans + 1) + "번 " + q.opts[q.ans].t;
+const ansText = (q, v) => v === null || v === undefined || v === "" ? "미응답" : isText(q) ? String(v) : (v + 1) + "번 " + q.opts[v].t;
+const rightText = q => q.type === "essay" ? q.answer : isText(q) ? q.ansText : (q.ans + 1) + "번 " + q.opts[q.ans].t;
+// 서술형 채점 내역: 핵심 키워드마다 들어갔는지(✓/✗)
+function kwBox(q, val) {
+  const r = checkEssay(q, val);
+  return el("div", { class: "kw" }, el("span", {}, "핵심 키워드 " + r.n + " / " + q.points.length + " (정답 기준 " + q.need + "개)"), q.points.map((p, i) => pill((r.hit[i] ? "✓ " : "✗ ") + p[0], r.hit[i] ? "hit" : "miss")));
+}
+// 정답·내 답·해설 줄 (서술형은 모범답안과 키워드 채점 내역)
+function answerLines(q, val, ok) {
+  if (q.type === "essay") return [kwBox(q, val), el("p", { class: "model" }, "모범답안: " + q.answer), el("p", { class: "model" }, "내 답: " + ansText(q, val))].concat(q.exp ? [el("p", { class: "exp" }, "해설: " + q.exp)] : []);
+  return [el("p", {}, "정답: " + rightText(q)), !ok && isText(q) ? el("p", {}, "내 답: " + ansText(q, val)) : "", el("p", { class: "exp" }, "해설: " + q.exp)];
+}
+const OK_LABEL = q => q.type === "essay" ? "내용상 맞게 썼으면 정답으로 처리" : "표현만 다른 정답이면 정답으로 처리";
 function chips(host, items, cur, on) {
   const h = typeof host === "string" ? $(host) : host; h.textContent = "";
   items.forEach(([v, t]) => h.append(el("button", { type: "button", class: "chip" + (v === cur ? " on" : ""), "aria-pressed": v === cur ? "true" : "false", onclick: () => on(v) }, t)));
@@ -48,8 +59,10 @@ function qCard(q, st, onPick) {
   box.append(el("div", { class: "q-meta" }, pill(SEC_NAME[q.sec]), pill(TYPE_LABEL[q.type]), st.tag ? pill(st.tag, "hot") : ""));
   box.append(el("p", { class: "q-text" }, (st.no ? st.no + ". " : "") + q.q));
   if (q.ctx) box.append(el("div", { class: "q-ctx" }, q.ctx));
-  if (q.type === "sa") {
-    const inp = el("input", { type: "text", id: st.reveal ? null : "sa-input", "aria-label": "단답형 답", class: "sa-in", autocomplete: "off", placeholder: st.reveal ? "미응답" : "답을 입력하세요", value: st.val || "", disabled: st.reveal });
+  if (isText(q)) {
+    const es = q.type === "essay";
+    const inp = es ? el("textarea", { id: st.reveal ? null : "sa-input", "aria-label": "서술형 답", class: "sa-in", placeholder: st.reveal ? "미응답" : "핵심 개념을 넣어 문장으로 쓰세요", value: st.val || "", disabled: st.reveal })
+      : el("input", { type: "text", id: st.reveal ? null : "sa-input", "aria-label": TYPE_LABEL[q.type] + " 답", class: "sa-in", autocomplete: "off", placeholder: st.reveal ? "미응답" : "답을 입력하세요", value: st.val || "", disabled: st.reveal });
     // 한글 입력기 대응: 글자를 조합하는 중에는 화면을 다시 그리지 않고, 조합이 끝난 뒤 한 번만 처리한다
     let composing = false, pending = false;
     const submit = () => {
@@ -62,14 +75,14 @@ function qCard(q, st, onPick) {
     const ask = () => { if (composing) { pending = true; setTimeout(() => { if (pending) submit(); }, 300); } else submit(); };
     inp.addEventListener("compositionstart", () => { composing = true; });
     inp.addEventListener("compositionend", () => { composing = false; if (st.live) onPick(inp.value); if (pending) setTimeout(() => { if (pending) submit(); }, 0); });
-    inp.addEventListener("keydown", e => {
+    if (!es) inp.addEventListener("keydown", e => {
       if (e.key !== "Enter" && e.code !== "Enter" && e.code !== "NumpadEnter") return;
       e.preventDefault();
       if (e.isComposing) composing = true;
       ask();
     });
-    if (st.live) { inp.addEventListener("input", () => onPick(inp.value)); box.append(el("div", { class: "sa" }, inp), el("p", { class: "small" }, "입력한 답은 바로 저장됩니다. Enter를 누르면 다음 문제로 넘어갑니다.")); }
-    else box.append(el("form", { class: "sa", onsubmit: e => { e.preventDefault(); ask(); } }, inp, el("button", { class: "btn primary", type: "submit", disabled: st.reveal }, "답 제출")));
+    if (st.live) { inp.addEventListener("input", () => onPick(inp.value)); box.append(el("div", { class: "sa" + (es ? " es" : "") }, inp), el("p", { class: "small" }, es ? "입력한 답은 바로 저장됩니다. 핵심 키워드가 기준 개수 이상 들어 있으면 정답으로 채점합니다." : "입력한 답은 바로 저장됩니다. Enter를 누르면 다음 문제로 넘어갑니다.")); }
+    else box.append(el("form", { class: "sa" + (es ? " es" : ""), onsubmit: e => { e.preventDefault(); ask(); } }, inp, el("button", { class: "btn primary", type: "submit", disabled: st.reveal }, "답 제출")));
   } else {
     const list = el("div", { class: "opts" + (q.type === "ox" ? " two" : "") });
     q.opts.forEach((o, i) => {
@@ -89,8 +102,7 @@ function qCard(q, st, onPick) {
 function feedback(q, val, ok, extra) {
   return el("div", { class: "fb " + (ok ? "ok" : "bad"), role: "status" },
     el("strong", {}, ok ? "정답입니다" : "오답입니다"),
-    el("p", {}, "정답: " + rightText(q)), !ok && q.type === "sa" ? el("p", {}, "내 답: " + ansText(q, val)) : "",
-    el("p", { class: "exp" }, "해설: " + q.exp), extra || "");
+    answerLines(q, val, ok), extra || "");
 }
 
 // 답을 낸 직후의 중복 Enter(한글 입력기가 Enter를 두 번 보내는 경우)로 다음 문제로 건너뛰지 않게 잠깐 잠근다
@@ -133,15 +145,16 @@ function pDraw() {
   if (P.done) {
     let extra = "";
     if (P.okNow && P.fromNote) extra = el("p", { class: "small" }, "오답노트에서 지웠습니다.");
-    if (!P.okNow) extra = el("p", { class: "small" }, "오답노트에 담았습니다. ", q.type === "sa" ? el("button", { class: "link", type: "button", onclick: () => { P.okNow = true; P.ok++; P.streak = 1; ungrade(q, P.fromNote); removeNote(noteId(q)); pDraw(); } }, "표현만 다른 정답이면 정답으로 처리") : "");
+    if (!P.okNow) extra = el("p", { class: "small" }, "오답노트에 담았습니다. ", isText(q) ? el("button", { class: "link", type: "button", onclick: () => { P.okNow = true; P.ok++; P.streak = 1; ungrade(q, P.fromNote); removeNote(noteId(q)); pDraw(); } }, OK_LABEL(q)) : "");
     host.append(feedback(q, P.val, P.okNow, extra));
     const nb = el("button", { class: "btn primary", type: "button", id: "p-next", onclick: () => { if (!locked()) pNext(); } }, "다음 문제 (Enter)");
     host.append(el("div", { class: "row end" }, nb)); nb.focus();
-  } else if (q.type === "sa") { const i = $("#sa-input"); if (i) i.focus(); }
+  } else if (isText(q)) { const i = $("#sa-input"); if (i) i.focus(); }
 }
 function pFilters() {
   chips("#p-sec", [[0, "전체"]].concat(SECS.map(s => [s, secShort(s)])), P.tp ? -1 : P.sec, v => { P.sec = v; P.tp = 0; pFilters(); pNext(); });
-  chips("#p-type", [["all", "전체"], ["mc", "객관식"], ["ox", "OX"], ["sa", "단답형"]], P.type, v => { P.type = v; pFilters(); pNext(); });
+  const c0 = can(0);
+  chips("#p-type", [["all", "전체"], ["mc", "객관식"], ["ox", "OX"], ["sa", "단답형"]].concat(c0.blank ? [["blank", "괄호 넣기"]] : [], c0.essay ? [["essay", "서술형"]] : []), P.type, v => { P.type = v; pFilters(); pNext(); });
   const f = $("#p-focus"); f.textContent = ""; f.hidden = !P.tp;
   if (P.tp) f.append(pill("집중 연습", "hot"), el("b", {}, TOPICS[P.tp].name), el("button", { class: "link", type: "button", onclick: () => { P.tp = 0; P.sec = 0; pFilters(); pNext(); } }, "해제"));
 }
@@ -193,7 +206,7 @@ function eDraw() {
     el("p", {}, n - answered ? "아직 답하지 않은 문제가 " + (n - answered) + "개 있습니다. 제출하면 수정할 수 없습니다." : "모든 문제에 답했습니다. 제출하면 수정할 수 없습니다."),
     el("div", { class: "row" }, el("button", { class: "btn primary", type: "button", onclick: () => eFinish(false) }, "제출하고 채점"), el("button", { class: "btn", type: "button", onclick: () => { eConfirm = false; eDraw(); } }, "계속 풀기"))));
   const main = el("div", { class: "e-main" });
-  main.append(qCard(q, { val: E.ans[E.idx], no: E.idx + 1, live: true, onEnter: () => { if (locked() || E.idx >= n - 1) return; lock(); eGo(E.idx + 1); } }, v => { E.ans[E.idx] = q.type === "sa" ? v : (E.ans[E.idx] === v ? null : v); eSave(); if (q.type !== "sa") eDraw(); else eNav(); }));
+  main.append(qCard(q, { val: E.ans[E.idx], no: E.idx + 1, live: true, onEnter: () => { if (locked() || E.idx >= n - 1) return; lock(); eGo(E.idx + 1); } }, v => { E.ans[E.idx] = isText(q) ? v : (E.ans[E.idx] === v ? null : v); eSave(); if (!isText(q)) eDraw(); else eNav(); }));
   main.append(el("div", { class: "row between" },
     el("button", { class: "btn", type: "button", disabled: E.idx === 0, onclick: () => eGo(E.idx - 1) }, "이전"),
     el("button", { class: "btn" + (E.flag[E.idx] ? " flagged" : ""), type: "button", "aria-pressed": E.flag[E.idx] ? "true" : "false", onclick: () => { E.flag[E.idx] = !E.flag[E.idx]; eSave(); eDraw(); } }, E.flag[E.idx] ? "다시 볼 문제로 표시됨" : "다시 볼 문제로 표시"),
@@ -205,7 +218,7 @@ function eDraw() {
     el("section", { class: "panel" }, el("h3", {}, el("label", { for: "e-memo" }, "메모장")), memo));
   host.append(el("div", { class: "e-grid" }, main, side));
   eNav();
-  if (q.type === "sa") { const i = $("#sa-input"); if (i) { i.focus(); i.setSelectionRange(i.value.length, i.value.length); } }
+  if (isText(q)) { const i = $("#sa-input"); if (i) { i.focus(); i.setSelectionRange(i.value.length, i.value.length); } }
 }
 function eNav() {
   const nav = $("#e-nav"); if (!nav) return; nav.textContent = "";
@@ -223,9 +236,17 @@ function eSetup(host) {
     el("p", {}, "제한 시간 60분 안에 푸는 시험 형식입니다. 푸는 동안에는 정답이 보이지 않고, 제출하면 한꺼번에 채점해 문제마다 해설을 보여 줍니다. 시간이 다 되면 자동으로 제출됩니다."),
     el("p", { class: "small" }, "실제 기출문제가 아니라 " + ro(PACK.source || "이 자료") + " 만든 예상문제입니다. 회차마다 문제가 새로 구성됩니다." + (exams.length ? " 지금까지 " + exams.length + "회 응시, 최근 점수 " + exams[exams.length - 1].score + "점." : "")),
     el("h3", {}, "문항 수"), cnt,
-    el("ul", { class: "facts" }, el("li", {}, "객관식 " + mcN + "문항, OX " + mix[7] + "문항, 단답형 " + mix[8] + "문항"), el("li", {}, "문항당 배점 같음, 100점 만점으로 환산"), el("li", {}, "메모장과 '다시 볼 문제' 표시를 쓸 수 있음"), el("li", {}, "틀린 문제는 오답노트의 실전 모의고사 탭에 회차별로 모임")),
+    el("ul", { class: "facts" }, el("li", {}, "객관식 " + mcN + "문항, OX " + mix[7] + "문항, 단답형 " + mix[8] + "문항" + (mix[9] ? ", 괄호 넣기 " + mix[9] + "문항" : "") + (mix[10] ? ", 서술형 " + mix[10] + "문항" : "")), el("li", {}, "문항당 배점 같음, 100점 만점으로 환산"), el("li", {}, "메모장과 '다시 볼 문제' 표시를 쓸 수 있음"), el("li", {}, "틀린 문제는 오답노트의 실전 모의고사 탭에 회차별로 모임")),
     el("div", { class: "row" }, el("button", { class: "btn primary big", type: "button", onclick: eStart }, "60분 시험 시작"))));
   chips(cnt, examSizes().map(n => [n, n + "문항"]), eCount, v => { eCount = v; eDraw(); });
+}
+// 채점 결과 화면에서 서술형을 정답으로 고친다: 점수·회차 오답노트·약점 기록을 같이 바로잡는다
+function eOverride(i) {
+  if (!E || !E.done || E.res[i]) return;
+  const q = E.qs[i], r = exams.find(x => x.no === E.no);
+  E.res[i] = true; ungrade(q, false);
+  if (r) { r.ok++; r.score = Math.round(r.ok / r.n * 100); r.wrong = r.wrong.filter(x => x.id !== noteId(q)); saveExams(); badge(); }
+  eDraw();
 }
 function eResult(host) {
   const n = E.qs.length, ok = E.res.filter(Boolean).length, score = Math.round(ok / n * 100);
@@ -248,7 +269,8 @@ function eResult(host) {
     list.append(el("article", { class: "rv " + (E.res[i] ? "ok" : "bad") },
       el("div", { class: "rv-head" }, el("span", { class: "verdict" }, E.res[i] ? "정답" : "오답"), E.flag[i] ? pill("다시 볼 문제", "hot") : ""),
       qCard(q, { val: E.ans[i], no: i + 1, reveal: true }, () => {}),
-      el("div", { class: "fb " + (E.res[i] ? "ok" : "bad") }, el("p", {}, "내 답: " + ansText(q, E.ans[i])), el("p", {}, "정답: " + rightText(q)), el("p", { class: "exp" }, "해설: " + q.exp))));
+      el("div", { class: "fb " + (E.res[i] ? "ok" : "bad") }, q.type === "essay" ? answerLines(q, E.ans[i], E.res[i]) : [el("p", {}, "내 답: " + ansText(q, E.ans[i])), el("p", {}, "정답: " + rightText(q)), el("p", { class: "exp" }, "해설: " + q.exp)],
+        q.type === "essay" && !E.res[i] ? el("p", { class: "small" }, el("button", { class: "link", type: "button", onclick: () => eOverride(i) }, OK_LABEL(q))) : "")));
   });
   if (!list.children.length) list.append(el("p", { class: "empty" }, "해당하는 문제가 없습니다."));
   host.append(list);
@@ -276,7 +298,7 @@ function nGo(d) { N.page += d; nDraw(); const p = $("#n-pager"); if (p && p.getB
 function noteCard(x) {
   return el("article", { class: "rv bad" },
     el("div", { class: "rv-head" }, el("span", { class: "verdict" }, "틀린 횟수 " + x.n), el("button", { class: "link", type: "button", onclick: () => { srcRemove(x.id); nDraw(); } }, "노트에서 지우기")),
-    qCard(x.q, { val: x.q.type === "sa" ? x.last : (typeof x.last === "number" ? x.last : null), reveal: true }, () => {}),
+    qCard(x.q, { val: isText(x.q) ? x.last : (typeof x.last === "number" ? x.last : null), reveal: true }, () => {}),
     el("div", { class: "fb bad" }, el("p", {}, "내 답: " + ansText(x.q, x.last)), el("p", {}, "정답: " + rightText(x.q)), el("p", { class: "exp" }, "해설: " + x.q.exp)));
 }
 function nDraw() {
@@ -298,11 +320,11 @@ function nDraw() {
     host.append(el("div", { class: "row between" }, el("p", { class: "small" }, label + " 오답 다시 풀기 " + (N.i + 1) + " / " + N.list.length + " · 맞히면 오답노트에서 지워집니다."), el("button", { class: "btn", type: "button", onclick: () => { N.on = false; nDraw(); } }, "목록으로")));
     host.append(qCard(N.cur, { val: N.val, reveal: N.done }, nAnswer));
     if (N.done) {
-      const extra = !N.okNow && N.cur.type === "sa" ? el("p", { class: "small" }, el("button", { class: "link", type: "button", onclick: () => { N.okNow = true; N.ok++; ungrade(N.cur, true); srcRemove(N.list[N.i]); nDraw(); } }, "표현만 다른 정답이면 정답으로 처리")) : "";
+      const extra = !N.okNow && isText(N.cur) ? el("p", { class: "small" }, el("button", { class: "link", type: "button", onclick: () => { N.okNow = true; N.ok++; ungrade(N.cur, true); srcRemove(N.list[N.i]); nDraw(); } }, OK_LABEL(N.cur))) : "";
       host.append(feedback(N.cur, N.val, N.okNow, extra));
       const nb = el("button", { class: "btn primary", type: "button", id: "n-next", onclick: () => { if (locked()) return; N.i++; nLoad(); } }, N.i + 1 < N.list.length ? "다음 문제 (Enter)" : "마치기 (Enter)");
       host.append(el("div", { class: "row end" }, nb)); nb.focus();
-    } else if (N.cur.type === "sa") { const i = $("#sa-input"); if (i) i.focus(); }
+    } else if (isText(N.cur)) { const i = $("#sa-input"); if (i) i.focus(); }
     return;
   }
   if (N.finished) { host.append(el("div", { class: "fb ok" }, el("strong", {}, "다시 풀기를 마쳤습니다"), el("p", {}, N.list.length + "문항 중 " + N.ok + "문항을 맞혀 오답노트에서 지웠습니다."))); N.finished = false; }
@@ -414,7 +436,7 @@ window.addEventListener("hashchange", route);
 (function fillFromPack() {
   const c = can(0), made = [c.combo && "진술 조합", c.case && "사례 연결", c.term && "용어 정의"].concat(SEQ.map(s => s.name), c.num && "그림 수치", c.chan && !SEQ.length && !c.num && "특징 분류").filter(Boolean);
   document.title = PACK.title; $("#h-brand").textContent = PACK.brand; $("#h-title").textContent = PACK.heading || PACK.title;
-  $("#h-intro").append((PACK.intro ? PACK.intro + " " : "") + "고정 문제 ", el("b", {}, PACK.mc.length + PACK.ox.length + PACK.sa.length), "개" + (made.length ? "에 더해, " + made.join("·") + " 문제는 풀 때마다 새로 만들어집니다." : "가 들어 있습니다."));
+  $("#h-intro").append((PACK.intro ? PACK.intro + " " : "") + "고정 문제 ", el("b", {}, PACK.mc.length + PACK.ox.length + PACK.sa.length + BLANKS.length + ESSAYS.length), "개" + (made.length ? "에 더해, " + made.join("·") + " 문제는 풀 때마다 새로 만들어집니다." : "가 들어 있습니다."));
   $("#h-unit").textContent = UNIT;
   SECS.forEach(s => { const x = PACK.sections[s]; $("#h-scope").append(el("div", {}, el("b", {}, x.full || x.name), x.desc ? el("span", {}, x.desc) : "")); });
 })();

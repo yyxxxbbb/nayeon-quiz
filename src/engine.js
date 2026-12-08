@@ -24,6 +24,12 @@ function mkFixed(sec, key, q, ctx, options, ansIdx, exp) {
 const qStatic = i => { const m = PACK.mc[i]; return mkMC(m.sec, "mc" + i, m.q, "", m.answer, m.wrongs, m.exp); };
 const qOX = i => { const o = PACK.ox[i]; return { type: "ox", sec: o.sec, key: "ox" + i, q: o.text, ctx: "", opts: [{ t: "O (옳다)", e: "" }, { t: "X (옳지 않다)", e: "" }], ans: o.truth ? 0 : 1, exp: o.exp, fixed: true }; };
 const qSA = i => { const s = PACK.sa[i]; return { type: "sa", sec: s.sec, key: "sa" + i, q: s.q, ctx: "", accepts: s.accepts, ansText: s.accepts[0], exp: s.exp }; };
+// 괄호 넣기: 문장 속 ( ) 에 들어갈 말을 쓴다. 채점은 단답형과 같다
+const BLANKS = PACK.blank || [], ESSAYS = PACK.essay || [];
+const qBlank = i => { const b = BLANKS[i]; return { type: "blank", sec: b.sec, key: "bl" + i, q: b.text, ctx: "", accepts: b.accepts, ansText: b.accepts[0], exp: b.exp }; };
+// 서술형: 핵심 키워드(points) 가운데 need 개 이상이 답에 들어 있으면 정답. 키워드마다 다른 표기를 배열로 받는다
+const qEssay = i => { const s = ESSAYS[i], pts = s.points.map(p => [].concat(p)); return { type: "essay", sec: s.sec, key: "es" + i, q: s.q, ctx: "", answer: s.answer, points: pts, need: s.need || Math.ceil(pts.length / 2), exp: s.exp || "" }; };
+const isText = q => q.type === "sa" || q.type === "blank" || q.type === "essay";
 
 // 조합형: 옳은 것 / 옳지 않은 것 고르기 (OX 진술을 조합). 같은 key 의 진술은 한 문제에 같이 나오지 않는다
 function comboPick(sec, neg) {
@@ -139,6 +145,7 @@ function can(sec) {
   const some = a => a.some(x => inSec(x, sec));
   return {
     mc: idxOf(PACK.mc, sec).length > 0, ox: idxOf(PACK.ox, sec).length > 0, sa: idxOf(PACK.sa, sec).length > 0,
+    blank: idxOf(BLANKS, sec).length > 0, essay: idxOf(ESSAYS, sec).length > 0,
     combo: sec ? COMBO_SECS.includes(sec) : COMBO_SECS.length > 0,
     case: some(CASES) && new Set(CASES.map(x => x.concept)).size >= 4, term: some(TERMS) && TERMS.length >= 4,
     step: some(SEQ), comp: some(PAIRS), num: some(FIGS), chan: some(FEATS),
@@ -163,6 +170,8 @@ function nextQuestion(sec, type, recent) {
     }
     if ((type === "all" || type === "ox") && c.ox) g.push([type === "ox" ? 1 : 20, () => qOX(draw("ox", idxOf(PACK.ox, sec)))]);
     if ((type === "all" || type === "sa") && c.sa) g.push([type === "sa" ? 1 : 12, () => qSA(draw("sa", idxOf(PACK.sa, sec)))]);
+    if ((type === "all" || type === "blank") && c.blank) g.push([type === "blank" ? 1 : 10, () => qBlank(draw("bl", idxOf(BLANKS, sec)))]);
+    if ((type === "all" || type === "essay") && c.essay) g.push([type === "essay" ? 1 : 5, () => qEssay(draw("es", idxOf(ESSAYS, sec)))]);
     return g;
   };
   let gens = build(sec, type);
@@ -180,6 +189,7 @@ function nextQuestion(sec, type, recent) {
 }
 
 // 모의고사 구성: [고정객관식, 조합형, 사례, 용어, 순서, 수치, 특징/구성요소, OX, 단답형]
+const EXAM_EXTRA = { 20: [2, 1], 30: [4, 2], 40: [5, 3] };   // 괄호 넣기·서술형 (팩에 있을 때만)
 const EXAM_MIX = { 20: [6, 3, 1, 2, 1, 1, 0, 4, 2], 30: [9, 4, 2, 2, 2, 1, 1, 5, 4], 40: [12, 6, 3, 3, 2, 1, 1, 7, 5] };
 // 팩에 없는 유형의 몫을 고정 객관식·조합형(없으면 OX)으로 돌리고, 문항이 모자라면 있는 유형으로 채운다
 function examMix(n) {
@@ -196,13 +206,17 @@ function examMix(n) {
     if (i === undefined) break;
     m[i]++; spare--;
   }
-  return m;
+  // 괄호 넣기·서술형: 팩에 있을 때만 [괄호, 서술형] 몫을 고정 객관식·OX·조합형·단답형에서 차례로 떼어 온다 (없는 팩은 구성 그대로)
+  const ex = (EXAM_EXTRA[n] || EXAM_EXTRA[20].map(x => Math.round(x * n / 20))).map((x, j) => Math.min(x, (j ? ESSAYS : BLANKS).length));
+  const donors = [0, 7, 1, 8];
+  ex.forEach(x => { for (let t = 0, k = 0; t < x && k < 200; k++) { const d = donors[k % donors.length]; if (m[d] > 1) { m[d]--; t++; } } });
+  return m.concat(ex);
 }
 const examTotal = n => examMix(n).reduce((a, b) => a + b, 0);
 // 이 팩으로 만들 수 있는 문항 수 선택지 (20/30/40 중 가능한 것, 하나도 안 되면 만들 수 있는 최대치)
 function examSizes() { const s = [20, 30, 40].filter(n => examTotal(n) === n); return s.length ? s : [examTotal(20)]; }
 function buildExam(n) {
-  const m = examMix(n), keys = new Set(), mc = [], ox = [], sa = [];
+  const m = examMix(n), keys = new Set(), mc = [], ox = [], sa = [], blank = [], essay = [];
   const uniq = (gen, out) => { for (let t = 0; t < 60; t++) { const q = gen(); if (!keys.has(q.key)) { keys.add(q.key); out.push(q); return; } } };
   shuffle(idxOf(PACK.mc, 0)).slice(0, m[0]).forEach(i => { const q = qStatic(i); keys.add(q.key); mc.push(q); });
   for (let i = 0; i < m[1]; i++) uniq(() => qCombo(COMBO_SECS[i % COMBO_SECS.length], i % 2 === 0), mc);
@@ -213,9 +227,11 @@ function buildExam(n) {
   for (let i = 0; i < m[6]; i++) uniq(() => ((FEATS.length && (rnd(2) || !PAIRS.length)) ? qChannel() : qComp()), mc);
   shuffle(idxOf(PACK.ox, 0)).slice(0, m[7]).forEach(i => { const q = qOX(i); keys.add(q.key); ox.push(q); });
   shuffle(idxOf(PACK.sa, 0)).slice(0, m[8]).forEach(i => { const q = qSA(i); keys.add(q.key); sa.push(q); });
-  const out = { mc, ox, sa };                              // 중복으로 빠진 만큼 다른 문제로 채운다
-  for (let t = 0; t < 400 && mc.length + ox.length + sa.length < n; t++) { const q = nextQuestion(0, "all"); if (!keys.has(q.key)) { keys.add(q.key); out[q.type].push(q); } }
-  return shuffle(mc).concat(ox, sa);
+  shuffle(idxOf(BLANKS, 0)).slice(0, m[9]).forEach(i => { const q = qBlank(i); keys.add(q.key); blank.push(q); });
+  shuffle(idxOf(ESSAYS, 0)).slice(0, m[10]).forEach(i => { const q = qEssay(i); keys.add(q.key); essay.push(q); });
+  const out = { mc, ox, sa, blank, essay };                              // 중복으로 빠진 만큼 다른 문제로 채운다
+  for (let t = 0; t < 400 && mc.length + ox.length + sa.length + blank.length + essay.length < n; t++) { const q = nextQuestion(0, "all"); if (!keys.has(q.key)) { keys.add(q.key); out[q.type].push(q); } }
+  return shuffle(mc).concat(ox, sa, blank, essay);
 }
 
 // ---- 채점
@@ -224,7 +240,13 @@ function checkSA(q, input) {
   const a = norm(input); if (!a) return false;
   return q.accepts.some(x => norm(x) === a) || q.accepts.some(x => /^[\d.]+$/.test(x) && a.replace(/(퍼센트|%|분|억달러|억|단계|번째|개)$/, "") === x);
 }
-const isCorrect = (q, a) => a === null || a === undefined || a === "" ? false : q.type === "sa" ? checkSA(q, a) : a === q.ans;
+// 서술형 채점: 키워드별로 표기 중 하나라도 답에 들어 있으면 맞힌 것으로 센다 → { hit: [true/false…], n: 맞힌 수, ok }
+function checkEssay(q, input) {
+  const a = norm(input || ""), hit = q.points.map(alts => !!a && alts.some(x => a.includes(norm(x))));
+  const n = hit.filter(Boolean).length;
+  return { hit, n, ok: n >= q.need };
+}
+const isCorrect = (q, a) => a === null || a === undefined || a === "" ? false : q.type === "essay" ? checkEssay(q, a).ok : isText(q) ? checkSA(q, a) : a === q.ans;
 const noteId = q => q.type + "|" + q.q + "|" + q.ctx + "|" + (q.opts ? q.opts.map(o => o.t).sort().join("^") : "");
 function reshuffle(q) {
   if (q.type !== "mc" || q.fixed) return q;
@@ -236,6 +258,7 @@ function reshuffle(q) {
 function topicOf(q) {
   const k = q.key || ""; let m, x;
   if ((m = k.match(/^(mc|ox|sa)(\d+)$/)) && (x = PACK[m[1]][m[2]])) return x.tp;
+  if ((m = k.match(/^(bl|es)(\d+)$/)) && (x = (m[1] === "bl" ? BLANKS : ESSAYS)[m[2]])) return x.tp;
   if ((m = k.match(/^caser?(\d+)$/)) && (x = CASES[m[1]])) return x.tp;
   if ((m = k.match(/^termr?(\d+)$/)) && (x = TERMS[m[1]])) return x.tp;
   if (/^st\d/.test(k) && (x = SEQ[setOf(k)])) return x.tp;
@@ -250,7 +273,7 @@ function hintOf(q, step) {
   const t = TOPICS[topicOf(q)];
   if (step === 1) {
     let s = "「" + t.name + "」 파트 문제입니다: " + t.what;
-    if (q.type === "sa") q.accepts.forEach(a => {            // 단답형은 힌트 문장 속 정답 글자를 가린다
+    if (q.type === "sa" || q.type === "blank") q.accepts.forEach(a => {            // 단답형은 힌트 문장 속 정답 글자를 가린다
       const esc = a.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), mask = "○".repeat(a.length);
       if (/^[\d.]+$/.test(a)) s = s.replace(new RegExp("(^|[^\\dA-Za-z.])" + esc + "(?![\\dA-Za-z.])", "g"), "$1" + mask);
       else if (a.length >= 2) s = s.split(a).join(mask);
@@ -258,7 +281,8 @@ function hintOf(q, step) {
     return s;
   }
   if (q.type === "mc" && q.opts.length >= 3) return (pick(q.opts.map((o, i) => i).filter(i => i !== q.ans)) + 1) + "번은 정답이 아닙니다.";
-  if (q.type === "sa") {
+  if (q.type === "essay") return "핵심 키워드 " + q.points.length + "개 중 " + q.need + "개 이상을 넣어 쓰면 됩니다. 키워드 첫 글자: " + q.points.map(p => p[0][0] + "○").join(", ") + ".";
+  if (q.type === "sa" || q.type === "blank") {
     const a = q.ansText.replace(/\s/g, "");
     if (/^[\d.]+$/.test(a)) return "정답은 " + a.replace(/\D/g, "").length + "자리 숫자입니다" + (a.includes(".") ? " (소수점 있음)." : ".");
     return "정답은 띄어쓰기를 빼고 " + a.length + "글자이고, '" + a[0] + "'(으)로 시작합니다.";
@@ -266,4 +290,4 @@ function hintOf(q, step) {
   return t.fix;
 }
 
-if (typeof module !== "undefined") module.exports = { PACK, nextQuestion, buildExam, examMix, examSizes, checkSA, isCorrect, qCombo, qCase, qTerm, qStep, qNum, qChannel, qComp, qStatic, qOX, qSA, noteId, reshuffle, norm, topicOf, TOPICS, hintOf, can, COMBO_SECS, examTotal };
+if (typeof module !== "undefined") module.exports = { PACK, nextQuestion, buildExam, examMix, examSizes, checkSA, isCorrect, qCombo, qCase, qTerm, qStep, qNum, qChannel, qComp, qStatic, qOX, qSA, qBlank, qEssay, checkEssay, isText, noteId, reshuffle, norm, topicOf, TOPICS, hintOf, can, COMBO_SECS, examTotal };

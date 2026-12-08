@@ -33,6 +33,17 @@ function validatePack(P) {
     if (m.wrongs.length !== 3) W("mc[" + i + "]: 오답이 " + m.wrongs.length + "개 (3개 권장)");
   });
   P.sa.forEach((s, i) => { where("sa", i, s, ["q", "exp"]); if (!Array.isArray(s.accepts) || !s.accepts.length) E("sa[" + i + "]: accepts 누락"); else if (s.accepts.length < 2) W("sa[" + i + "]: 허용 답이 1개뿐"); });
+  (P.blank || []).forEach((b, i) => {
+    where("blank", i, b, ["text", "exp"]);
+    if (!Array.isArray(b.accepts) || !b.accepts.length) E("blank[" + i + "]: accepts 누락");
+    if (b.text && !/\(\s*\)/.test(b.text)) W("blank[" + i + "]: 문장에 빈 괄호 ( ) 가 없음");
+  });
+  (P.essay || []).forEach((s, i) => {
+    where("essay", i, s, ["q", "answer"]);
+    if (!Array.isArray(s.points) || s.points.length < 2) return E("essay[" + i + "]: points(핵심 키워드) 2개 이상 필요");
+    if (s.points.some(p => ![].concat(p).every(x => typeof x === "string" && x.trim()))) E("essay[" + i + "]: points 에 빈 키워드");
+    if (s.need !== undefined && !(s.need >= 1 && s.need <= s.points.length)) E("essay[" + i + "]: need 는 1 ~ points 개수");
+  });
   (P.cases || []).forEach((c, i) => where("cases", i, c, ["case", "concept"]));
   if ((P.cases || []).length && new Set(P.cases.map(c => c.concept)).size < 4) W("cases: 서로 다른 개념이 4개 미만이라 사례 문제를 만들지 않음");
   (P.terms || []).forEach((t, i) => where("terms", i, t, ["term", "def"]));
