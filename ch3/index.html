@@ -1,0 +1,1290 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>3장 국제거래의 절차와 거래 가치 퀴즈</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#ffffff">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="나연이 3장 퀴즈">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="claude:search" content="강의자료로 만든 시험 대비 퀴즈 사이트입니다. 객관식·OX·단답형 문제를 끝없이 풀고 바로 해설을 보거나, 60분 제한 모의고사를 회차별로 치르고, 회차별 오답노트와 파트별 약점 분석으로 복습합니다. 문제 데이터는 문서별 팩(PACK) 하나로 바꿔 끼울 수 있습니다. 초록색 포인트의 깔끔한 문제풀이 화면입니다.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.css">
+<style>
+:root{/* 배치: 상단 탭 + 본문 한 칸(최대 920px). 모의고사만 문제 + 번호판·메모장 두 칸 */
+color-scheme:light;--bg:#fff;--fill:#f4f6f5;--surface:#fff;--ink:#18211d;--muted:#5d6a63;--line:#d9dfd9;--accent:#0f6b5c;--accent-ink:#fff;--soft:#e6f0ec;--good:#17764a;--good-bg:#e5f3ea;--bad:#b93a2b;--bad-bg:#fbeae6;--warn:#9a6a00;
+--font:"Pretendard",-apple-system,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif}
+*{box-sizing:border-box}
+html,body{margin:0}
+[hidden]{display:none!important}
+body{background:var(--bg);color:var(--ink);font-family:var(--font);font-size:16px;line-height:1.6;word-break:keep-all;overflow-wrap:anywhere}
+h1,h2,h3{text-wrap:balance;line-height:1.3;margin:0}
+p{margin:0}
+button,input,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.top{background:var(--surface);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.top-in{max-width:1120px;margin:0 auto;padding:10px 16px;display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;justify-content:space-between}
+.brand{font-weight:700;font-size:17px;color:var(--ink);text-decoration:none}
+.brand small{color:var(--muted);font-weight:500;margin-left:6px}
+nav{display:flex;gap:4px;flex-wrap:wrap}
+nav a{padding:7px 12px;border-radius:8px;color:var(--muted);text-decoration:none;font-weight:600;font-size:15px}
+nav a.on{background:var(--soft);color:var(--accent)}
+nav a .cnt{font-variant-numeric:tabular-nums;font-size:12px;background:var(--bad-bg);color:var(--bad);border-radius:10px;padding:1px 7px;margin-left:4px}
+main{max-width:1120px;margin:0 auto;padding:22px 16px 60px}
+.narrow{max-width:920px;margin:0 auto;display:flex;flex-direction:column;gap:16px}
+#v-notes:not(.narrow){max-width:1120px}
+.card,.panel{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:20px;display:flex;flex-direction:column;gap:12px}
+.panel{padding:14px;gap:8px}
+.panel h3{font-size:14px;color:var(--muted)}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.row.end{justify-content:flex-end}.row.between{justify-content:space-between}
+.small{font-size:13.5px;color:var(--muted)}
+.btn{border:1px solid var(--line);background:var(--surface);border-radius:9px;padding:9px 16px;font-weight:600;cursor:pointer;text-decoration:none;color:var(--ink);display:inline-block}
+.btn:hover:not(:disabled){border-color:var(--accent)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.btn.danger{background:var(--bad);border-color:var(--bad);color:#fff}
+.btn.big{padding:12px 22px;font-size:17px}
+.btn:disabled{opacity:.45;cursor:default}
+.btn.flagged{border-color:var(--warn);color:var(--warn)}
+.link{background:none;border:0;padding:0;color:var(--accent);text-decoration:underline;cursor:pointer;font-weight:600}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:5px 14px;font-size:14px;font-weight:600;cursor:pointer;color:var(--muted)}
+.chip.on{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.pill{font-size:12.5px;font-weight:600;color:var(--muted);background:var(--fill);border:1px solid var(--line);border-radius:6px;padding:1px 8px}
+.pill.hot{color:var(--warn);border-color:var(--warn)}
+/* 문제 카드 */
+.q{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:20px;display:flex;flex-direction:column;gap:12px}
+.q-meta{display:flex;gap:6px;flex-wrap:wrap}
+.q-text{font-size:18px;font-weight:650;line-height:1.5}
+.q-ctx{background:var(--soft);border-left:3px solid var(--accent);border-radius:0 8px 8px 0;padding:10px 14px;font-weight:500}
+.opts{display:flex;flex-direction:column;gap:8px}
+.opts.two{flex-direction:row}.opts.two .opt{flex:1}
+.opt{display:grid;grid-template-columns:28px 1fr auto;gap:4px 10px;align-items:start;text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:11px 12px;cursor:pointer}
+.opt:hover:not(:disabled){border-color:var(--accent);background:var(--soft)}
+.opt .num{width:26px;height:26px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;font-size:13px;font-weight:700;color:var(--muted);font-variant-numeric:tabular-nums}
+.opt.sel{border-color:var(--accent);background:var(--soft)}.opt.sel .num{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.opt:disabled{cursor:default;color:var(--ink)}
+.opt.ok{border-color:var(--good);background:var(--good-bg)}.opt.ok .num{background:var(--good);border-color:var(--good);color:var(--surface)}
+.opt.bad{border-color:var(--bad);background:var(--bad-bg)}.opt.bad .num{background:var(--bad);border-color:var(--bad);color:var(--surface)}
+.opt .mark{font-size:12px;font-weight:700;align-self:center}.opt.ok .mark{color:var(--good)}.opt.bad .mark{color:var(--bad)}
+.opt .oe{grid-column:2/-1;font-size:13.5px;color:var(--muted)}
+.sa{display:flex;gap:8px;flex-wrap:wrap}
+.sa-in{flex:1;min-width:200px;border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:11px 14px;font-size:17px}
+.fb{border-radius:12px;padding:14px 18px;display:flex;flex-direction:column;gap:4px;border:1px solid}
+.fb.ok{background:var(--good-bg);border-color:var(--good)}.fb.bad{background:var(--bad-bg);border-color:var(--bad)}
+.fb strong{font-size:17px}.fb.ok strong{color:var(--good)}.fb.bad strong{color:var(--bad)}
+.fb .exp{margin-top:2px}
+.confirm{background:var(--surface);border:2px solid var(--warn);border-radius:12px;padding:14px 18px;display:flex;flex-direction:column;gap:10px}
+.empty{color:var(--muted);text-align:center;padding:18px 0}
+.lab{font-size:13px;color:var(--muted);font-weight:600}.tn{font-variant-numeric:tabular-nums}
+.h{font-size:19px;margin-top:6px}
+</style>
+<header class="top"><div class="top-in">
+  <a class="brand" href="#home" id="h-brand">퀴즈</a>
+  <nav aria-label="메뉴"><a href="#home">처음</a><a href="#practice">무한 문제 풀기</a><a href="#exam">실전 모의고사</a><a href="#notes">오답노트<span class="cnt" data-notes>0</span></a><a href="#weak">약점 분석</a></nav>
+</div></header>
+<main>
+
+<style>
+.hero h1{font-size:26px}.hero p{color:var(--muted);max-width:62ch}
+.modes{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+.mode{justify-content:space-between}.mode h2{font-size:19px}
+.mode-head{display:flex;align-items:center;gap:6px;margin-right:-14px}.mode-head h2{white-space:nowrap}.resume{flex:none;white-space:nowrap;padding:2px 6px;font-size:12px;line-height:1.4;border-radius:7px}.mode ul{margin:0;padding-left:18px;color:var(--muted);font-size:14.5px}
+.scope{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:10px}
+.pack-warn{margin:0;padding:10px 14px;border:1px solid #e3b7ae;background:#fdf3f1;color:#8a2c1c;border-radius:10px;font-size:14px}
+.scope div{border-left:3px solid var(--accent);padding:2px 0 2px 12px}.scope b{display:block}.scope span{font-size:14px;color:var(--muted)}
+</style>
+<section id="v-home" class="narrow">
+  <p class="pack-warn" id="h-warn" role="alert" hidden></p>
+  <div class="hero card">
+    <h1 id="h-title">퀴즈</h1>
+    <p id="h-intro"></p>
+    <p class="small">실제 기출문제가 아니라 강의자료로 만든 예상문제입니다.</p>
+  </div>
+  <div class="modes">
+    <div class="card mode"><h2>무한 문제 풀기</h2><ul><li>끝없이 이어지는 문제</li><li>답하면 바로 정답과 해설</li><li><span id="h-unit">절</span>·유형을 골라 집중 연습</li></ul><a class="btn primary" href="#practice">문제 풀기</a></div>
+    <div class="card mode"><div class="mode-head"><h2>실전 모의고사</h2><a class="btn primary resume" href="#exam" id="h-resume" hidden>이어서 풀기</a></div><ul><li>제한 시간 60분, 자동 제출</li><li>메모장과 문항 번호판</li><li>제출 후 문제별 해설</li></ul><a class="btn primary" href="#exam" id="h-exam">60분 시험 보기</a></div>
+    <div class="card mode"><h2>오답노트</h2><ul><li>틀린 문제가 자동으로 모임 (<span data-notes>0</span>개)</li><li>무한 풀기·모의고사 회차별로 구분</li><li>화살표로 넘겨 보고 다시 풀기</li></ul><a class="btn" href="#notes">오답 확인</a></div>
+    <div class="card mode"><h2>약점 분석</h2><ul><li>틀린 횟수로 파트별 약점 비중 계산</li><li>어느 파트를 얼마나 볼지 안내</li><li>약한 파트만 골라 집중 연습</li></ul><a class="btn" href="#weak">분석 보기</a></div>
+  </div>
+  <div class="card"><h2 style="font-size:17px">출제 범위</h2><div class="scope" id="h-scope">
+  </div><p class="small">단축키: 숫자 1~5로 보기 선택, Enter로 다음 문제, 모의고사에서는 좌우 화살표로 문제 이동.</p></div>
+</section>
+
+<style>
+.stats{display:flex;gap:18px;flex-wrap:wrap;font-size:14px;color:var(--muted)}.stats b{color:var(--ink);font-size:17px;font-variant-numeric:tabular-nums;margin-left:4px}
+.filters{display:flex;gap:10px 22px;flex-wrap:wrap;align-items:center}.filters>div{display:flex;gap:8px;align-items:center}.filters .lab{font-size:13px;color:var(--muted);font-weight:600}
+#p-body,#n-body,#e-body,#w-body{display:flex;flex-direction:column;gap:14px}
+#p-focus{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.hint{display:flex;flex-direction:column;gap:8px;align-items:flex-start}.hint .q-ctx{width:100%;font-weight:400}.hint .pill{margin-right:8px}
+</style>
+<section id="v-practice" class="narrow" hidden>
+  <div class="panel"><div class="filters"><div><span class="lab">범위</span><div class="chips" id="p-sec"></div></div><div><span class="lab">유형</span><div class="chips" id="p-type"></div></div></div>
+  <div id="p-focus" hidden></div>
+  <div class="stats"><span>푼 문제<b id="p-n">0</b></span><span>정답률<b id="p-rate">-</b></span><span>연속 정답<b id="p-streak">0</b></span></div></div>
+  <div id="p-body"></div>
+</section>
+
+<style>
+.e-bar{position:sticky;top:58px;z-index:4;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 16px;display:flex;gap:10px 22px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.clock{display:flex;align-items:baseline;gap:8px}.clock .lbl{font-size:13px;color:var(--muted);font-weight:600}.clock .t{font-size:26px;font-weight:700;font-variant-numeric:tabular-nums}
+.clock.warn .t{color:var(--warn)}.clock.crit .t{color:var(--bad)}
+.prog b{font-variant-numeric:tabular-nums}
+.e-grid{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:16px;align-items:start}
+.e-main{display:flex;flex-direction:column;gap:12px;min-width:0}
+.e-side{display:flex;flex-direction:column;gap:12px;position:sticky;top:130px}
+.nav{display:grid;grid-template-columns:repeat(8,1fr);gap:5px}
+.nb{position:relative;aspect-ratio:1;border:1px solid var(--line);background:var(--surface);border-radius:7px;font-size:13px;font-weight:600;cursor:pointer;font-variant-numeric:tabular-nums;padding:0;color:var(--muted)}
+.nb.a{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.nb.cur{outline:2px solid var(--ink);outline-offset:1px}
+.nb.f::after{content:"";position:absolute;top:2px;right:2px;width:7px;height:7px;border-radius:50%;background:var(--warn);border:1px solid var(--surface)}
+.memo{width:100%;min-height:240px;resize:vertical;border:1px solid var(--line);border-radius:8px;background:var(--bg);padding:10px 12px;font-size:15px;line-height:1.55}
+.facts{margin:0;padding-left:18px;color:var(--muted)}
+.score{display:flex;gap:22px;align-items:center;flex-wrap:wrap}.big-n{font-size:56px;font-weight:800;color:var(--accent);line-height:1;font-variant-numeric:tabular-nums}.big-n small{font-size:20px;margin-left:2px}
+.two-col{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.bar{display:grid;grid-template-columns:minmax(90px,150px) 1fr 54px;gap:8px;align-items:center;font-size:13.5px}.bt{height:8px;background:var(--fill);border-radius:4px;overflow:hidden;border:1px solid var(--line)}.bf{display:block;height:100%;background:var(--accent)}.bv{text-align:right;font-variant-numeric:tabular-nums}
+.memo-view{margin:0;white-space:pre-wrap;font:inherit;font-size:15px;background:var(--fill);border-radius:8px;padding:10px 12px}
+.review{display:flex;flex-direction:column;gap:18px}
+.rv{display:flex;flex-direction:column;gap:8px}.rv-head{display:flex;gap:8px;align-items:center;justify-content:space-between}
+.verdict{font-weight:700}.rv.ok .verdict{color:var(--good)}.rv.bad .verdict{color:var(--bad)}
+.wrap{flex-wrap:wrap}
+@media (max-width:860px){.top{position:static}.e-bar{top:8px!important}.e-grid{grid-template-columns:minmax(0,1fr)}.e-side{position:static}.nav{grid-template-columns:repeat(10,1fr)}.memo{min-height:150px}.e-bar{top:96px}}
+@media (max-width:480px){.opts.two{flex-direction:column}.q{padding:16px}.q-text{font-size:17px}.nav{grid-template-columns:repeat(8,1fr)}}
+</style>
+<section id="v-exam" hidden><div id="e-body"></div></section>
+
+<style>
+#v-notes,#v-weak{display:flex;flex-direction:column;gap:16px;margin:0 auto}
+.tabs .chip{font-size:15px;padding:8px 18px;border-radius:10px}
+.pager{display:grid;grid-template-columns:48px minmax(0,1fr) 48px;gap:12px;align-items:start}
+.arrow{position:sticky;top:45vh;width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:var(--surface);font-size:26px;line-height:1;cursor:pointer;display:grid;place-items:center;color:var(--accent);padding:0 0 4px}
+.arrow:hover:not(:disabled){border-color:var(--accent);background:var(--soft)}.arrow:disabled{opacity:.3;cursor:default}
+.ng{display:grid;gap:18px;min-width:0;grid-template-columns:minmax(0,1fr);align-items:start}
+.ng.v2,.ng.v4{grid-template-columns:repeat(2,minmax(0,1fr))}
+.ng.v2 .q,.ng.v4 .q{padding:14px;gap:9px}.ng.v2 .q-text,.ng.v4 .q-text{font-size:16px}.ng.v4 .opt,.ng.v2 .opt{padding:8px 10px;font-size:14.5px}.ng.v2 .fb,.ng.v4 .fb{font-size:14.5px;padding:10px 14px}
+.plan{border-left:4px solid var(--bad)}.plan h3{font-size:17px}.share{font-weight:700;color:var(--bad);font-variant-numeric:tabular-nums}
+.wrow{display:grid;grid-template-columns:minmax(120px,250px) 1fr 44px;gap:2px 10px;align-items:center}.wrow .meta{grid-column:1/-1;font-size:13px;color:var(--muted);margin-bottom:8px}
+.wl{text-align:left;text-decoration:none;color:var(--ink)}.wl:hover{text-decoration:underline}.bf.bad{background:var(--bad)}
+@media (max-width:760px){.pager{grid-template-columns:1fr 1fr;grid-template-areas:"p n" "b b"}.pager .prev{grid-area:p;justify-self:start}.pager .next{grid-area:n;justify-self:end}.pager .ng{grid-area:b}.arrow{position:static;width:44px;height:44px}.ng.v2,.ng.v4{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="v-notes" class="narrow" hidden><h1 style="font-size:22px">오답노트</h1><div class="chips tabs" id="n-tabs"></div><div id="n-body"></div></section>
+
+<section id="v-weak" class="narrow" hidden><h1 style="font-size:22px">약점 분석</h1><div id="w-body"></div></section>
+</main>
+<script>
+// ===== 팩(PACK): 기업가치평가실무 제3장 국제거래의 절차와 거래 가치 (형식은 pack-template.js) =====
+/* PACK-BEGIN */
+const PACK = {
+  id: "ch3trade",
+  brand: "🐱 나연이 3장 퀴즈",
+  title: "3장 국제거래의 절차와 거래 가치 퀴즈",
+  heading: "제3장 국제거래의 절차와 거래 가치 문제풀이",
+  intro: "기업가치평가실무 3장 강의자료 27쪽의 개념과 사례를 객관식·OX·단답형으로 바꿔 담았습니다.",
+  source: "3장 강의자료",
+  unit: "단원",
+  sections: {
+    1: {name:"1단원 성립 과정 개요",full:"1. 국제거래 성립 과정 개요",short:"1단원",desc:"성립 흐름도, 비선형 피드백, 신용조사 2단계, 낙성·불요식 계약, 계약 성립 11단계, 기업가치 연계 5대 원칙"},
+    2: {name:"2단원 시장조사·거래처",full:"2. 해외시장조사와 거래처 발굴 및 선정",short:"2단원",desc:"시장조사 3대 축, 조사 방법 6가지, TAM·SAM·SOM, 계약 조건 반영, 발굴 경로 6가지, 발굴 vs 선정, 선정 기준 5대 요소"},
+    3: {name:"3단원 신용조사·위험",full:"3. 신용조사와 국제거래 위험 관리",short:"3단원",desc:"신용조사의 정의·4대 목적·교차 검증, 부도·신용·비상위험, 서류 하자 vs 은행 부도, 적하보험 vs 수출신용보험, 3C와 확장 요소"},
+    4: {name:"4단원 수출입 절차",full:"4. 단계별 수출입 절차 및 사후관리",short:"4단원",desc:"수출입자 역할, 3단계 구조, 결제 시점, 8대 계약 조건, 이행 준비 5영역, 수출물류 5단계, 엄격 일치, 대금 회수 6단계, 수입 4단계·TCO"},
+    5: {name:"5단원 사례 연구",full:"5. 실무 의사결정 사례 연구",short:"5단원",desc:"사례 1 바이어 선택, 사례 2 신규 바이어 신용 조건, 사례 3 납기 지연, 종합 사례와 거래가치 5축"},
+  },
+  topics: {
+    1: {sec:1,name:"성립 흐름과 실무 유의사항",what:"품목선정부터 계약서 문서화까지의 흐름, 절차의 병행·반복(비선형 피드백), 신용조사 2단계 실시, 계약 성립 시점과 문서화의 괴리",fix:"계약은 '서명할 때'가 아니라 '유효한 승낙이 도달한 때' 성립합니다(낙성·불요식). 신용조사는 접촉 초기 1차 스크리닝 + 계약 직전 2차 재조사 두 번이라는 점을 같이 묶어 두세요."},
+    2: {sec:1,name:"계약 성립 11단계",what:"해외시장조사 → 거래처선정 → 거래제의 → 상품조회 → 회답 → 신용조사 → 확정청약/주문 → 반대청약 → 승낙 → 매약서 → 정식 계약서",fix:"묶음으로 외우면 쉽습니다: 시장 탐색(1~3), 조건 교섭(4~6), 청약 합의(7~9), 문서화(10~11). 반대청약은 필수가 아니고, 주문서가 오퍼보다 먼저 올 수도 있습니다."},
+    3: {sec:1,name:"국제거래와 기업가치",what:"3대 실무 절차(계약 성립·이행·대금 회수), 거래 조건이 매출·이익·현금흐름·위험에 주는 영향, 강의 핵심 5대 원칙",fix:"같은 품질의 제품이라도 거래 조건에 따라 기업가치가 달라진다는 것이 이 장의 출발점입니다. 외형 매출보다 순이익·현금흐름·위험 통제가 본질이라는 문장을 기준으로 OX를 판단하세요."},
+    4: {sec:2,name:"시장조사 3대 축",what:"상품 조사(Product), 해외 환경 조사(Market), 국내 여건 조사(Internal)의 조사 항목과 기업 성과 연계",fix:"축마다 성과 키워드를 짝지으세요. 상품=매출 실현·반품/클레임 예방, 해외 환경=수익성 확정·규제 회피(통관·송금), 국내 여건=원가 통제·유동성(지체상금·운전자금)."},
+    5: {sec:2,name:"조사 방법과 해석의 한계",what:"무역 통계, 전문 무역지원기관, 공관·경제단체, 광고·전문 리서치, 현지 직접 조사, 온라인 플랫폼, 총수입규모 ≠ 판매 가능 규모, TAM·SAM·SOM",fix:"기관 이름이 어느 방법에 들어가는지 헷갈립니다. K-stat·UN Comtrade는 무역 통계, KOTRA 보고서는 무역지원기관, 상무관실·대한상의는 공관·경제단체, 닐슨·유로모니터는 전문 리서치입니다."},
+    6: {sec:2,name:"조사 정보의 계약 조건 반영",what:"현지 소포장 선호, 강제인증 규제, 경쟁사 저가 정보, 장거리 해상 운송, 바이어의 관행적 외상 요구를 가격·납기·결제 조항에 연결",fix:"정보와 대응을 짝으로 기억하세요. 소포장→포장·라벨 비용 검토, 인증→취득 비용·시간(할랄 약 6개월), 경쟁사 가격→판매가·목표 마진, 운송→운임 동향 확인, 외상 요구→결제 조건 조정."},
+    7: {sec:2,name:"거래처 발굴 경로와 발굴·선정",what:"6대 발굴 채널(공공기관, 외교 공관, 사절단·전시회, 상업 명부, 매체 광고·현지 방문, 보완 경로)과 발굴(Long List) vs 선정(Short List)",fix:"발굴=Sourcing·후보군 탐색·Long List, 선정=Screening·정밀 검증·Short List입니다. Kompass·Yellow Pages는 상업 명부, 알리바바는 보완 경로입니다."},
+    8: {sec:2,name:"거래처 선정 5대 요소",what:"시장접근성, 수행능력, 지급능력, 거래 태도, 조건 적합성과 종합 평가 절차",fix:"주문량이 많다고 좋은 거래처가 아닙니다. 종합 평가 순서(주문량 확인 → 총원가·순이익 → 자금 회수가능성 → 재주문 지속성)와 요소별 점검 항목(유통망/생산능력/신용등급·부채비율/성실성/거래 조건)을 짝지으세요."},
+    9: {sec:3,name:"신용조사의 목적과 방법",what:"신용조사(Credit Inquiry)의 정의, 4대 목적, 상업등기부·재무제표·거래 이력·전문기관 보고서 교차 검증, 협상 조건 도출 도구로서의 신용조사",fix:"신용조사는 거절 수단이 아니라 '감당할 수 있는 안전한 결제조건'을 찾는 협상 도구라는 문장이 핵심입니다. K-SURE와 D&B는 전문 신용조사기관입니다."},
+    10: {sec:3,name:"국제거래 위험 3유형",what:"부도위험, 신용위험, 비상위험의 정의와 서류 하자 vs 은행 부도, 적하보험 vs 수출신용보험 구분",fix:"부도=법적 파산 등 객관적 지급불능(신용위험의 극단), 신용위험=고의적 지연·인수 거절, 비상위험=전쟁·송금 제한 등 국가 위험. 운송 중 물품 파손은 적하보험, 대금 미회수는 수출신용보험입니다."},
+    11: {sec:3,name:"신용조사 기준 3C와 확장 요소",what:"Character(상업도덕), Capital(자본력), Capacity(영업능력)와 Currency, Country, Condition, Collateral, 글로벌 5C",fix:"점검 내용으로 구분하세요. 성실성·평판=Character, 자본금·부채비율=Capital, 매출액·업력·유통망=Capacity. 담보·지급보증서는 Collateral, 국가 신용등급은 Country입니다."},
+    12: {sec:4,name:"수출입자 역할과 3대 축",what:"수출자와 수입자의 단계별 상호 역할, 인코텀즈에 따른 운송·보험 분담, 품목별 규제 차등, 물품·서류·대금 3축의 순환",fix:"신용장 발행·수입 승인·수입 통관은 수입자, 신용장 수취·물품 조달·해상보험 부보·선적·대금 회수는 수출자 쪽입니다. 운송·보험 의무는 정형거래조건(FOB·CIF·DDP 등)에 따라 나뉩니다."},
+    13: {sec:4,name:"3단계 구조와 결제 시점",what:"제1단계 수주·발주(계약 성립), 제2단계 수출 준비(이행 준비), 제3단계 물품 이동·결제(이행·마무리)와 결제 시점 차이",fix:"단계별 핵심 목적을 짝지으세요: 1단계=거래 조건 확정, 2단계=규격 일치·납기 준수, 3단계=물품 인도와 대금 회수의 결착. 결제 시점은 선지급 송금(선적 전), L/C 일람출급·CAD(선적 시점), O/A·D/A(화물 인수 후)."},
+    14: {sec:4,name:"무역계약 8대 기본 조건",what:"품질, 수량, 가격, 인도(Incoterms 2020), 선적, 결제, 포장, 보험·분쟁해결 조건의 내용",fix:"세부 용어가 어느 조건인지 묻습니다. M/L Clause=수량, 견본매매=품질, 위험·비용 이전 분기점=인도조건, 분할선적·환적=선적, T/T·L/C·D/P·D/A=결제, 화인=포장, 중재·준거법=보험·분쟁."},
+    15: {sec:4,name:"이행 준비·통관·운송·서류 일치",what:"이행 준비 5대 영역, 수출물류 5단계(통관→운송계약→적하보험→보세반입·선적→운송서류), 엄격 일치의 원칙",fix:"모든 일정 역산의 기준점은 계약서의 최종 선적기한입니다. 수출신고는 UNI-PASS, 선복 예약은 포워더, B/L은 유가증권, 선적 지연이 예상되면 L/C Amendment로 선적기한을 미리 연장합니다."},
+    16: {sec:4,name:"대금 회수와 사후관리",what:"네고, 수출대금 입금·외환 정산, 무역금융 상환, 관세 환급, 클레임 해결, 재주문 상담의 6단계",fix:"B/L을 받았다고 거래가 끝난 것이 아닙니다. 네고는 L/C 요건을 충족해야 하고 자동 매입이 아니며, 관세 환급도 수출신고필증·소요량증명서를 갖춰 신청해야 받는 것입니다."},
+    17: {sec:4,name:"수입 절차와 총소유비용(TCO)",what:"수입 4단계(대금 결제·서류 수취 → 수입통관 → 화물 반출·검수 → 국내 유통·회수)와 수입 총비용 산식",fix:"구매단가는 총비용의 일부일 뿐입니다. TCO = 구매단가 + 국제운임 + 적하보험료 + 관세·부가세 + 통관수수료·보세창고료 + 내륙운송비 + 무역금융 이자 + 불량 검수·폐기비용."},
+    18: {sec:5,name:"사례 1 바이어 선택",what:"K식품의 단일 생산 라인을 바이어 A(1,000개×$20, 선수금 30%)와 B(1,500개×$18, O/A 60일) 중 누구에게 배정할지",fix:"B는 매출이 $7,000 많지만 이익은 A가 $2,000 많고($4,000 vs $2,000), 선적 전 자금 소요는 A가 $10,000, B가 $25,000입니다. 신용조사도 A만 완료되어 A가 유리합니다."},
+    19: {sec:5,name:"사례 2 신규 바이어 신용 조건",what:"화장품 C사가 대형 신규 바이어 D사로부터 받은 5배 주문, O/A 90일, 1년 독점 판매권 제안과 대안적 거래 조건",fix:"D사는 홍보물만 있고 재무제표·유통 실적이 검증되지 않아 3C 모두 확인이 어렵습니다. 결론은 거절이 아니라 소량 시험 거래, 선수금 + 외상 단축, L/C, 실적 조건부 독점권으로 재협상하는 것입니다."},
+    20: {sec:5,name:"사례 3 납기 지연 의사결정",what:"E사가 설비 고장으로 납기를 못 맞출 때 기존 공정 유지(손실 $1,800)와 대체 외주 투입(비용 $800) 중 선택",fix:"대안 1 손실 = 페널티 $1,200 + 보관비 $600 = $1,800. 대안 2는 $800을 써서 $1,800을 피하므로 순개선 $1,000입니다. 판단 기준은 금액 크기가 아니라 회피 손실과의 비교(Net Benefit)입니다."},
+    21: {sec:5,name:"종합 사례와 거래가치 5축",what:"K식품의 As-Is 문제와 To-Be 개선 조치, 매출·이익·현금흐름·거래지속성·위험관리의 거래가치 5축",fix:"관리 영역과 5축 성과를 짝지으세요: 시장 접근=매출, 가격·원가=이익, 바이어 신용=현금/위험, 생산·납기=지속성, 사후 정산=회수/반복."},
+  },
+  ox: [
+    // 1단원
+    {sec:1,tp:1,truth:1,key:"fb",text:"국제거래 성립 절차의 각 단계는 일방향으로만 진행되지 않고, 조건이 바뀌면 시장조사와 재협의가 반복될 수 있다.",exp:"청약·협상 과정에서 단가·결제·납기 조건이 바뀔 때마다 추가 시장조사와 거래처 재협의가 되먹임(Feedback)된다."},
+    {sec:1,tp:1,truth:0,key:"fb",text:"국제거래 성립 절차는 품목선정부터 계약서 문서화까지 엄격하게 한 방향으로만 진행된다.",exp:"한 방향이 아니다. 절차는 병행·반복되는 비선형 피드백 구조다."},
+    {sec:1,tp:1,truth:1,key:"ci2",text:"신용조사는 접촉 초기의 1차 스크리닝과 계약 체결 직전의 2차 재조사로 두 번 실시하는 것이 원칙이다.",exp:"초기에는 기본 적격성을, 계약 직전에는 외상 한도와 결제 리스크를 확정하는 재조사를 한다."},
+    {sec:1,tp:1,truth:0,key:"ci2",text:"신용조사는 거래 초기에 한 번만 실시하면 충분하다.",exp:"한 번으로 끝나지 않는다. 계약 직전에 외상 한도·결제 리스크를 확정하는 2차 재조사를 반드시 해야 한다."},
+    {sec:1,tp:1,truth:1,key:"nak",text:"무역계약은 원칙적으로 낙성·불요식 계약이어서 유효한 승낙이 도달한 시점에 계약이 성립한다.",exp:"정식 계약서 서명은 그 뒤의 증빙 절차로 따로 진행될 수 있다."},
+    {sec:1,tp:1,truth:0,key:"nak",text:"무역계약은 정식 계약서에 서명해야 비로소 법적 구속력이 생긴다.",exp:"서명이 아니라 유효한 승낙이 도달한 시점에 이미 계약이 성립한다. 서명(문서화)은 사후 증빙 절차다."},
+    {sec:1,tp:1,truth:1,key:"q1",text:"품목선정 단계의 핵심 질문은 제품 경쟁력, 원가 구조, 국내외 공급망이 적합한가이다.",exp:"성립 흐름도의 단계별 핵심 의사결정 질문 중 품목선정에 해당한다."},
+    {sec:1,tp:2,truth:1,key:"s11a",text:"계약 성립 11단계에서 신용조사는 회답(Reply to Inquiry) 다음, 확정청약 앞에 온다.",exp:"04 상품조회 → 05 회답 → 06 신용조사 → 07 확정청약/주문 순서다."},
+    {sec:1,tp:2,truth:0,key:"s11a",text:"계약 성립 11단계에서 신용조사는 해외시장조사 바로 다음 단계이다.",exp:"시장조사 다음은 거래처선정이다. 신용조사는 6번째, 회답 다음 단계다."},
+    {sec:1,tp:2,truth:1,key:"co",text:"반대청약(Counter Offer)은 원청약의 조건 수정을 제의하며 원청약을 실효시킨다.",exp:"단가 인하, 납기 단축 등 조건을 바꾸자고 하면 원청약은 효력을 잃는다."},
+    {sec:1,tp:2,truth:0,key:"co",text:"반대청약은 모든 무역계약에서 반드시 거쳐야 하는 단계이다.",exp:"필수가 아니다. 원청약 조건이 한 번에 수용되면 반대청약 없이 승낙으로 계약이 성립한다."},
+    {sec:1,tp:2,truth:1,key:"po",text:"수출자의 오퍼보다 바이어의 주문서(PO) 발행이 먼저 이루어지는 역순 절차도 빈번하다.",exp:"주문서 선행 가능: 바이어의 주문서로 거래가 시작되는 경우도 많다."},
+    {sec:1,tp:2,truth:0,key:"po",text:"무역계약은 반드시 수출자의 오퍼가 먼저 있어야 시작되며 바이어가 먼저 주문할 수는 없다.",exp:"그렇지 않다. 바이어의 주문서(PO)가 먼저 발행되는 역순 절차도 빈번하다."},
+    {sec:1,tp:2,truth:1,key:"acc",text:"승낙(Acceptance)은 청약 또는 최종 반대청약 조건에 대한 절대적·무조건적 동의이며 법적 계약 성립 시점이다.",exp:"11단계 중 09 승낙/주문승낙에 해당한다."},
+    {sec:1,tp:2,truth:1,key:"firm",text:"확정청약(Firm Offer)은 유효기간 내에 철회할 수 없는 구속력 있는 청약이다.",exp:"07 확정청약/주문: 유효기간 내 철회 불가한 구속력 있는 계약 청약 또는 바이어의 정식 구매주문서."},
+    {sec:1,tp:2,truth:0,key:"firm",text:"확정청약은 유효기간 안이라도 청약자가 언제든 자유롭게 철회할 수 있다.",exp:"반대다. 확정청약은 유효기간 내 철회할 수 없는 구속력 있는 청약이다."},
+    {sec:1,tp:2,truth:1,key:"sc",text:"정식 계약서(Sales Contract)는 준거법, 중재, 불가항력 등 일반 거래약관을 완비해 서명한다.",exp:"11단계의 마지막 단계다."},
+    {sec:1,tp:2,truth:0,key:"note",text:"매약서(Sales Note)는 준거법·중재·불가항력 조항까지 완비한 최종 정식 계약서이다.",exp:"매약서는 핵심 조건(품명·수량·가격·결제)을 요약·확인하는 간이 계약서다. 일반 거래약관을 완비한 것은 정식 계약서다."},
+    {sec:1,tp:2,truth:1,key:"ess",text:"11단계를 기계적으로 외우는 것보다 품질·수량·가격·인도·결제 등 합의 조건의 명확성이 우선한다.",exp:"조건의 본질 우선 원칙이다."},
+    {sec:1,tp:3,truth:1,key:"same",text:"동일한 품질의 제품을 수출하더라도 거래 절차와 계약 조건에 따라 기업가치가 달라질 수 있다.",exp:"이 장의 출발 질문이다. 거래 조건이 매출·이익·현금흐름·위험에 영향을 준다."},
+    {sec:1,tp:3,truth:0,key:"same",text:"제품 품질이 같다면 계약 조건이 달라도 기업가치에 미치는 영향은 같다.",exp:"아니다. 거래 절차와 계약 조건에 따라 매출·이익·현금흐름·위험이 달라져 기업가치도 달라진다."},
+    {sec:1,tp:3,truth:1,key:"real",text:"외형적인 계약 규모나 표면상 매출액보다 최종 실현되는 순이익, 현금흐름, 위험 통제가 본질적 기업가치이다.",exp:"5대 원칙 중 '실질 가치 중심 의사결정'이다."},
+    {sec:1,tp:3,truth:0,key:"real",text:"기업가치를 판단할 때는 표면상 매출액과 계약 규모를 가장 우선해야 한다.",exp:"반대다. 실현되는 순이익, 현금흐름, 잠재 위험의 통제가 본질이다."},
+    {sec:1,tp:3,truth:1,key:"chain",text:"시장조사부터 사후관리까지 국제거래 전 과정은 하나의 통합 성과 사슬로 연결된다.",exp:"5대 원칙 중 '전 과정의 유기적 연계'다."},
+    {sec:1,tp:3,truth:0,key:"chain",text:"시장조사, 계약, 선적, 대금 회수는 서로 분절된 업무이므로 따로 관리하면 된다.",exp:"분절된 업무가 아니라 하나의 통합 성과 사슬로 연결된다."},
+    {sec:1,tp:3,truth:1,key:"admin",text:"무역 절차의 준수는 단순한 행정 규제 순응이 아니라 기업의 실질 가치를 높이고 손실 위험을 통제하는 경영 프로세스이다.",exp:"5대 원칙 중 '무역 절차의 경영학적 본질'이다."},
+    {sec:1,tp:3,truth:0,key:"admin",text:"무역 절차의 준수는 본질적으로 행정 규제에 따르는 것일 뿐 기업가치와는 관계가 없다.",exp:"행정 규제 순응이 아니라 실질 가치를 극대화하고 손실 위험을 통제하는 경영 프로세스다."},
+    {sec:1,tp:3,truth:1,key:"qd",text:"엄격한 품질 검사와 납기 준수는 원가 절감(이익 보전)이자 장기 바이어 신뢰(거래지속성)를 확보하는 핵심 축이다.",exp:"5대 원칙 중 '품질과 납기의 경영 성과 직결'이다."},
+    // 2단원
+    {sec:2,tp:4,truth:1,key:"mr",text:"해외시장조사는 판매 실현 가능성·수익성·자금 부담을 확정하는 사전 타당성 검증 단계이다.",exp:"단순한 기초 자료 수집을 넘어 수출 사업의 타당성을 미리 검증하는 경영 활동이다."},
+    {sec:2,tp:4,truth:0,key:"mr",text:"해외시장조사는 해외에 어떤 제품이 있는지 관찰하는 기초 자료 수집 절차이다.",exp:"그렇게 보면 틀린다. 제조원가, 유통 마진율, 운전자금 부담을 함께 계산해 사업 타당성을 검증하는 핵심 경영 활동이다."},
+    {sec:2,tp:4,truth:1,key:"prod",text:"상품 조사는 현지 소비자의 수요·선호, 품질 규격, 포장 형태와 색상 등을 조사한다.",exp:"상품 조사(Product)는 매출 실현과 반품·클레임 비용 예방으로 연결된다."},
+    {sec:2,tp:4,truth:0,key:"prod",text:"상품 조사는 주로 수입통관 절차, 관세, 비관세장벽을 확인하는 조사이다.",exp:"그것은 해외 환경 조사(Market)다. 상품 조사는 현지 수요·선호, 품질 규격, 포장 형태 등을 본다."},
+    {sec:2,tp:4,truth:1,key:"mkt",text:"해외 환경 조사는 잠재 매출액과 마진율을 현실적으로 결정하고 통관 불허 및 외환 송금 지연 위험을 막는다.",exp:"해외 환경 조사(Market)의 성과 연계는 수익성 확정 & 규제 회피다."},
+    {sec:2,tp:4,truth:1,key:"int",text:"국내 여건 조사는 생산능력, 원재료·부품 공급 가능성, 약속한 납기를 맞출 수 있는지를 본다.",exp:"국내 여건 조사(Internal)는 원가 통제 & 유동성 관리와 연결된다."},
+    {sec:2,tp:4,truth:0,key:"int",text:"국내 여건 조사는 현지 유통망의 적합성과 관세를 확인해 수익성을 확정하는 조사이다.",exp:"현지 유통망·관세는 해외 환경 조사의 항목이다. 국내 여건 조사는 원가 통제와 운전자금 조달 계획(지체상금 방지)으로 연결된다."},
+    {sec:2,tp:5,truth:1,key:"tot",text:"어느 국가의 총 수입규모가 크다고 해서 우리 제품의 판매 가능 규모가 큰 것은 아니다.",exp:"지배적 경쟁자, 비관세 장벽, 높은 유통 마진이 있으면 진입·유지 비용이 훨씬 클 수 있다."},
+    {sec:2,tp:5,truth:0,key:"tot",text:"특정 국가의 해당 품목 총수입액이 세계 최대라면 그 국가를 1순위 진출국으로 삼아야 한다.",exp:"무조건 그렇지 않다. 경쟁사 점유율·규제 비용·물류·마케팅비를 뺀 순유효시장(SAM/SOM)과 실현 가능한 순이익이 우선이다."},
+    {sec:2,tp:5,truth:1,key:"som",text:"외형적 총수입 통계에서 경쟁사 점유율, 규제 준수 비용, 현지 물류·마케팅비를 차감한 순유효시장(SAM/SOM)을 다시 산출해야 한다.",exp:"실무 의사결정 지침(순유효시장 도출)이다."},
+    {sec:2,tp:5,truth:1,key:"kstat",text:"한국무역협회 K-stat과 UN Comtrade는 시장조사 방법 중 무역 통계 자료에 해당한다.",exp:"관세청 무역통계, K-stat, UN Comtrade, IMF·OECD·세계은행 통계가 무역 통계 자료다."},
+    {sec:2,tp:5,truth:0,key:"kstat",text:"닐슨, 유로모니터 같은 민간 조사기관 보고서는 무역 통계 자료에 해당한다.",exp:"닐슨·유로모니터 유료 보고서는 '광고 및 전문 리서치'에 해당한다."},
+    {sec:2,tp:5,truth:1,key:"field",text:"현지 유통 매장 방문(점두 조사)과 표적 소비자 심층 인터뷰는 현지 직접 조사 방법이다.",exp:"잠재 현지 파트너 미팅도 현지 직접 조사에 들어간다."},
+    {sec:2,tp:5,truth:0,key:"field",text:"재외공관 상무관실의 현지 보고는 현지 직접 조사 방법에 해당한다.",exp:"재외공관(대사관·영사관 상무관실) 보고는 '공관 및 경제단체' 방법이다."},
+    {sec:2,tp:5,truth:0,key:"tam",text:"SOM은 전체 시장 규모를 뜻하고 TAM은 실제로 차지할 수 있는 시장을 뜻한다.",exp:"반대다. TAM이 전체 시장, SAM이 유효시장, SOM이 실제로 차지할 수 있는 순유효시장이다."},
+    {sec:2,tp:6,truth:1,key:"pack",text:"현지 소비자가 소포장·개별포장을 선호한다면 포장 비용과 개별 라벨 부착 작업 등 추가 비용을 상쇄할 수 있는지 검토해야 한다.",exp:"시장조사 정보(소포장 선호)를 포장·가격 조건에 반영하는 예다."},
+    {sec:2,tp:6,truth:1,key:"cert",text:"현지 필수 강제인증이 있으면 취득 비용과 시간을 계약에 반영해야 하며, 인증이 늦어지면 판매 시작 시기를 놓칠 수 있다.",exp:"강의 예시로 할랄 인증은 준비에 약 6개월이 걸린다."},
+    {sec:2,tp:6,truth:0,key:"cert",text:"현지 강제인증은 계약 체결 뒤에 준비해도 판매 일정에는 영향이 없다.",exp:"영향이 있다. 인증 준비에 시간이 걸려(할랄 약 6개월) 늦어지면 판매를 시작할 시장 기회를 놓칠 수 있다."},
+    {sec:2,tp:6,truth:1,key:"comp",text:"현지 경쟁사 제품과 저가 가격 정보는 판매가격과 목표 마진을 정하는 데 반영한다.",exp:"조사 정보 → 가격 조건 반영의 예다."},
+    {sec:2,tp:6,truth:1,key:"oa",text:"바이어가 관행적으로 외상(O/A) 결제를 요구한다는 정보는 결제 조건 조정(선지급, 분할지급 등)으로 연결해야 한다.",exp:"시장조사에서 발견한 결제 관행을 계약서의 결제 조항으로 연결하는 예다."},
+    {sec:2,tp:7,truth:1,key:"ll",text:"거래선 발굴(Sourcing) 단계의 결과물은 잠재 거래선 명부(Long List)이다.",exp:"발굴은 후보군을 폭넓게 탐색하고 연락처를 모으는 단계다."},
+    {sec:2,tp:7,truth:0,key:"ll",text:"거래선 발굴 단계에서 최종 계약 파트너 명단(Short List)이 확정된다.",exp:"Short List 확정은 '선정(Screening)' 단계의 결과물이다. 발굴의 결과물은 Long List다."},
+    {sec:2,tp:7,truth:1,key:"sl",text:"거래선 선정(Screening) 단계에서는 신용조사, 수행 역량, 거래 태도, 재무 안정성을 검증해 Short List를 확정한다.",exp:"선정은 정밀 검증 및 압축 단계다."},
+    {sec:2,tp:7,truth:0,key:"sl",text:"대량 주문을 제의한 바이어라면 선정 단계의 교차 검증 없이 바로 계약 대상으로 정해도 된다.",exp:"대량 주문이라도 대금 회수 위험과 공급 역량을 교차 검증하지 않으면 기업가치 훼손 위험이 있다."},
+    {sec:2,tp:7,truth:1,key:"spam",text:"발굴 단계에서는 기초 취급 품목이 일치하는지 1차 검토해 무효 문의(Spam Inquiry) 비용을 줄인다.",exp:"단순 명부 확보에 그치지 않는 것이 발굴 단계의 실무 유의점이다."},
+    {sec:2,tp:7,truth:1,key:"kompass",text:"Kompass, Yellow Pages 같은 글로벌 무역 디렉터리는 '상업 명부 및 디렉터리' 발굴 경로이다.",exp:"국가별 공식 수입업체 명부 데이터베이스도 여기에 들어간다."},
+    {sec:2,tp:7,truth:0,key:"kompass",text:"알리바바 같은 온라인 B2B 플랫폼은 공공 무역지원기관 경로에 해당한다.",exp:"온라인 B2B 플랫폼은 '보완 경로'다. 공공 무역지원기관은 KOTRA·KITA·대한상공회의소다."},
+    {sec:2,tp:8,truth:1,key:"x2",text:"경쟁 바이어보다 주문 수량을 2배 많이 제시한 바이어라도 무조건 더 좋은 거래처는 아니다.",exp:"주문량 확인 → 총원가·순이익 산출 → 자금 회수가능성 검토 → 재주문 지속성 판단으로 종합 평가한다."},
+    {sec:2,tp:8,truth:0,key:"x2",text:"거래처 선정에서는 주문 규모가 가장 큰 바이어를 고르는 것이 원칙이다.",exp:"단순 주문 규모가 아니라 유통 커버리지, 운영 인프라, 재무 건전성, 거래 태도를 종합 검증해야 한다."},
+    {sec:2,tp:8,truth:1,key:"fin",text:"거래처 선정 기준 중 지급능력(Financial Solvency)은 계좌, 신용등급, 부채비율 등을 점검한다.",exp:"5대 요소 중 03 지급능력이다."},
+    {sec:2,tp:8,truth:0,key:"fin",text:"거래처의 유통망과 온·오프라인 채널 보유 여부는 지급능력 항목에서 점검한다.",exp:"유통망·채널 보유는 '시장접근성(Market Access)' 항목이다. 지급능력은 계좌·신용등급·부채비율이다."},
+    {sec:2,tp:8,truth:1,key:"att",text:"상담 성실성, 이메일 회신 속도, 합리적 협상 태도는 거래 태도(Business Attitude)의 점검 항목이다.",exp:"5대 요소 중 04 거래 태도다."},
+    {sec:2,tp:8,truth:1,key:"ops",text:"생산능력, 설립 연도, 창고·트럭 같은 물류 인프라는 수행능력(Operational Capacity)의 점검 항목이다.",exp:"5대 요소 중 02 수행능력이다."},
+    // 3단원
+    {sec:3,tp:9,truth:1,key:"def",text:"신용조사는 무역계약 체결 전에 상대방의 계약 이행 능력, 대금 지급 능력, 성실성을 체계적으로 조사하는 절차이다.",exp:"거래 성사 및 대금 회수 가능성을 객관적으로 판단하기 위한 절차다."},
+    {sec:3,tp:9,truth:1,key:"tool",text:"신용조사는 상대방을 거절하기 위한 수단이 아니라 감당할 수 있는 안전한 결제조건을 도출하는 협상 기초 자료이다.",exp:"선수금 요구, 취소불능 L/C, 외상한도 축소 등 신용도에 맞는 조건을 설계해 수주 기회를 살린다."},
+    {sec:3,tp:9,truth:0,key:"tool",text:"신용조사의 주된 목적은 신용이 낮은 바이어와의 거래를 거절하는 것이다.",exp:"거절의 수단이 아니라 협상 조건을 도출하는 도구다. 신용도에 맞는 결제조건을 설계해 수주 기회를 살린다."},
+    {sec:3,tp:9,truth:1,key:"lim",text:"외상 한도(Credit Limit)와 결제조건 설정은 신용조사의 4대 목적 중 하나이다.",exp:"4대 목적: 거래 개시 여부 결정, 외상 한도·결제조건 설정, 대손 위험 사전 예방, 안정적 거래 관계 유지."},
+    {sec:3,tp:9,truth:1,key:"ksure",text:"한국무역보험공사(K-SURE)와 D&B(Dun & Bradstreet)는 전문 신용조사기관 보고서를 얻는 곳이다.",exp:"수집 자료 교차 검증 중 '전문 신용조사기관 보고서 활용'이다."},
+    {sec:3,tp:9,truth:0,key:"reg",text:"상업등기부등본과 사업자등록증으로는 바이어의 부채비율과 현금흐름 건전성을 확인한다.",exp:"등기부·사업자등록증은 법인 실존 여부, 대표권, 사업 목적을 확인한다. 부채비율·현금흐름은 공인 재무제표로 본다."},
+    {sec:3,tp:9,truth:0,key:"once",text:"신용조사 자료는 한 가지 출처만 확인하면 충분하다.",exp:"등기부, 재무제표, 거래 이력·평판, 전문기관 보고서를 다각적으로 교차 검증(Cross-Check)해야 한다."},
+    {sec:3,tp:10,truth:1,key:"ins",text:"부도위험은 바이어의 법적 파산, 화의 신청, 법정관리 등 객관적 지급불능 상태로 신용위험의 가장 극단적인 형태이다.",exp:"바이어 자체의 자산 청산 및 소멸에 기인한다."},
+    {sec:3,tp:10,truth:0,key:"ins",text:"바이어가 정당한 사유 없이 물품 인수를 거절하는 것은 부도위험에 해당한다.",exp:"고의적 결제 지연·인수 거절·지급 거절은 '신용위험'이다. 부도위험은 법적 파산 등 객관적 지급불능이다."},
+    {sec:3,tp:10,truth:1,key:"pol",text:"수입국의 전쟁, 정변, 정부의 외환 송금 제한은 비상위험(Political/Country Risk)에 해당한다.",exp:"비상위험은 개별 기업 신용도를 넘어서는 통제 불가능한 국가 위험이다."},
+    {sec:3,tp:10,truth:0,key:"pol",text:"비상위험은 바이어 개별 기업의 신용도를 개선하면 통제할 수 있는 위험이다.",exp:"통제할 수 없다. 비상위험은 개별 기업 신용도를 초월하는 불가항력적 국가 리스크다."},
+    {sec:3,tp:10,truth:1,key:"disc",text:"L/C 거래에서 서류 불일치(Discrepancy)로 은행이 지급을 거절하는 것은 수출자의 서류 작성 하자이지 은행 부도가 아니다.",exp:"서류 하자와 개설은행 자체의 부도(순수 금융기관 신용위험)는 구분해서 대응해야 한다."},
+    {sec:3,tp:10,truth:0,key:"disc",text:"신용장 거래에서 은행이 서류 불일치를 이유로 지급을 거절했다면 개설은행의 부도 위험으로 보아야 한다.",exp:"서류 불일치로 인한 거절은 수출자의 서류 하자다. 개설은행 부도는 서류 하자가 없는데도 은행이 파산해 지급하지 못하는 경우다."},
+    {sec:3,tp:10,truth:1,key:"cargo",text:"운송 중 폭풍우, 침몰, 충돌로 물품이 멸실·파손된 손해는 적하보험으로 보상받는다.",exp:"적하보험(Marine Cargo Insurance)은 물적 손해를 담보한다."},
+    {sec:3,tp:10,truth:0,key:"cargo",text:"바이어 파산으로 수출 대금을 회수하지 못한 손실은 적하보험으로 보상받는다.",exp:"대금 미회수(신용 손실)는 수출신용보험이 보장한다. 적하보험은 운송 중 물품의 멸실·파손을 담보한다."},
+    {sec:3,tp:10,truth:1,key:"fx",text:"환율 변동 위험은 환헤지나 선도환으로 관리한다.",exp:"추가 거래 위험 식별: 운송 중 멸실(적하보험), 환율 변동(환헤지/선도환), 품질 클레임(사전검사), 통관 거부(규제·인증 사전점검)."},
+    {sec:3,tp:11,truth:1,key:"char",text:"3C 중 Character(상업도덕)는 대표자와 기업의 성실성, 업계 평판, 계약 준수 태도, 결제 의지를 본다.",exp:"고의적 사기·악성 클레임 위험과 연결된다."},
+    {sec:3,tp:11,truth:0,key:"char",text:"3C 중 Character는 자본금, 자기자본비율, 부채비율을 점검하는 항목이다.",exp:"자본금·부채비율은 Capital(자본력)이다. Character는 성실성·평판·결제 의지를 본다."},
+    {sec:3,tp:11,truth:1,key:"capa",text:"Capacity(영업능력)는 연간 매출액, 업력, 비즈니스 경험, 유통망과 판매력을 점검한다.",exp:"지속 주문·대량 주문 가능성과 연결된다."},
+    {sec:3,tp:11,truth:0,key:"capa",text:"Capacity는 제공 가능한 물적 담보와 금융기관의 지급보증서를 점검하는 항목이다.",exp:"담보·지급보증서는 확장 항목 Collateral(담보제공)이다. Capacity는 매출액·업력·유통망을 본다."},
+    {sec:3,tp:11,truth:1,key:"basic3",text:"기본 3C는 Character, Capital, Capacity이다.",exp:"상업도덕·자본력·영업능력을 필수 기초 조사로 둔다."},
+    {sec:3,tp:11,truth:0,key:"basic3",text:"기본 3C는 Character, Capital, Collateral이다.",exp:"기본 3C의 세 번째는 Capacity(영업능력)다. Collateral은 확장 항목이다."},
+    {sec:3,tp:11,truth:1,key:"cur",text:"Currency(결제통화)는 결제 통화의 안정성, 환율 변동성, 태환성 및 송금 가능 여부를 본다.",exp:"확장 항목이다."},
+    {sec:3,tp:11,truth:1,key:"5c",text:"일반적인 국제금융·무역 평가 표준은 Character, Capacity, Capital, Collateral, Conditions의 5C 체계이다.",exp:"교재의 '3C + 확장 중 2개'는 교육 편의를 위한 약식 체계다."},
+    {sec:3,tp:11,truth:0,key:"apply",text:"실무에서는 3C와 확장 요소 7가지를 모든 거래에 똑같은 깊이로 적용한다.",exp:"3C를 필수 기초 조사로 두고, 국가 위험이나 거래 규모에 따라 확장 요소를 선택적으로 결합한다."},
+    // 4단원
+    {sec:4,tp:12,truth:1,key:"inco",text:"운송과 보험 의무는 Incoterms 2020 정형거래조건(FOB, CIF, DDP 등)의 합의에 따라 당사자 간에 분담된다.",exp:"정형거래조건 합의 분담 원칙이다."},
+    {sec:4,tp:12,truth:0,key:"inco",text:"국제거래에서 운송과 보험은 항상 수출자가 부담한다.",exp:"항상이 아니다. 정형거래조건(FOB, CIF, DDP 등) 합의에 따라 분담이 달라진다."},
+    {sec:4,tp:12,truth:1,key:"reg2",text:"수출입 승인 및 요건 확인은 모든 품목에 일률적으로 적용되지 않고 통합공고와 개별법에 따라 차등 적용된다.",exp:"규제·요건 확인의 차등성 원칙이다."},
+    {sec:4,tp:12,truth:0,key:"reg2",text:"수출입 승인 요건은 모든 품목에 똑같이 적용된다.",exp:"품목별 통합공고와 관련 개별법에 따라 차등 적용된다."},
+    {sec:4,tp:12,truth:1,key:"axis",text:"국제거래는 물품의 이동, 서류의 인도, 대금의 결제라는 3개 축이 시간차를 두고 맞물려 순환한다.",exp:"국제거래 3대 축의 순환 체계다."},
+    {sec:4,tp:12,truth:1,key:"lcopen",text:"수출입자 역할 비교에서 신용장 발행과 수입 승인은 수입자의 역할이다.",exp:"수출자는 신용장을 수취하고, 수입자가 신용장을 발행한다."},
+    {sec:4,tp:12,truth:0,key:"lcopen",text:"수출입자 역할 비교에서 신용장 발행은 수출자의 역할이다.",exp:"신용장은 수입자가 발행하고 수출자가 수취한다."},
+    {sec:4,tp:13,truth:1,key:"st1",text:"국제거래 제1단계(수주 및 발주)의 핵심 목적은 법적 구속력 있는 거래 조건을 확정하고 계약 불이행 리스크를 미리 차단하는 것이다.",exp:"제1단계 = 계약 성립."},
+    {sec:4,tp:13,truth:1,key:"st2",text:"제2단계(수출 준비)에는 출하 전 품질·규격 검사, 수출 포장·화인 표시, 상업송장·포장명세서 작성이 들어간다.",exp:"핵심 목적은 계약 규격 일치와 납기 준수를 위한 공정 관리다."},
+    {sec:4,tp:13,truth:0,key:"st2",text:"수출통관과 적하보험 부보는 제2단계(수출 준비)에 속한다.",exp:"수출통관·운송계약·적하보험 부보·선적은 제3단계(물품 이동 및 결제)에 속한다."},
+    {sec:4,tp:13,truth:1,key:"st3",text:"제3단계(물품 이동 및 결제)의 핵심 목적은 물품 인도와 대금 회수의 완전한 결착이다.",exp:"수출통관부터 대금 회수·사후 정산까지가 제3단계다."},
+    {sec:4,tp:13,truth:0,key:"st3",text:"제3단계의 핵심 목적은 거래 조건을 확정하고 계약 불이행 리스크를 미리 차단하는 것이다.",exp:"그것은 제1단계의 목적이다. 제3단계는 물품 인도와 대금 회수의 결착이 목적이다."},
+    {sec:4,tp:13,truth:1,key:"pay",text:"O/A나 D/A 조건에서는 대금 결제가 화물 인수 후에 이루어진다.",exp:"결제 시점: 선지급 송금(선적 전), L/C 일람출급·CAD(선적 시점), O/A·D/A(화물 인수 후)."},
+    {sec:4,tp:13,truth:0,key:"pay",text:"선지급 송금 조건에서는 대금이 화물 인수 후에 결제된다.",exp:"선지급 송금은 선적 전에 결제된다. 화물 인수 후 결제는 외상 O/A·D/A다."},
+    {sec:4,tp:14,truth:1,key:"ml",text:"과부족용인조항(M/L Clause)은 무역계약 8대 조건 중 수량조건에 명시한다.",exp:"수량조건: 포장 단위별 개수, 중량, 산적화물 과부족용인조항."},
+    {sec:4,tp:14,truth:0,key:"ml",text:"과부족용인조항(M/L Clause)은 품질조건에 명시한다.",exp:"M/L Clause는 수량조건이다. 품질조건은 견본매매·표준품매매·규격매매 등이다."},
+    {sec:4,tp:14,truth:1,key:"del",text:"인도조건(Incoterms 2020)은 수출입자 간 위험과 비용이 넘어가는 분기점을 확정한다.",exp:"FOB, CIF, DDP 등이 인도조건이다."},
+    {sec:4,tp:14,truth:1,key:"ship",text:"분할선적과 환적 허용 여부는 선적조건에서 정한다.",exp:"선적조건: 선적기한, 선적항·양륙항, 분할선적 및 환적 허용 여부."},
+    {sec:4,tp:14,truth:0,key:"ship",text:"분할선적과 환적 허용 여부는 포장조건에서 정한다.",exp:"선적조건에서 정한다. 포장조건은 수출용 포장 사양과 화인 표시다."},
+    {sec:4,tp:14,truth:1,key:"lcprod",text:"바이어로부터 신용장(L/C)을 개설받았더라도 조건을 확인하지 않고 즉시 생산에 착수해서는 안 된다.",exp:"강의 질문: L/C를 받았다면 확인 없이 즉시 생산에 착수해도 되는가? 계약 조건과 L/C 조건의 일치 여부를 먼저 확인해야 한다."},
+    {sec:4,tp:14,truth:0,key:"arb",text:"적하보험 부보 조건(A/B/C)과 중재기관·준거법 조항은 결제조건에 들어간다.",exp:"8대 조건 중 '보험 및 분쟁해결' 조건이다. 결제조건은 T/T·L/C·D/P·D/A 등 결제 방식과 시기다."},
+    {sec:4,tp:15,truth:1,key:"lsd",text:"모든 이행 준비와 일정 역산의 기준점은 계약서에 약정된 최종 선적기한(Latest Shipment Date)이다.",exp:"제2단계 계약 이행 준비의 핵심 기준이다."},
+    {sec:4,tp:15,truth:0,key:"lsd",text:"이행 준비 일정은 공장의 생산 가능 일자를 기준으로 앞에서부터 잡는다.",exp:"기준점은 계약서의 최종 선적기한이며, 그로부터 거꾸로 역산해 관리한다."},
+    {sec:4,tp:15,truth:1,key:"uni",text:"수출통관은 관세청 전자통관시스템(UNI-PASS)으로 수출신고를 하고 세관 심사 후 수출신고필증을 받는다.",exp:"수출물류 5단계 중 01 수출통관이다."},
+    {sec:4,tp:15,truth:1,key:"insall",text:"적하보험은 약관상 담보범위를 확인해야 하며 모든 손실을 무조건 보상하지 않는다.",exp:"수출물류 5단계 중 03 적하보험 부보의 유의점이다."},
+    {sec:4,tp:15,truth:0,key:"insall",text:"적하보험에 가입하면 운송 중 생긴 모든 손실이 무조건 보상된다.",exp:"무조건 보상하지 않는다. 약관상 담보범위를 반드시 확인해야 한다."},
+    {sec:4,tp:15,truth:1,key:"bl",text:"선하증권(B/L)은 선사가 발급하는 유가증권이며 항공 운송에서는 항공화물운송장(AWB)을 받는다.",exp:"수출물류 5단계 중 05 운송서류 발급이다."},
+    {sec:4,tp:15,truth:1,key:"strict",text:"엄격 일치의 원칙에 따라 품명은 신용장·계약서 표기와 한 글자도 다르지 않게 일치해야 한다.",exp:"품명, 수량·중량, 선적일자, 당사자 정보(Consignee, Notify Party)가 필수 일치 항목이다."},
+    {sec:4,tp:15,truth:0,key:"strict",text:"상업송장의 품명은 신용장 표기와 뜻만 같으면 철자가 달라도 문제없다.",exp:"엄격 일치의 원칙(Strict Compliance): 품명은 단 한 글자의 오차도 없이 일치해야 한다."},
+    {sec:4,tp:15,truth:1,key:"amend",text:"선박 지연·결항으로 선적 일정이 바뀌면 바이어와 협의해 선적기한 연장(L/C Amendment)을 미리 확보해야 한다.",exp:"그래야 대금 회수 불능 위험을 막을 수 있다."},
+    {sec:4,tp:15,truth:0,key:"pl",text:"포장명세서(Packing List)는 최종 청구 금액과 거래 세부 내역을 담은 서류이다.",exp:"최종 청구 금액은 상업송장(Commercial Invoice)이다. 포장명세서는 포장 단위, 개수, 순중량·총중량을 적는다."},
+    {sec:4,tp:16,truth:1,key:"bldone",text:"선적이 끝나 선하증권(B/L)을 받았다고 해서 무역거래가 모두 끝난 것은 아니다.",exp:"네고, 입금·외환 정산, 무역금융 상환, 관세 환급, 클레임 해결, 재주문 상담까지 이어진다."},
+    {sec:4,tp:16,truth:0,key:"bldone",text:"선하증권(B/L)을 손에 쥐면 수출자의 무역거래는 사실상 종료된다.",exp:"끝이 아니다. 대금 회수와 사후관리 6단계가 남아 있다."},
+    {sec:4,tp:16,truth:1,key:"nego",text:"네고(매입)는 L/C 요건을 충족해야 가능하며 모든 거래가 자동으로 매입되는 것은 아니다.",exp:"환어음과 선적서류를 외국환은행에 제시해 매입 또는 추심을 의뢰한다."},
+    {sec:4,tp:16,truth:1,key:"refund",text:"관세 환급은 수출신고필증과 소요량증명서를 갖춰 신청해야 받을 수 있다.",exp:"관세환급특례법에 따라 원자재 수입 시 낸 관세를 돌려받는 것이며 자동으로 생기는 수익이 아니다."},
+    {sec:4,tp:16,truth:0,key:"refund",text:"수출 관세 환급은 수출이 끝나면 별도 신청 없이 자동으로 지급된다.",exp:"자동이 아니다. 적법한 수출신고필증과 소요량증명서를 갖춰 신청해야 한다."},
+    {sec:4,tp:16,truth:1,key:"tf",text:"선적 전에 융자받은 무역금융(수출지원자금)의 원리금은 대금 회수 후 상환·정산한다.",exp:"대금 회수 6단계 중 03 무역금융 상환 및 수수료 정산이다."},
+    {sec:4,tp:16,truth:1,key:"claim",text:"바이어 클레임이 들어오면 원인을 규명해 보험·운송사 책임을 확인하고 대체품 선적이나 감액으로 신속히 합의한다.",exp:"대금 회수 6단계 중 05 클레임 접수 및 해결이다."},
+    {sec:4,tp:17,truth:1,key:"cheap",text:"가장 낮은 단가를 제시한 해외 공급자가 무조건 최선의 선택은 아니다.",exp:"구매단가는 총비용의 일부다. 운임·보험·관세·통관·금융 이자·불량 폐기비용까지 합한 총소유비용(TCO)으로 평가한다."},
+    {sec:4,tp:17,truth:0,key:"cheap",text:"수입 공급자는 구매단가(FOB/CIF 견적가)가 가장 낮은 곳을 고르면 총비용도 가장 낮다.",exp:"아니다. 구매단가는 총비용의 일부일 뿐이므로 총소유비용(TCO)으로 비교해야 한다."},
+    {sec:4,tp:17,truth:1,key:"tco",text:"수입 총비용 산식에는 무역금융 이자와 불량 검수·폐기비용도 포함된다.",exp:"TCO = 구매단가 + 국제운임 + 적하보험료 + 관세·수입부가세 + 통관수수료/보세창고료 + 내륙운송비 + 무역금융 이자 + 불량 검수·폐기비용."},
+    {sec:4,tp:17,truth:0,key:"tco",text:"수입 총비용은 구매단가, 국제운임, 관세만 더하면 된다.",exp:"적하보험료, 통관수수료·보세창고료, 내륙운송비, 무역금융 이자, 불량 검수·폐기비용까지 더해야 한다."},
+    {sec:4,tp:17,truth:1,key:"imp2",text:"수입통관 단계에서는 수입신고, 품목별 수입요건·인증 확인, 관세와 부가가치세 납부를 한다.",exp:"수입 4단계 중 2단계다. 수입신고필증을 교부받는다."},
+    // 5단원
+    {sec:5,tp:18,truth:1,key:"c1p",text:"사례 1에서 회계상 이익은 바이어 A($4,000)가 바이어 B($2,000)보다 크다.",exp:"A: $20,000 - $16,000 = $4,000, B: $27,000 - $25,000 = $2,000."},
+    {sec:5,tp:18,truth:0,key:"c1p",text:"사례 1에서 바이어 B는 매출이 더 크므로 회계상 이익도 A보다 크다.",exp:"B의 매출이 $7,000 더 크지만 이익은 A가 $4,000, B가 $2,000으로 A가 크다."},
+    {sec:5,tp:18,truth:1,key:"c1c",text:"사례 1에서 선적 전에 회사가 자체 조달해야 하는 자금은 A가 $10,000, B가 $25,000이다.",exp:"A는 선수금 30%($6,000)를 받으므로 $16,000 - $6,000 = $10,000, B는 선수금이 없어 $25,000 전액이다."},
+    {sec:5,tp:18,truth:0,key:"c1c",text:"사례 1에서 선적 전 자금 부담은 바이어 B 쪽이 더 작다.",exp:"B는 선수금 없이 O/A 60일이라 $25,000 전액을 먼저 조달해야 한다. A는 $10,000이다."},
+    {sec:5,tp:18,truth:1,key:"c1d",text:"사례 1의 최종 권고는 이익·현금흐름·신용 위험 관점에서 바이어 A에게 생산 라인을 배정하는 것이다.",exp:"A는 이익이 크고 선적과 동시에 잔금을 회수하며 신용조사도 완료되었다."},
+    {sec:5,tp:18,truth:0,key:"c1d",text:"사례 1에서 바이어 B는 신용조사가 완료되어 신용도가 양호한 것으로 확인되었다.",exp:"신용조사를 마친 쪽은 A다. B는 신용조사 미완료(바이어 정보 부족)다."},
+    {sec:5,tp:18,truth:1,key:"c1m",text:"사례 1에서 총매출 대비 마진율은 A가 20%, B가 7.4%이다.",exp:"A: 4,000/20,000 = 20%, B: 2,000/27,000 ≈ 7.4%."},
+    {sec:5,tp:19,truth:1,key:"c2a",text:"사례 2의 D사는 재무제표 제출을 거부해 3C 중 Capital(자본력)을 객관적으로 확인하기 어렵다.",exp:"재무 정보 비공개로 재무 상태를 확인할 수 없다."},
+    {sec:5,tp:19,truth:0,key:"c2a",text:"사례 2의 D사는 세련된 영문 소개서와 웹사이트를 갖추었으므로 Character(상업도덕)가 검증된 것으로 본다.",exp:"홍보물은 외형일 뿐이다. 실제 거래 신뢰도와 평판은 확인되지 않아 Character도 검증되지 않았다."},
+    {sec:5,tp:19,truth:1,key:"c2b",text:"초도 거래에서 평소의 5배 주문이라는 이유만으로 O/A 90일과 1년 독점 조건을 즉시 수용해서는 안 된다.",exp:"90일 외상은 대금 미회수 위험이, 1년 독점은 다른 거래 기회를 잃을 위험이 있다."},
+    {sec:5,tp:19,truth:0,key:"c2b",text:"사례 2에서 C사는 무역사기로 판단되므로 D사의 제안을 즉시 거절하는 것이 정답이다.",exp:"사례는 무역사기로 단정하지 않는다. 거절이 아니라 통제 가능한 대안 조건으로 재협상하는 것이 핵심 원칙이다."},
+    {sec:5,tp:19,truth:1,key:"c2c",text:"사례 2의 대안으로 소량 시험 주문 후 단계적 확대, 선수금과 외상 기간 단축, 신용장 활용, 판매 실적에 따른 조건부 독점권 부여가 있다.",exp:"사업 기회를 살리면서 위험을 통제하는 대안적 거래 조건이다."},
+    {sec:5,tp:19,truth:1,key:"c2d",text:"사례 2의 현금 축 해설은 선수금 30% 이상 확보와 잔금 결제기간 30일 이내 단축으로 운전자금 경색을 막는 것이다.",exp:"거래가치 5축 중 [현금] 운전자금 경색 방지."},
+    {sec:5,tp:19,truth:0,key:"c2d",text:"사례 2에서 90일 외상은 금융비용이 없으므로 이익 계산에서 따로 고려하지 않아도 된다.",exp:"90일 외상에 따른 금융비용(이자)과 대손 충당금 부담을 차감한 뒤에도 마진이 남는지 계산해야 한다."},
+    {sec:5,tp:20,truth:1,key:"c3a",text:"사례 3에서 대안 1(기존 공정 유지)의 확정 손실은 페널티 $1,200과 보관비 $600을 합한 $1,800이다.",exp:"$1,200 + $600 = $1,800."},
+    {sec:5,tp:20,truth:0,key:"c3a",text:"사례 3에서 대안 1의 확정 손실은 $1,200이다.",exp:"페널티 $1,200에 현지 보관료 등 $600이 더해져 $1,800이다."},
+    {sec:5,tp:20,truth:1,key:"c3b",text:"사례 3에서 긴급 외주비 $800은 $1,800의 손실을 피하기 위한 합리적 지출이다.",exp:"$800을 써서 $1,800을 피하므로 순개선 효과가 $1,000이다."},
+    {sec:5,tp:20,truth:0,key:"c3b",text:"사례 3에서 대체 외주비 $800은 추가 비용이므로 회사의 낭비로 보아야 한다.",exp:"낭비가 아니다. 회피하는 손실 $1,800과 비교하면 $1,000의 순이익 개선이 생기는 합리적 지출이다."},
+    {sec:5,tp:20,truth:1,key:"c3c",text:"사례 3에서 대안 2는 단기 현금 지출이 늘지만 납기를 지켜 바이어 신뢰와 반복 거래에 긍정적이다.",exp:"거래지속성 관점의 해설이다."},
+    {sec:5,tp:20,truth:1,key:"c3d",text:"추가 비용 지출은 금액의 크기가 아니라 회피 손실액과의 비교(Net Benefit)와 거래가치 5축에 주는 영향으로 판단한다.",exp:"사례 3의 핵심 요약이다."},
+    {sec:5,tp:20,truth:0,key:"c3d",text:"추가 비용은 금액이 작을수록 항상 좋은 선택이므로 지출하지 않는 대안을 우선한다.",exp:"금액의 단순 크기가 아니라 회피 손실과의 비교(Net Benefit)로 판단한다."},
+    {sec:5,tp:20,truth:1,key:"c3e",text:"사례 3의 실무 점검 사항은 대체 외주 업체의 납기 준수 확률과 운송 스케줄 가용성을 미리 검증하는 것이다.",exp:"그래야 의사결정이 실제 성과로 이어진다."},
+    {sec:5,tp:21,truth:1,key:"axis5",text:"거래가치 5축은 매출, 이익, 현금흐름, 거래지속성, 위험관리이다.",exp:"사례 해설에서 공통으로 쓰는 평가 틀이다."},
+    {sec:5,tp:21,truth:0,key:"axis5",text:"거래가치 5축은 Character, Capital, Capacity, Collateral, Conditions이다.",exp:"그것은 신용평가 5C다. 거래가치 5축은 매출·이익·현금흐름·거래지속성·위험관리다."},
+    {sec:5,tp:21,truth:1,key:"asis3",text:"종합 사례에서 '대규모 장기 외상 납품 후 부도 위기'는 바이어 신용 영역의 문제로, 현금/위험 성과와 연결된다.",exp:"개선하면 선적 전 운전자금 확보 및 대손 위험 제거로 이어진다."},
+    {sec:5,tp:21,truth:0,key:"asis3",text:"종합 사례에서 '생산과 물류 일정 분리로 상습 납기 지연'은 가격 및 원가 영역의 문제이다.",exp:"생산 및 납기 영역의 문제이며, 개선 성과는 [지속성] 약정 납기 준수로 바이어 신뢰 확보다."},
+    {sec:5,tp:21,truth:1,key:"asis2",text:"종합 사례에서 저가 견적을 낸 뒤 물류·인증비로 마진이 무너진 것은 가격 및 원가 영역의 문제이다.",exp:"개선 성과는 [이익] 목표 마진율 방어다."},
+    {sec:5,tp:21,truth:0,key:"vol",text:"진정한 기업가치는 체계적 절차 관리보다 단순한 수출 판매량 확대에서 나온다.",exp:"종합 사례의 결론은 체계적인 무역 절차 관리를 통해 매출 확대가 실질 가치로 이어진다는 것이다."},
+  ],
+  mc: [
+    {sec:1,tp:1,q:"무역계약이 법적 구속력을 갖는 시점은?",answer:"청약에 대한 유효한 승낙이 도달한 시점",wrongs:["정식 계약서에 서명한 시점","신용장이 개설된 시점","물품을 선적한 시점"],exp:"무역계약은 낙성·불요식 계약이라 유효한 승낙이 도달하면 성립한다. 서명은 사후 증빙이다."},
+    {sec:1,tp:1,q:"신용조사의 2단계 실시 원칙에서 계약 체결 직전 2차 재조사의 목적은?",answer:"외상 한도와 결제 리스크 확정",wrongs:["기본 적격성 1차 스크리닝","잠재 바이어 명부 작성","현지 소비자 선호 확인"],exp:"접촉 초기에는 기본 적격성을 판별하고, 계약 직전에는 외상 한도와 결제 리스크를 확정한다."},
+    {sec:1,tp:1,q:"청약·협상 중 단가·결제·납기 조건이 바뀔 때마다 추가 시장조사와 재협의가 반복되는 특성은?",answer:"절차의 병행과 반복(비선형 피드백)",wrongs:["신용조사의 2단계 실시","계약 성립과 문서화의 괴리","엄격 일치의 원칙"],exp:"각 단계는 일방향이 아니라 되먹임(Feedback)되며 반복된다."},
+    {sec:1,tp:2,q:"계약 성립 11단계에서 '회답(Reply to Inquiry)' 바로 다음 단계는?",answer:"신용조사",wrongs:["거래제의","반대청약","승낙"],exp:"04 상품조회 → 05 회답 → 06 신용조사 → 07 확정청약/주문."},
+    {sec:1,tp:2,q:"계약 성립 11단계 요약에서 '조건 교섭'에 해당하는 단계 묶음은?",answer:"상품조회 · 회답 · 신용조사 (04~06)",wrongs:["해외시장조사 · 거래처선정 · 거래제의 (01~03)","확정청약 · 반대청약 · 승낙 (07~09)","매약서 · 정식 계약서 (10~11)"],exp:"시장 탐색(01~03) → 조건 교섭(04~06) → 청약 합의(07~09) → 문서화(10~11)."},
+    {sec:1,tp:2,q:"원청약의 단가 인하, 납기 단축 등 조건 수정을 제의하며 원청약을 실효시키는 것은?",answer:"반대청약(Counter Offer)",wrongs:["확정청약(Firm Offer)","승낙(Acceptance)","상품조회(Trade Inquiry)"],exp:"반대청약은 원청약을 실효시키는 새로운 제의다."},
+    {sec:1,tp:2,q:"거래 개시 권유장, 회사 소개서, 제품 카탈로그를 보내는 단계는?",answer:"거래제의(Circular Letter)",wrongs:["상품조회(Trade Inquiry)","회답(Reply to Inquiry)","매약서(Sales Note)"],exp:"03 거래제의(Business Proposal / Circular Letter)."},
+    {sec:1,tp:2,q:"바이어가 제품 가격, 사양, 포장 단위, 견본 제공 여부, 납기를 공식적으로 묻는 단계는?",answer:"상품조회(Trade Inquiry)",wrongs:["거래제의(Circular Letter)","회답(Reply to Inquiry)","확정청약(Firm Offer)"],exp:"04 상품조회. 이에 대해 수출자가 견적서로 답하는 것이 05 회답이다."},
+    {sec:1,tp:2,q:"합의된 핵심 거래 조건(품명, 수량, 가격, 결제)을 요약·확인하는 간이 계약서는?",answer:"매약서 / 매입서(Sales / Purchase Note)",wrongs:["정식 계약서(Sales Contract)","확정청약(Firm Offer)","상업송장(Commercial Invoice)"],exp:"10 매약서/매입서. 일반 거래약관까지 갖춘 것은 11 정식 계약서다."},
+    {sec:1,tp:2,q:"다음 중 계약 성립 절차의 실무 유의사항으로 옳지 않은 것은?",answer:"반대청약을 반드시 한 번 이상 거쳐야 계약이 성립한다",wrongs:["바이어의 주문서가 오퍼보다 먼저 올 수 있다","정식 서명은 증빙·보완 절차이다","신용조사는 계약 직전에 재검증된다"],exp:"반대청약은 필수가 아니다. 원청약이 한 번에 수용되면 바로 승낙으로 계약이 성립한다."},
+    {sec:1,tp:3,q:"이 강의가 제시하는 국제거래 3대 실무 절차가 아닌 것은?",answer:"기업 인수 및 합병",wrongs:["계약 성립 및 준비","계약 이행 및 선적","대금 회수 및 성과 분석"],exp:"3대 실무 절차는 I 계약 성립 및 준비, II 계약 이행 및 선적, III 대금 회수 및 성과 분석이다."},
+    {sec:1,tp:3,q:"'매출 증가'가 '기업가치 제고'로 이어지지 않는 상황과 가장 관련 깊은 원칙은?",answer:"실질 가치 중심 의사결정",wrongs:["전 과정의 유기적 연계","신용조사의 실무적 목적","품질과 납기의 경영 성과 직결"],exp:"외형 매출보다 순이익·현금흐름·위험 통제가 본질적 기업가치라는 원칙이다."},
+    {sec:2,tp:4,q:"현지 소비자의 수요·선호, 품질 규격, 포장 형태와 색상을 조사하는 영역은?",answer:"상품 조사(Product)",wrongs:["해외 환경 조사(Market)","국내 여건 조사(Internal)","신용조사(Credit Inquiry)"],exp:"상품 조사는 매출 실현과 반품·클레임 예방으로 연결된다."},
+    {sec:2,tp:4,q:"수입통관 절차, 관세, 비관세장벽, 현지 유통망 적합성을 조사하는 영역은?",answer:"해외 환경 조사(Market)",wrongs:["상품 조사(Product)","국내 여건 조사(Internal)","거래처 선정(Screening)"],exp:"해외 환경 조사는 수익성 확정 & 규제 회피(통관 불허·송금 지연 방지)로 연결된다."},
+    {sec:2,tp:4,q:"국내 여건 조사가 기업 성과와 연결되는 방식으로 옳은 것은?",answer:"원가 통제와 운전자금 조달 계획 수립",wrongs:["반품·클레임 비용 원천 예방","통관 불허·외환 송금 지연 방지","잠재 매출액과 마진율 결정"],exp:"국내 여건 조사(생산능력·원재료·납기)는 원가 통제 & 유동성 관리, 지체상금 방지와 연결된다."},
+    {sec:2,tp:5,q:"KOTRA 해외무역관 심층 보고서는 어떤 시장조사 방법에 해당하는가?",answer:"전문 무역지원기관",wrongs:["무역 통계 자료","공관 및 경제단체","광고 및 전문 리서치"],exp:"KOTRA·KITA 해외시장 브리프 등 공공 연구자료가 전문 무역지원기관 방법이다."},
+    {sec:2,tp:5,q:"대한민국 대사관·영사관 상무관실 현지 보고와 대한상공회의소 통상자료가 속하는 조사 방법은?",answer:"공관 및 경제단체",wrongs:["전문 무역지원기관","현지 직접 조사","온라인 플랫폼"],exp:"재외공관과 대한상공회의소(KCCI)는 '공관 및 경제단체'다."},
+    {sec:2,tp:5,q:"현지 전자상거래 마켓플레이스 판매량과 키워드 빅데이터를 분석하는 조사 방법은?",answer:"온라인 플랫폼",wrongs:["현지 직접 조사","무역 통계 자료","광고 및 전문 리서치"],exp:"글로벌 B2B 포털, 현지 마켓플레이스 데이터 분석이 온라인 플랫폼 방법이다."},
+    {sec:2,tp:5,q:"시장 규모 개념 중 '실제로 차지할 수 있는 시장(순유효시장)'은?",answer:"SOM",wrongs:["TAM","SAM","K-stat"],exp:"TAM(전체 시장) → SAM(유효시장) → SOM(실제로 차지할 수 있는 시장)."},
+    {sec:2,tp:5,q:"대규모 수입국인데도 진입·유지 비용이 훨씬 클 수 있는 이유로 강의자료에 제시되지 않은 것은?",answer:"수입 통계의 발표 주기가 길어서",wrongs:["지배적 경쟁자가 이미 포진해 있어서","비관세 장벽이 존재해서","높은 유통 마진이 존재해서"],exp:"해석 오류 방지(진입 장벽): 지배적 경쟁자, 비관세 장벽, 높은 유통 마진."},
+    {sec:2,tp:6,q:"'현지 필수 강제인증 규제 정보'를 계약 조건에 반영할 때 고려할 사항은?",answer:"인증 취득 비용과 시간, 판매 개시 시점",wrongs:["포장 비용과 개별 라벨 부착 작업","판매가격과 목표 마진 설정","해상·항공 운임 동향"],exp:"강의 예시로 할랄 인증은 준비에 약 6개월이 걸려, 늦어지면 판매 시작 시기를 놓친다."},
+    {sec:2,tp:6,q:"'장거리 해상 운송 및 열악한 물류 환경' 정보에 대한 실무 대응으로 강의 필기에 적힌 것은?",answer:"한국무역협회 물류포털에서 해상·항공 운임 동향 확인",wrongs:["할랄 인증 준비","현지 소포장·개별 라벨 작업","선지급·분할지급 조건 요구"],exp:"운임 조사를 통해 운송 비용을 가격·납기 조건에 반영한다."},
+    {sec:2,tp:7,q:"잠재 바이어 후보군을 폭넓게 탐색해 Long List를 만드는 단계는?",answer:"거래선 발굴(Sourcing)",wrongs:["거래선 선정(Screening)","신용조사(Credit Inquiry)","확정청약(Firm Offer)"],exp:"발굴=후보군 탐색(Long List), 선정=정밀 검증 및 압축(Short List)."},
+    {sec:2,tp:7,q:"독일·미국 등 해외 전문 전시회 참관·부스 운영은 어떤 발굴 경로인가?",answer:"무역사절단 및 국제전시회",wrongs:["공공 무역지원기관","상업 명부 및 디렉터리","보완 경로"],exp:"지자체·무역협회의 해외무역사절단과 해외 전문 전시회가 여기에 속한다."},
+    {sec:2,tp:7,q:"온라인 B2B 플랫폼, 현지 업종별 수입협회, 기존 거래선 소개가 속하는 발굴 경로는?",answer:"보완 경로",wrongs:["외교 공관","매체 광고 및 현지 방문","상업 명부 및 디렉터리"],exp:"6대 채널 중 6번 보완 경로다."},
+    {sec:2,tp:8,q:"거래처 선정 5대 요소 중 '유통시장 내 유통망, 온·오프라인 채널 보유'를 점검하는 항목은?",answer:"시장접근성(Market Access)",wrongs:["수행능력(Operational Capacity)","지급능력(Financial Solvency)","조건 적합성(Condition Fit)"],exp:"시장접근성은 유통 커버리지를 본다."},
+    {sec:2,tp:8,q:"거래처 선정 5대 요소 중 신용등급과 부채비율을 점검하는 항목은?",answer:"지급능력(Financial Solvency)",wrongs:["거래 태도(Business Attitude)","시장접근성(Market Access)","수행능력(Operational Capacity)"],exp:"지급능력: 계좌, 신용등급, 부채비율."},
+    {sec:2,tp:8,q:"거래처 종합 평가 절차에서 '총원가 및 순이익 산출' 바로 다음 단계는?",answer:"자금 회수가능성 검토",wrongs:["주문량 확인","재주문 지속성 판단","거래선 발굴"],exp:"주문량 확인 → 총원가 및 순이익 산출 → 자금 회수가능성 검토 → 재주문 지속성 판단."},
+    {sec:3,tp:9,q:"신용조사의 4대 목적이 아닌 것은?",answer:"바이어의 현지 판매가격 결정",wrongs:["거래 개시 여부 결정","외상 한도 및 결제조건 설정","대금 미회수(대손) 위험의 사전 예방"],exp:"4대 목적: 거래 개시 여부 결정, 외상 한도·결제조건 설정, 대손 위험 예방, 안정적 거래 관계 유지."},
+    {sec:3,tp:9,q:"신용조사 교차 검증 자료 중 자본금 규모, 부채비율, 영업이익, 현금흐름을 확인하는 것은?",answer:"공인 재무제표",wrongs:["상업등기부등본 및 사업자등록증","무역 거래 이력 및 평판 조회","제품 카탈로그"],exp:"재무 건전성은 공인 재무제표로 검토한다."},
+    {sec:3,tp:9,q:"신용조사를 바탕으로 도출하는 '안전한 결제조건'의 예로 강의자료에 나온 것이 아닌 것은?",answer:"외상 기간 연장",wrongs:["선수금 요구","취소불능 L/C","외상한도 축소"],exp:"선수금 요구, 취소불능 L/C, 외상한도 축소가 예시다. 외상 기간 연장은 위험을 키운다."},
+    {sec:3,tp:10,q:"바이어의 고의적인 결제 지연, 정당한 사유 없는 인수 거절은 어떤 위험인가?",answer:"신용위험(Commercial Credit Risk)",wrongs:["부도위험(Insolvency Risk)","비상위험(Political / Country Risk)","환율 변동 위험"],exp:"신용위험은 계약 이행 의사나 변제 능력의 결여로 생긴다."},
+    {sec:3,tp:10,q:"수입국 정부의 외환 송금 제한으로 대금을 받지 못한 경우의 위험 유형은?",answer:"비상위험(Political / Country Risk)",wrongs:["부도위험(Insolvency Risk)","신용위험(Commercial Credit Risk)","품질 클레임 위험"],exp:"전쟁·내란·정변·천재지변·송금 제한·수입 금지는 비상위험이다."},
+    {sec:3,tp:10,q:"비상위험이나 바이어 파산으로 수출 대금을 회수하지 못하는 손실을 보장하는 보험은?",answer:"수출신용보험",wrongs:["적하보험","화재보험","제조물책임보험"],exp:"적하보험은 운송 중 물품 손해, 수출신용보험은 대금 미회수(신용 손실)를 보장한다."},
+    {sec:3,tp:10,q:"추가 거래 위험과 관리 수단의 연결로 옳지 않은 것은?",answer:"통관 거부 위험 – 적하보험 부보",wrongs:["운송 중 멸실·손상 위험 – 적하보험 부보","환율 변동 위험 – 환헤지·선도환","품질 클레임 위험 – 사전검사·스펙 확정"],exp:"통관 거부 위험은 규제·인증 사전점검으로 관리한다."},
+    {sec:3,tp:11,q:"3C 중 '대표자의 성실성, 업계 평판, 계약 준수 태도, 결제 의지'를 보는 항목은?",answer:"Character(상업도덕)",wrongs:["Capital(자본력)","Capacity(영업능력)","Condition(시장업황)"],exp:"Character는 고의적 사기·악성 클레임 위험과 연결된다."},
+    {sec:3,tp:11,q:"수입국의 정치·경제 안정도, 외환보유액, 국가 신용등급을 보는 확장 항목은?",answer:"Country(국가위험)",wrongs:["Currency(결제통화)","Condition(시장업황)","Collateral(담보제공)"],exp:"Country는 비상위험과 연결된다."},
+    {sec:3,tp:11,q:"해당 국가·산업의 경기 동향, 원자재 수급, 경쟁 환경을 보는 확장 항목은?",answer:"Condition(시장업황)",wrongs:["Country(국가위험)","Capacity(영업능력)","Currency(결제통화)"],exp:"경기 침체 → 재고 누적 → 매출 하락 위험과 연결된다."},
+    {sec:3,tp:11,q:"글로벌 표준 5C 체계에 들어가지 않는 것은?",answer:"Currency",wrongs:["Character","Collateral","Conditions"],exp:"5C = Character, Capacity, Capital, Collateral, Conditions. Currency는 교재의 확장 항목이다."},
+    {sec:4,tp:12,q:"국제거래 3대 축에 해당하지 않는 것은?",answer:"인력의 파견",wrongs:["물품의 이동","서류의 인도","대금의 결제"],exp:"물품의 이동, 서류의 인도, 대금의 결제가 시간차를 두고 맞물려 순환한다."},
+    {sec:4,tp:12,q:"수출입자 역할 비교에서 수출자의 역할이 아닌 것은?",answer:"수입 통관",wrongs:["신용장 수취","해상보험 부보","수출물품 선적"],exp:"수입 통관과 수입물품 인취는 수입자 역할이다."},
+    {sec:4,tp:13,q:"국제거래 3단계 중 '수출 승인 → 원자재 조달·생산 → 출하 전 검사 → 포장·화인 → 상업송장·포장명세서 작성'이 이루어지는 단계는?",answer:"제2단계 수출 준비(계약 이행 준비)",wrongs:["제1단계 수주 및 발주(계약 성립)","제3단계 물품 이동 및 결제(이행·마무리)","사후관리 단계"],exp:"제2단계의 목적은 계약 규격 일치와 납기 준수를 위한 공정 관리다."},
+    {sec:4,tp:13,q:"대금 결제가 '선적 시점'에 이루어지는 방식으로 묶인 것은?",answer:"L/C 일람출급, CAD",wrongs:["선지급 송금","외상 O/A, D/A","분할지급, 선수금"],exp:"선적 전=선지급 송금, 선적 시점=L/C 일람출급·CAD, 화물 인수 후=O/A·D/A."},
+    {sec:4,tp:14,q:"견본매매(Sales by Sample), 표준품매매, 규격매매를 정하는 계약 조건은?",answer:"품질조건(Quality)",wrongs:["수량조건(Quantity)","인도조건(Incoterms 2020)","포장조건(Packing)"],exp:"품질조건은 거래 목적물의 규격을 확정한다."},
+    {sec:4,tp:14,q:"수출입자 간 위험(Risk)과 비용(Cost)의 이전 분기점을 확정하는 조건은?",answer:"인도조건(Incoterms 2020)",wrongs:["결제조건(Payment)","선적조건(Shipment)","가격조건(Price)"],exp:"FOB, CIF, DDP 등 인코텀즈가 인도조건이다."},
+    {sec:4,tp:14,q:"화인(Shipping Mark) 표시 규정이 들어가는 계약 조건은?",answer:"포장조건(Packing)",wrongs:["선적조건(Shipment)","품질조건(Quality)","보험 및 분쟁해결"],exp:"포장조건: 수출용 포장 사양, 화인 표시."},
+    {sec:4,tp:14,q:"송금(T/T), 신용장(L/C), 추심(D/P, D/A)을 정하는 계약 조건은?",answer:"결제조건(Payment)",wrongs:["가격조건(Price)","인도조건(Incoterms 2020)","보험 및 분쟁해결"],exp:"결제조건은 결제 방식과 시기(선수금/후지급)를 약정한다."},
+    {sec:4,tp:15,q:"계약 이행 준비 5대 영역 중 '출하 전 검사(PSI)와 선복 부킹 마감일(Closing Time) 역산 관리'가 속하는 영역은?",answer:"공정 및 납기 관리",wrongs:["원부자재 조달 및 외주 관리","규격 및 품질 검사","필수 상업서류 작성"],exp:"생산 일정표 수립, PSI, Closing Time 역산이 공정 및 납기 관리다."},
+    {sec:4,tp:15,q:"수출물류 5단계에서 '적하보험 부보' 바로 다음 단계는?",answer:"보세반입 및 선적",wrongs:["운송계약·선복예약","수출통관","운송서류 발급"],exp:"수출통관 → 운송계약·선복예약 → 적하보험 부보 → 보세반입 및 선적 → 운송서류 발급."},
+    {sec:4,tp:15,q:"엄격 일치의 원칙에서 필수 일치 항목으로 제시되지 않은 것은?",answer:"수출자의 회사 로고",wrongs:["품명(Description of Goods)","수량 및 중량","하수인(Consignee)·통지처(Notify Party) 정보"],exp:"필수 항목: 품명, 수량·중량, 선적일자·기한, 당사자 정보."},
+    {sec:4,tp:15,q:"선박 지연으로 L/C상 선적기한을 지키기 어려울 때 사전에 확보해야 하는 것은?",answer:"선적기한 연장(L/C Amendment)",wrongs:["관세 환급","수출신고필증 재발급","선하증권 원본 추가 발행"],exp:"바이어와 협의해 L/C Amendment를 미리 받아야 대금 회수 불능 위험을 막는다."},
+    {sec:4,tp:16,q:"대금 회수 6대 프로세스의 첫 단계는?",answer:"선적서류 제출 및 네고(매입)",wrongs:["수출대금 입금 및 외환 정산","수출관세 환급 신청","사후관리 및 재주문 상담"],exp:"01 네고 → 02 입금·외환 정산 → 03 무역금융 상환 → 04 관세 환급 → 05 클레임 해결 → 06 재주문 상담."},
+    {sec:4,tp:16,q:"관세 환급을 신청할 때 필요한 서류로 강의자료에 나온 것은?",answer:"수출신고필증과 소요량증명서",wrongs:["선하증권과 보험증권","상업송장과 포장명세서","사업자등록증과 재무제표"],exp:"관세환급특례법에 따라 적법한 수출신고필증과 소요량증명서를 갖춰야 한다."},
+    {sec:4,tp:17,q:"수입 4단계 중 보세창고 보관료 정산, 보세운송·반출, 수량·품질 최종 검수가 이루어지는 단계는?",answer:"화물 반출 및 검수 입고",wrongs:["대금 결제 및 서류 수취","수입통관 및 제세공과금","국내 유통 및 대금 회수"],exp:"수입 4단계 중 3단계다."},
+    {sec:4,tp:17,q:"수입 총소유비용(TCO) 산식에 포함되지 않는 것은?",answer:"수출자의 광고비",wrongs:["무역금융 이자","적하보험료","불량 검수 및 폐기비용"],exp:"TCO = 구매단가 + 국제운임 + 적하보험료 + 관세·수입부가세 + 통관수수료/보세창고료 + 내륙운송비 + 무역금융 이자 + 불량 검수·폐기비용."},
+    {sec:5,tp:18,q:"사례 1에서 바이어 A의 회계상 이익은?",answer:"$4,000",wrongs:["$2,000","$6,000","$10,000"],exp:"$20,000 - $16,000 = $4,000. B는 $27,000 - $25,000 = $2,000."},
+    {sec:5,tp:18,q:"사례 1에서 바이어 A를 택할 때 선적 전 자사 순자금 소요액은?",answer:"$10,000",wrongs:["$16,000","$6,000","$25,000"],exp:"총비용 $16,000 - 선수금 $6,000(30%) = $10,000."},
+    {sec:5,tp:18,q:"사례 1에서 바이어 B를 택하면 대금은 언제 회수되는가?",answer:"선적 후 60일",wrongs:["계약 체결 시 30%, 선적일 70%","선적 전 전액","선적 후 90일"],exp:"B는 O/A 60일, 선적 후 60일 전액 외상이다. 계약 시 30%·선적일 70%는 A의 조건이다."},
+    {sec:5,tp:18,q:"사례 1의 최종 권고와 그 근거로 옳은 것은?",answer:"바이어 A – 이익이 크고 자금 부담·신용 위험이 작다",wrongs:["바이어 B – 매출이 $7,000 더 크다","바이어 B – 주문 수량이 1.5배다","바이어 A – 매출이 더 크다"],exp:"매출은 B가 크지만 이익(A $4,000 vs B $2,000), 선적 전 자금(A $10,000 vs B $25,000), 신용조사(A 완료) 모두 A가 유리하다."},
+    {sec:5,tp:19,q:"사례 2에서 D사의 '현지 유통 매장 입점 이력을 객관적으로 검증할 수 없다'는 점과 가장 관련된 3C 요소는?",answer:"Capacity(영업능력)",wrongs:["Capital(자본력)","Collateral(담보제공)","Currency(결제통화)"],exp:"실제 유통 실적이 없어 사업 수행 능력 확인이 어렵다."},
+    {sec:5,tp:19,q:"사례 2에서 바이어 D사가 제시한 조건이 아닌 것은?",answer:"계약 체결 시 선수금 30% 지급",wrongs:["통상 초도 거래의 5배 대량 주문","선적 후 90일 외상(O/A 90일)","1년간 해당 국가 독점 판매권"],exp:"선수금 30%는 C사가 확보해야 할 대안 조건(현금 축)이다."},
+    {sec:5,tp:19,q:"사례 2의 핵심 원칙으로 옳은 것은?",answer:"리스크 통제 조건이 완비되지 않으면 통제 가능한 대안으로 재협상한다",wrongs:["대형 주문은 기회이므로 조건을 그대로 수용한다","신용 정보가 부족하면 무조건 거래를 거절한다","독점권은 계약 즉시 조건 없이 부여한다"],exp:"대형 주문이라도 신용조사와 리스크 통제 조건이 없으면 수용하지 않고 대안으로 재협상한다."},
+    {sec:5,tp:20,q:"사례 3에서 대안 2(대체 외주)를 택할 때 대안 1 대비 순개선 효과는?",answer:"$1,000",wrongs:["$800","$1,800","$600"],exp:"회피 손실 $1,800 - 외주비 $800 = $1,000."},
+    {sec:5,tp:20,q:"사례 3 대안 1의 확정 손실 $1,800의 구성으로 옳은 것은?",answer:"페널티 $1,200 + 보관비 $600",wrongs:["외주비 $800 + 페널티 $1,000","페널티 $1,000 + 보관비 $800","보관비 $1,200 + 페널티 $600"],exp:"계약 위반 페널티 $1,200 감액 + 현지 보관료 등 $600."},
+    {sec:5,tp:21,q:"종합 사례에서 '선적 후 방치로 대금 지연 및 감액 클레임'이 생긴 관리 영역은?",answer:"사후 정산",wrongs:["바이어 신용","생산 및 납기","시장 접근"],exp:"사후 정산 영역의 개선 성과는 [회수/반복] 대금 조기 회수 및 정기 재주문이다."},
+    {sec:5,tp:21,q:"종합 사례에서 '현지 선호 미확인 무작정 진출로 판매 부진'을 개선했을 때 기여하는 거래가치 축은?",answer:"매출",wrongs:["이익","현금/위험","지속성"],exp:"시장 접근 영역 → [매출] 목표 시장 유효 매출 실현."},
+  ],
+  sa: [
+    {sec:1,tp:1,q:"청약에 대한 승낙만으로 성립하고 특별한 형식을 요구하지 않는 무역계약의 성격을 무엇이라 하는가? (낙성·○○○ 계약)",accepts:["불요식","불요식계약","낙성불요식"],exp:"무역계약은 낙성(諾成)·불요식 계약이다."},
+    {sec:1,tp:2,q:"원청약의 조건을 바꾸자고 제의하며 원청약을 실효시키는 것을 무엇이라 하는가?",accepts:["반대청약","counter offer","카운터오퍼","수정청약"],exp:"반대청약(Counter Offer)."},
+    {sec:1,tp:2,q:"청약 또는 최종 반대청약 조건에 대한 무조건적 동의로, 법적 계약이 성립하는 단계는?",accepts:["승낙","acceptance","주문승낙"],exp:"09 승낙/주문승낙(Acceptance/Ack.)."},
+    {sec:1,tp:2,q:"유효기간 내 철회할 수 없는 구속력 있는 청약을 무엇이라 하는가?",accepts:["확정청약","firm offer","펌오퍼"],exp:"07 확정청약(Firm Offer)."},
+    {sec:1,tp:2,q:"거래 개시를 권유하며 회사 소개서와 카탈로그를 보내는 단계(Circular Letter)는?",accepts:["거래제의","circular letter","business proposal"],exp:"03 거래제의."},
+    {sec:2,tp:5,q:"전체 시장(TAM) 중 진출할 수 있는 유효시장을 영문 약자로 무엇이라 하는가?",accepts:["SAM","유효시장"],exp:"TAM(전체) → SAM(유효시장) → SOM(실제로 차지할 수 있는 시장)."},
+    {sec:2,tp:5,q:"유효시장 가운데 자사가 실제로 차지할 수 있는 순유효시장을 영문 약자로 무엇이라 하는가?",accepts:["SOM","순유효시장"],exp:"SOM(Serviceable Obtainable Market)."},
+    {sec:2,tp:7,q:"거래선 발굴 단계에서 만드는 잠재 거래선 명부를 무엇이라 하는가?",accepts:["Long List","롱리스트","잠재거래선명부"],exp:"발굴의 결과물은 Long List, 선정의 결과물은 Short List다."},
+    {sec:2,tp:7,q:"신용조사와 적격성 평가로 후보를 압축해 확정하는 최종 파트너 명단을 무엇이라 하는가?",accepts:["Short List","숏리스트","쇼트리스트"],exp:"거래선 선정(Screening) 단계의 결과물이다."},
+    {sec:2,tp:8,q:"거래처 선정 5대 요소 중 계좌, 신용등급, 부채비율을 보는 항목은?",accepts:["지급능력","Financial Solvency"],exp:"03 지급능력."},
+    {sec:3,tp:9,q:"무역계약 체결 전 상대방의 이행 능력, 지급 능력, 성실성을 조사하는 절차(Credit Inquiry)는?",accepts:["신용조사","credit inquiry","신용조회"],exp:"신용조사는 거래 조건을 설계하는 협상 도구다."},
+    {sec:3,tp:9,q:"상대방의 재무역량에 맞게 정하는 적정 여신(외상) 한도를 영어로 무엇이라 하는가?",accepts:["Credit Limit","크레딧리밋","외상한도","여신한도"],exp:"신용조사 4대 목적 중 외상 한도(Credit Limit) 및 결제조건 설정."},
+    {sec:3,tp:10,q:"수입국의 전쟁, 정변, 송금 제한 등 개별 기업 신용도를 넘어서는 국가 위험을 무엇이라 하는가?",accepts:["비상위험","political risk","country risk","국가위험"],exp:"비상위험(Political / Country Risk)."},
+    {sec:3,tp:10,q:"신용장 거래에서 제시 서류가 조건과 맞지 않는 '서류 불일치'를 영어로 무엇이라 하는가?",accepts:["Discrepancy","디스크레펀시","하자"],exp:"서류 불일치로 인한 지급 거절은 수출자의 서류 하자이지 은행 부도가 아니다."},
+    {sec:3,tp:10,q:"운송 중 천재지변·사고로 인한 물품의 멸실·파손 손해를 보상하는 보험은?",accepts:["적하보험","marine cargo insurance","해상적하보험"],exp:"대금 미회수 손실은 수출신용보험이 보장한다."},
+    {sec:3,tp:11,q:"3C 중 자본금, 자기자본비율, 부채비율을 보는 항목은? (영문)",accepts:["Capital","캐피탈","자본력"],exp:"Capital(자본력)."},
+    {sec:3,tp:11,q:"확장 항목 중 물적 담보나 금융기관 지급보증서를 보는 항목은? (영문)",accepts:["Collateral","콜래트럴","담보제공","담보"],exp:"Collateral(담보제공)."},
+    {sec:4,tp:14,q:"산적화물의 수량 과부족을 일정 범위에서 인정하는 조항(M/L Clause)을 무엇이라 하는가?",accepts:["과부족용인조항","M/L Clause","ML조항","More or Less"],exp:"수량조건에 명시한다."},
+    {sec:4,tp:14,q:"수출 포장 겉면에 표시하는 화물 식별 표시(Shipping Mark)를 무엇이라 하는가?",accepts:["화인","shipping mark","쉬핑마크"],exp:"포장조건에서 화인 표시를 규정한다."},
+    {sec:4,tp:15,q:"수출신고를 하는 관세청 전자통관시스템의 이름은?",accepts:["UNI-PASS","유니패스","UNIPASS"],exp:"수출물류 5단계 중 01 수출통관."},
+    {sec:4,tp:15,q:"선복 예약을 진행하는 국제복합운송주선업자를 영어로 무엇이라 하는가?",accepts:["Forwarder","포워더","프레이트포워더"],exp:"포워더 또는 선사·항공사에 선복 예약(Booking)을 한다."},
+    {sec:4,tp:15,q:"선사가 발급하는 유가증권인 운송서류(B/L)를 우리말로 무엇이라 하는가?",accepts:["선하증권","B/L","bill of lading","BL"],exp:"항공 운송은 항공화물운송장(AWB)을 받는다."},
+    {sec:4,tp:15,q:"서류의 품명·수량·선적일 등이 신용장과 한 글자도 틀리지 않게 일치해야 한다는 원칙은? (○○ 일치의 원칙)",accepts:["엄격","엄격일치","strict compliance","엄격일치의원칙"],exp:"엄격 일치의 원칙(Strict Compliance)."},
+    {sec:4,tp:15,q:"최종 청구 금액과 거래 세부 내역을 담은 서류(Commercial Invoice)를 우리말로 무엇이라 하는가?",accepts:["상업송장","commercial invoice","인보이스","C/I"],exp:"포장 단위·중량은 포장명세서(Packing List)다."},
+    {sec:4,tp:16,q:"환어음과 선적서류를 외국환은행에 제시해 매입을 의뢰하는 것을 흔히 무엇이라 하는가?",accepts:["네고","nego","매입","negotiation"],exp:"대금 회수 6단계 중 01 네고(매입). L/C 요건 충족이 필수다."},
+    {sec:4,tp:16,q:"물품 도착 후 시장 반응을 반영해 다음 시즌 정기 주문을 받는 것을 영어로 무엇이라 하는가?",accepts:["Repeat Order","재주문","리피트오더"],exp:"06 사후관리 및 재주문(Repeat Order) 상담."},
+    {sec:4,tp:17,q:"구매단가에 운임·보험·관세·이자·폐기비용까지 합한 수입 총비용을 영문 약자로 무엇이라 하는가?",accepts:["TCO","총소유비용","Total Cost of Ownership"],exp:"Total Cost of Ownership."},
+    {sec:5,tp:18,q:"선적 후 일정 기간 뒤 대금을 받는 외상 결제(Open Account)를 약자로 무엇이라 하는가?",accepts:["O/A","OA","open account","오픈어카운트"],exp:"사례 1의 B는 O/A 60일, 사례 2의 D사는 O/A 90일을 요구했다."},
+    {sec:5,tp:20,q:"사례 3처럼 추가 지출을 회피 손실액과 비교해 판단하는 기준을 영어로 무엇이라 하는가?",accepts:["Net Benefit","넷베네핏","순편익","순개선"],exp:"$1,800 회피 - $800 지출 = 순개선 $1,000."},
+    {sec:5,tp:21,q:"매출·이익·현금흐름·거래지속성·위험관리로 거래를 평가하는 틀을 무엇이라 하는가? (거래가치 ○축)",accepts:["5","5축","다섯","거래가치5축"],exp:"거래가치 5축."},
+  ],
+  cases: [
+    {sec:3,tp:10,case:"바이어가 법원에 파산을 신청해 법정관리에 들어감",concept:"부도위험"},
+    {sec:3,tp:10,case:"바이어가 정당한 사유 없이 물품 인수를 거절하고 결제를 미룸",concept:"신용위험"},
+    {sec:3,tp:10,case:"수입국에 내란이 일어나 정부가 외환 송금을 막음",concept:"비상위험"},
+    {sec:3,tp:10,case:"서류 하자가 없는데도 신용장 개설은행이 영업정지되어 지급하지 못함",concept:"개설은행의 부도 위험"},
+    {sec:3,tp:10,case:"신용장 조건과 상업송장의 품명이 달라 은행이 매입을 거절함",concept:"서류 불일치(Discrepancy)"},
+    {sec:2,tp:7,case:"KOTRA 해외무역관 지사화 사업, 한국무역협회, 대한상공회의소",concept:"공공 무역지원기관",group:"route"},
+    {sec:2,tp:7,case:"현지 대사관·총영사관 상무관실 무역 지원 창구",concept:"외교 공관",group:"route"},
+    {sec:2,tp:7,case:"Kompass, Yellow Pages, 국가별 공식 수입업체 명부",concept:"상업 명부 및 디렉터리",group:"route"},
+    {sec:2,tp:7,case:"지자체 파견 해외무역사절단, 해외 전문 전시회 부스 운영",concept:"무역사절단 및 국제전시회",group:"route"},
+    {sec:2,tp:7,case:"알리바바·글로벌소시스 같은 온라인 B2B 플랫폼, 기존 거래선 소개",concept:"보완 경로",group:"route"},
+  ],
+  terms: [
+    {sec:1,tp:2,term:"거래제의(Circular Letter)",def:"거래 개시 권유장, 회사 소개서, 제품 카탈로그를 보내는 것"},
+    {sec:1,tp:2,term:"상품조회(Trade Inquiry)",def:"제품 가격, 사양, 포장 단위, 견본 제공 여부, 납기를 공식적으로 타진하는 것"},
+    {sec:1,tp:2,term:"확정청약(Firm Offer)",def:"유효기간 내 철회할 수 없는 구속력 있는 계약 청약"},
+    {sec:1,tp:2,term:"반대청약(Counter Offer)",def:"원청약의 조건 수정을 제의하며 원청약을 실효시키는 협상"},
+    {sec:1,tp:2,term:"승낙(Acceptance)",def:"청약 또는 최종 반대청약 조건에 대한 절대적·무조건적 동의"},
+    {sec:1,tp:2,term:"매약서(Sales Note)",def:"합의된 핵심 거래 조건을 요약·확인하는 간이 계약서"},
+    {sec:3,tp:9,term:"신용조사(Credit Inquiry)",def:"계약 전 거래상대방의 이행 능력, 지급 능력, 성실성을 체계적으로 조사하는 절차"},
+    {sec:4,tp:15,term:"상업송장(Commercial Invoice)",def:"최종 청구 금액과 거래 세부 내역을 적은 서류"},
+    {sec:4,tp:15,term:"포장명세서(Packing List)",def:"포장 단위, 개수, 순중량과 총중량을 적은 서류"},
+    {sec:4,tp:15,term:"선하증권(B/L)",def:"선사가 발급하는 유가증권인 운송서류"},
+    {sec:4,tp:16,term:"네고(Nego)",def:"환어음과 선적서류를 외국환은행에 제시해 매입을 의뢰하는 것"},
+    {sec:4,tp:17,term:"총소유비용(TCO)",def:"구매단가에 운임·보험료·관세·이자·폐기비용까지 더한 최종 판매 가능 상태의 누적 원가"},
+  ],
+  extras: {
+    sequences: [
+      {sec:1,tp:2,name:"계약 성립 11단계",label:"무역계약 성립 11단계",short:"계약 성립 11단계",word:"계약 성립 11단계",steps:[{text:"해외시장조사"},{text:"거래처선정"},{text:"거래제의"},{text:"상품조회"},{text:"회답"},{text:"신용조사"},{text:"확정청약/주문"},{text:"반대청약"},{text:"승낙/주문승낙"},{text:"매약서/매입서"},{text:"정식 계약서 체결"}],phases:[{name:"시장 탐색",upto:3,note:""},{name:"조건 교섭",upto:6,note:""},{name:"청약 합의",upto:9,note:""},{name:"문서화",upto:11,note:""}]},
+      {sec:4,tp:15,name:"수출물류 5단계",label:"수출물류 5단계 실행 프로세스",short:"수출물류 5단계",word:"수출물류 5단계",steps:[{text:"수출통관"},{text:"운송계약·선복예약"},{text:"적하보험 부보"},{text:"보세반입 및 선적"},{text:"운송서류 발급"}]},
+      {sec:4,tp:16,name:"대금 회수 6단계",label:"대금 회수 및 사후관리 6대 프로세스",short:"대금 회수 6단계",word:"대금 회수 6단계",steps:[{text:"선적서류 제출 및 네고"},{text:"수출대금 입금 및 외환 정산"},{text:"무역금융 상환 및 수수료 정산"},{text:"수출관세 환급 신청"},{text:"바이어 클레임 접수 및 해결"},{text:"사후관리 및 재주문 상담"}]},
+      {sec:4,tp:17,name:"수입 4단계",label:"수입 4단계 실행 절차",short:"수입 4단계",word:"수입 4단계",steps:[{text:"대금 결제 및 서류 수취"},{text:"수입통관 및 제세공과금"},{text:"화물 반출 및 검수 입고"},{text:"국내 유통 및 대금 회수"}]},
+      {sec:2,tp:8,name:"거래처 종합 평가 절차",label:"거래처 종합 평가 절차",short:"종합 평가 절차",word:"종합 평가 절차",steps:[{text:"주문량 확인"},{text:"총원가 및 순이익 산출"},{text:"자금 회수가능성 검토"},{text:"재주문 지속성 판단"}]},
+    ],
+    figures: [
+      {sec:5,tp:18,label:"사례 1(바이어 A vs B)",unit:"",ask:"{label}에서 {name}은(는)?",exp:"A: 매출 $20,000, 비용 $16,000, 이익 $4,000, 선수금 $6,000, 선적 전 자금 $10,000. B: 매출 $27,000, 비용 $25,000, 이익 $2,000, 선적 전 자금 $25,000.",rows:[{name:"바이어 A의 총매출",value:"$20,000"},{name:"바이어 B의 총매출",value:"$27,000"},{name:"바이어 A의 총비용",value:"$16,000"},{name:"바이어 A의 회계상 이익",value:"$4,000"},{name:"바이어 B의 회계상 이익",value:"$2,000"},{name:"바이어 A의 계약 선수금",value:"$6,000"},{name:"바이어 A의 선적 전 자금소요",value:"$10,000"},{name:"바이어 B의 선적 전 자금소요",value:"$25,000"}]},
+      {sec:5,tp:20,label:"사례 3(납기 지연)",unit:"",ask:"{label}에서 {name}은(는)?",exp:"대안 1: 페널티 $1,200 + 보관비 $600 = 손실 $1,800. 대안 2: 외주비 $800, 손실 $0. 순개선 $1,000.",rows:[{name:"대안 1의 계약 위반 페널티",value:"$1,200"},{name:"대안 1의 지연 보관비",value:"$600"},{name:"대안 1의 확정 손실 합계",value:"$1,800"},{name:"대안 2의 긴급 외주 가공비",value:"$800"},{name:"대안 2 선택 시 순개선 효과",value:"$1,000"}]},
+    ],
+    features: [
+      {sec:2,tp:4,noun:"시장조사 영역",categories:["상품 조사(Product)","해외 환경 조사(Market)","국내 여건 조사(Internal)"],items:[{cat:0,text:"현지 소비자의 수요와 선호, 포장 형태와 색상을 조사한다"},{cat:0,text:"선적 후 생길 수 있는 대규모 반품·클레임 비용을 미리 막는다"},{cat:1,text:"수입통관 절차, 관세, 비관세장벽을 조사한다"},{cat:1,text:"통관 불허와 외환 송금 지연 위험을 막는다"},{cat:2,text:"생산능력과 원재료·부품 공급 가능성을 조사한다"},{cat:2,text:"납기 지연 배상금(지체상금)을 막고 운전자금 조달 계획을 세운다"}]},
+      {sec:3,tp:10,noun:"위험 유형",categories:["부도위험","신용위험","비상위험"],items:[{cat:0,text:"바이어의 법적 파산, 화의 신청, 법정관리"},{cat:0,text:"신용위험의 가장 극단적인 형태"},{cat:1,text:"바이어의 고의적인 결제 지연"},{cat:1,text:"상업적 분쟁 및 클레임과 결합해 발생"},{cat:2,text:"수입국의 전쟁, 내란, 천재지변"},{cat:2,text:"개별 기업 신용도를 초월하는 국가 리스크"}]},
+      {sec:3,tp:11,noun:"신용조사 항목",categories:["Character","Capital","Capacity","Currency","Collateral"],items:[{cat:0,text:"대표자의 성실성, 업계 평판, 결제 의지"},{cat:1,text:"자본금, 자기자본비율, 부채비율"},{cat:2,text:"연간 매출액, 업력, 유통망 및 판매력"},{cat:3,text:"결제 통화의 안정성, 태환성, 송금 가능 여부"},{cat:4,text:"물적 담보, 본사 또는 금융기관의 지급보증서"}]},
+    ],
+    pairs: [
+      {sec:2,tp:8,label:"거래처 선정 기준 5대 요소",short:"선정 기준 5대 요소",items:[{name:"시장접근성",detail:"유통망 보유, 온·오프라인 채널 보유"},{name:"수행능력",detail:"생산능력, 설립 연도, 물류 인프라"},{name:"지급능력",detail:"계좌, 신용등급, 부채비율"},{name:"거래 태도",detail:"상담 성실성, 이메일 회신 속도, 합리적 협상 태도"},{name:"조건 적합성",detail:"거래 관련 조건·내용"}]},
+      {sec:1,tp:2,label:"계약 성립 11단계 요약 묶음",short:"11단계 요약 묶음",items:[{name:"시장 탐색",detail:"해외시장조사 · 거래처선정 · 거래제의"},{name:"조건 교섭",detail:"상품조회 · 회답 · 신용조사"},{name:"청약 합의",detail:"확정청약 · 반대청약 · 승낙"},{name:"문서화",detail:"매약서 · 정식 계약서"}]},
+    ],
+  },
+};
+/* PACK-END */
+
+// ===== 팩 검사: 형식이 맞는지 확인하고 { errors, warnings } 를 돌려준다 =====
+function validatePack(P) {
+  const errors = [], warnings = [], E = m => errors.push(m), W = m => warnings.push(m);
+  ["id", "brand", "title"].forEach(k => { if (!P[k] || typeof P[k] !== "string") E("필수 항목 누락: " + k); });
+  ["sections", "topics"].forEach(k => { if (!P[k] || !Object.keys(P[k]).length) E("필수 항목 누락: " + k); });
+  ["ox", "mc", "sa"].forEach(k => { if (!Array.isArray(P[k])) E("필수 항목 누락: " + k + " (배열)"); });
+  if (errors.length) return { errors, warnings };
+  const secs = Object.keys(P.sections).map(Number), tps = Object.keys(P.topics).map(Number);
+  secs.forEach(s => { if (!P.sections[s].name) E("sections[" + s + "]: name 누락"); });
+  tps.forEach(t => { const x = P.topics[t]; ["name", "what", "fix"].forEach(k => { if (!x[k]) E("topics[" + t + "]: " + k + " 누락"); }); if (!secs.includes(x.sec)) E("topics[" + t + "]: 없는 sec " + x.sec); });
+  const where = (name, i, x, need) => {
+    need.forEach(k => { if (x[k] === undefined || x[k] === "" || x[k] === null) E(name + "[" + i + "]: " + k + " 누락"); });
+    if (!secs.includes(x.sec)) E(name + "[" + i + "]: 없는 sec " + x.sec);
+    if (!tps.includes(x.tp)) E(name + "[" + i + "]: 없는 tp " + x.tp);
+    else if (P.topics[x.tp].sec !== x.sec) E(name + "[" + i + "]: tp " + x.tp + " 는 sec " + P.topics[x.tp].sec + " 소속인데 문항은 sec " + x.sec);
+  };
+  const seenKey = {};
+  P.ox.forEach((o, i) => {
+    where("ox", i, o, ["key", "text", "exp"]);
+    if (o.truth !== 0 && o.truth !== 1 && o.truth !== true && o.truth !== false) E("ox[" + i + "]: truth 는 1 또는 0");
+    const id = o.key + "|" + (o.truth ? 1 : 0), first = seenKey[o.key];
+    if (seenKey[id] !== undefined) E("ox[" + i + "]: key '" + o.key + "' 에 " + (o.truth ? "참" : "거짓") + " 진술이 2개 이상 (ox[" + seenKey[id] + "] 와 중복)");
+    seenKey[id] = i;
+    if (first && (first.sec !== o.sec || first.tp !== o.tp)) E("ox[" + i + "]: key '" + o.key + "' 가 서로 다른 sec/tp 에 쓰임");
+    seenKey[o.key] = seenKey[o.key] || o;
+  });
+  secs.forEach(s => { const t = P.ox.filter(o => o.sec === s && o.truth).length, f = P.ox.filter(o => o.sec === s && !o.truth).length; if (t < 3 || f < 3) E("sec " + s + ": OX 참 " + t + "개·거짓 " + f + "개 (각 3개 이상 필요)"); });
+  P.mc.forEach((m, i) => {
+    where("mc", i, m, ["q", "answer", "exp"]);
+    if (!Array.isArray(m.wrongs) || !m.wrongs.length) return E("mc[" + i + "]: wrongs 누락");
+    if (m.wrongs.includes(m.answer)) E("mc[" + i + "]: 정답이 오답 목록에 들어 있음");
+    if (new Set(m.wrongs).size !== m.wrongs.length) E("mc[" + i + "]: 보기 중복");
+    if (m.wrongs.length !== 3) W("mc[" + i + "]: 오답이 " + m.wrongs.length + "개 (3개 권장)");
+  });
+  P.sa.forEach((s, i) => { where("sa", i, s, ["q", "exp"]); if (!Array.isArray(s.accepts) || !s.accepts.length) E("sa[" + i + "]: accepts 누락"); else if (s.accepts.length < 2) W("sa[" + i + "]: 허용 답이 1개뿐"); });
+  (P.cases || []).forEach((c, i) => where("cases", i, c, ["case", "concept"]));
+  if ((P.cases || []).length && new Set(P.cases.map(c => c.concept)).size < 4) W("cases: 서로 다른 개념이 4개 미만이라 사례 문제를 만들지 않음");
+  (P.terms || []).forEach((t, i) => where("terms", i, t, ["term", "def"]));
+  if ((P.terms || []).length && P.terms.length < 4) W("terms: 4개 미만이라 용어 문제를 만들지 않음");
+  const ex = P.extras || {};
+  (ex.sequences || []).forEach((s, i) => { where("extras.sequences", i, s, ["name", "label"]); if (!Array.isArray(s.steps) || s.steps.length < 4) E("extras.sequences[" + i + "]: steps 4개 이상 필요"); else s.steps.forEach((x, j) => { if (!x.text) E("extras.sequences[" + i + "].steps[" + j + "]: text 누락"); }); });
+  (ex.figures || []).forEach((f, i) => { where("extras.figures", i, f, ["label"]); if (!Array.isArray(f.rows) || new Set(f.rows.map(r => r.value)).size < 2) E("extras.figures[" + i + "]: 서로 다른 값이 2개 이상 필요"); });
+  (ex.features || []).forEach((f, i) => { where("extras.features", i, f, []); if (!Array.isArray(f.categories) || f.categories.length < 2) return E("extras.features[" + i + "]: categories 2개 이상 필요"); (f.items || []).forEach((x, j) => { if (!(x.cat >= 0 && x.cat < f.categories.length) || !x.text) E("extras.features[" + i + "].items[" + j + "]: cat/text 확인"); }); });
+  (ex.pairs || []).forEach((p, i) => { where("extras.pairs", i, p, ["label"]); if (!Array.isArray(p.items) || p.items.length < 3) E("extras.pairs[" + i + "]: items 3개 이상 필요"); });
+  return { errors, warnings };
+}
+// 검사 결과: 콘솔에 목록, 오류가 있으면 처음 화면 맨 위에 한 줄
+const PACK_CHECK = validatePack(PACK);
+if (typeof console !== "undefined" && (PACK_CHECK.errors.length || PACK_CHECK.warnings.length)) {
+  PACK_CHECK.errors.forEach(m => console.error("[팩 오류] " + m));
+  PACK_CHECK.warnings.forEach(m => console.warn("[팩 주의] " + m));
+}
+if (typeof document !== "undefined" && PACK_CHECK.errors.length) {
+  const w = document.getElementById("h-warn");
+  if (w) { w.hidden = false; w.textContent = "문제 팩에 오류 " + PACK_CHECK.errors.length + "건이 있습니다. 첫 번째: " + PACK_CHECK.errors[0] + " (전체 목록은 개발자 도구 콘솔)"; }
+}
+
+// ===== 문제 생성 엔진 (PACK 만 읽는다. 문서가 바뀌어도 이 아래는 고치지 않는다) =====
+const rnd = n => Math.floor(Math.random() * n);
+const pick = a => a[rnd(a.length)];
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = rnd(i + 1); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const TOPICS = PACK.topics, SECS = Object.keys(PACK.sections).map(Number), UNIT = PACK.unit || "절";
+const SEC_NAME = {}; SECS.forEach(s => { SEC_NAME[s] = PACK.sections[s].name; });
+const secShort = s => PACK.sections[s].short || (s + UNIT);
+const X = PACK.extras || {}, SEQ = X.sequences || [], FIGS = X.figures || [], FEATS = X.features || [], PAIRS = X.pairs || [];
+const CASES = PACK.cases || [], TERMS = PACK.terms || [];
+const inSec = (x, sec) => !sec || x.sec === sec;
+// 받침 유무에 따라 조사 고르기: josa("사과", "과", "와") → "사과와"
+const josa = (w, a, b) => { const c = String(w).charCodeAt(String(w).length - 1); return w + (c >= 0xac00 && c <= 0xd7a3 ? ((c - 0xac00) % 28 ? a : b) : a); };
+const fill = (t, o) => t.replace(/\{(\w+)\}/g, (m, k) => (o[k] === undefined ? "" : o[k]));
+
+// 정답 1개 + 오답 n개 → 섞인 객관식
+function mkMC(sec, key, q, ctx, correct, wrongs, exp, optExp) {
+  const opts = shuffle([{ t: correct, c: 1 }].concat(wrongs.map(w => ({ t: w, c: 0 }))));
+  return { type: "mc", sec, key, q, ctx: ctx || "", opts: opts.map(o => ({ t: o.t, e: optExp ? optExp[o.t] : "" })), ans: opts.findIndex(o => o.c), exp };
+}
+// 순서 고정 객관식
+function mkFixed(sec, key, q, ctx, options, ansIdx, exp) {
+  return { type: "mc", sec, key, fixed: true, q, ctx: ctx || "", opts: options.map(t => ({ t, e: "" })), ans: ansIdx, exp };
+}
+const qStatic = i => { const m = PACK.mc[i]; return mkMC(m.sec, "mc" + i, m.q, "", m.answer, m.wrongs, m.exp); };
+const qOX = i => { const o = PACK.ox[i]; return { type: "ox", sec: o.sec, key: "ox" + i, q: o.text, ctx: "", opts: [{ t: "O (옳다)", e: "" }, { t: "X (옳지 않다)", e: "" }], ans: o.truth ? 0 : 1, exp: o.exp, fixed: true }; };
+const qSA = i => { const s = PACK.sa[i]; return { type: "sa", sec: s.sec, key: "sa" + i, q: s.q, ctx: "", accepts: s.accepts, ansText: s.accepts[0], exp: s.exp }; };
+
+// 조합형: 옳은 것 / 옳지 않은 것 고르기 (OX 진술을 조합). 같은 key 의 진술은 한 문제에 같이 나오지 않는다
+function comboPick(sec, neg) {
+  const pool = PACK.ox.map((o, i) => ({ o, i })).filter(x => x.o.sec === sec);
+  const T = shuffle(pool.filter(x => x.o.truth)), F = shuffle(pool.filter(x => !x.o.truth));
+  for (const first of (neg ? F : T)) {
+    const used = new Set([first.o.key]), chosen = [first];
+    for (const x of (neg ? T : F)) { if (chosen.length >= 4) break; if (used.has(x.o.key)) continue; used.add(x.o.key); chosen.push(x); }
+    if (chosen.length === 4) return chosen;
+  }
+  return null;
+}
+const COMBO_SECS = SECS.filter(s => comboPick(s, true) && comboPick(s, false));
+function qCombo(sec, neg) {
+  if (!COMBO_SECS.includes(sec)) { const w = []; COMBO_SECS.forEach(s => { const n = PACK.ox.filter(o => o.sec === s).length; for (let i = 0; i < n; i++) w.push(s); }); sec = pick(w); }
+  const chosen = comboPick(sec, neg), answer = chosen[0], optExp = {};
+  chosen.forEach(x => { optExp[x.o.text] = (x.o.truth ? "옳은 설명. " : "틀린 설명. ") + x.o.exp; });
+  const q = SEC_NAME[sec].split(" ")[0] + " 내용에 대한 설명으로 " + (neg ? "옳지 않은 것은?" : "옳은 것은?");
+  const key = "cb" + (neg ? "n" : "p") + chosen.map(x => x.i).sort((a, b) => a - b).join("-");
+  return mkMC(sec, key, q, "", answer.o.text, chosen.slice(1).map(x => x.o.text), answer.o.exp, optExp);
+}
+
+// 사례 ↔ 개념. group 이 같은 사례(와 그 개념)는 서로의 오답 보기로 쓰지 않는다
+const groupConcepts = g => CASES.filter(x => x.group === g).map(x => x.concept);
+function qCase(sec, rev) {
+  const c = pick(CASES.filter(x => inSec(x, sec))), ci = CASES.indexOf(c);
+  if (!rev) {
+    const skip = c.group ? groupConcepts(c.group) : [];
+    const others = [...new Set(CASES.map(x => x.concept))].filter(k => k !== c.concept && !skip.includes(k));
+    return mkMC(c.sec, "case" + ci, "다음 사례와 가장 관련이 깊은 개념은?", c.case, c.concept, shuffle(others).slice(0, 3), "'" + c.case + "' 사례는 '" + c.concept + "'의 예로 제시되었다.");
+  }
+  const seen = new Set([c.concept]), wrongs = [], we = {};
+  for (const x of shuffle(CASES)) {
+    if (wrongs.length >= 3) break;
+    if (seen.has(x.concept)) continue;
+    if (x.group && groupConcepts(x.group).includes(c.concept)) continue;
+    seen.add(x.concept); wrongs.push(x.case); we[x.case] = "'" + x.concept + "'의 사례다.";
+  }
+  we[c.case] = "'" + c.concept + "'의 사례가 맞다.";
+  return mkMC(c.sec, "caser" + ci, "다음 개념의 사례로 제시된 것은?", c.concept, c.case, wrongs, "'" + c.concept + "'의 사례는 '" + c.case + "'이다.", we);
+}
+
+function qTerm(sec, rev) {
+  const t = pick(TERMS.filter(x => inSec(x, sec))), ti = TERMS.indexOf(t);
+  const others = shuffle(TERMS.filter(x => x !== t)).slice(0, 3);
+  if (!rev) return mkMC(t.sec, "term" + ti, "다음 설명에 해당하는 것은?", t.def, t.term, others.map(x => x.term), "'" + t.term + "': " + t.def + ".");
+  const we = {}; others.forEach(x => { we[x.def] = "'" + x.term + "'에 대한 설명이다."; }); we[t.def] = "'" + t.term + "'에 대한 설명이 맞다.";
+  return mkMC(t.sec, "termr" + ti, "'" + t.term + "'에 대한 설명으로 옳은 것은?", "", t.def, others.map(x => x.def), "'" + t.term + "': " + t.def + ".", we);
+}
+
+// extras 문제의 key: 첫 번째 묶음은 꼬리표 없이, 두 번째부터 "@번호"
+const tail = k => (k ? "@" + k : "");
+const setOf = k => { const m = String(k).match(/@(\d+)$/); return m ? Number(m[1]) : 0; };
+
+// 순서(sequences): 몇 단계인지, 누가 누구에게, 다음 단계, 어느 구간인지
+function qStep(v, sec) {
+  const cand = SEQ.filter(x => inSec(x, sec)), S = pick(cand.length ? cand : SEQ), k = SEQ.indexOf(S), st = S.steps, n = st.length;
+  const hasDir = st.every(s => s.from && s.to), hasPhase = (S.phases || []).length >= 2;
+  const label = i => st[i].text + (hasDir ? " (" + st[i].from + " → " + st[i].to + ")" : "");
+  const vs = [0, 2].concat(hasDir ? [1] : [], hasPhase ? [3] : []);
+  if (v === undefined || !vs.includes(v)) v = pick(vs);
+  const all = (S.word || S.name) + ": " + st.map((s, i) => (i + 1) + "." + s.text).join(" → ");
+  if (v === 0) {
+    const i = rnd(n), wrongs = shuffle([...Array(n).keys()].filter(j => j !== i && label(j) !== label(i))).slice(0, 3).map(label);
+    return mkMC(S.sec, "st0-" + i + tail(k), S.label + "에서 " + (i + 1) + "단계에 해당하는 것은?", "", label(i), wrongs, (i + 1) + "단계는 " + label(i) + "이다. " + all);
+  }
+  if (v === 1) {
+    const i = rnd(n), ok = st[i].from + " → " + st[i].to;
+    const pairs = [...new Set(st.map(s => s.from + " → " + s.to))].filter(p => p !== ok);
+    return mkMC(S.sec, "st1-" + i + tail(k), (S.short || S.label) + "의 " + (i + 1) + "단계 '" + st[i].text + "'은(는) 누가 누구에게 보내는가?", "", ok, shuffle(pairs).slice(0, 3), (i + 1) + "단계 " + st[i].text + ": " + ok + ".");
+  }
+  if (v === 2) {
+    const i = rnd(n - 1), wrongs = shuffle([...Array(n).keys()].filter(j => j !== i + 1 && j !== i && label(j) !== label(i + 1))).slice(0, 3).map(label);
+    return mkMC(S.sec, "st2-" + i + tail(k), (S.short || S.label) + "에서 다음 단계 바로 뒤에 이어지는 단계는?", (i + 1) + "단계: " + label(i), label(i + 1), wrongs, (i + 2) + "단계는 " + label(i + 1) + "이다. " + all);
+  }
+  const i = rnd(n), ph = S.phases, names = ph.map(p => p.name);
+  const q = (S.short || S.label) + "에서 다음 단계는 " + names.slice(0, -1).map(x => josa(x, "과", "와")).join(" ") + " " + names[names.length - 1] + " 중 언제 발생하는가?";
+  const exp = (i + 1) + "단계다. " + ph.map((p, j) => ((j ? ph[j - 1].upto + 1 : 1) + "~" + p.upto + "단계는 " + p.name + (p.note ? "(" + p.note + ")" : ""))).join(", ") + "에 발생한다.";
+  return mkFixed(S.sec, "st3-" + i + tail(k), q, label(i), names, ph.findIndex(p => i < p.upto), exp);
+}
+
+// 그림·표 수치(figures)
+function qNum(sec) {
+  const cand = FIGS.filter(x => inSec(x, sec)), F = pick(cand.length ? cand : FIGS), v = FIGS.indexOf(F), r = pick(F.rows), fmt = x => x + (F.unit || "");
+  const vals = [...new Set(F.rows.map(x => x.value))].filter(x => x !== r.value);
+  const q = fill(F.ask || "{label}에서 {name}의 수치는?", { label: F.label, name: r.name, group: r.group });
+  return mkMC(F.sec, "num" + v + "-" + r.name, q, "", fmt(r.value), shuffle(vals).slice(0, 3).map(fmt), F.exp || (F.label + ": " + F.rows.map(x => x.name + " " + x.value).join(", ") + "."));
+}
+// 특징 → 분류(features)
+function qChannel(sec) {
+  const cand = FEATS.filter(x => inSec(x, sec)), S = pick(cand.length ? cand : FEATS), k = FEATS.indexOf(S), i = rnd(S.items.length), f = S.items[i], noun = S.noun || "분류";
+  return mkFixed(S.sec, "ch" + i + tail(k), "다음 설명에 해당하는 " + josa(noun, "은", "는") + "?", f.text, S.categories, f.cat, "'" + f.text + "'는 " + S.categories[f.cat] + " " + noun + "의 특징이다.");
+}
+// 구성요소 ↔ 세부(pairs)
+function qComp(sec) {
+  const cand = PAIRS.filter(x => inSec(x, sec)), S = pick(cand.length ? cand : PAIRS), k = PAIRS.indexOf(S), it = S.items, i = rnd(it.length), rev = rnd(2);
+  const exp = S.exp || (it.map(x => x.name + "(" + x.detail + ")").join(", ") + ".");
+  if (!rev) return mkFixed(S.sec, "cp" + i + tail(k), S.label + " 중 다음 내용과 관련된 것은?", it[i].detail, it.map(x => x.name), i, exp);
+  return mkMC(S.sec, "cpr" + i + tail(k), (S.short || S.label) + " 중 '" + it[i].name + "'의 세부 내용으로 옳은 것은?", "", it[i].detail, it.filter((x, j) => j !== i).map(x => x.detail), exp);
+}
+
+// ---- 덱: 고정 문제는 한 바퀴 돌기 전까지 반복하지 않는다
+const decks = {};
+function draw(name, idxs) {
+  const k = name + ":" + idxs.length + ":" + (idxs[0] ?? "");
+  if (!decks[k] || !decks[k].length) decks[k] = shuffle(idxs);
+  return decks[k].pop();
+}
+const idxOf = (arr, sec) => arr.map((x, i) => i).filter(i => !sec || arr[i].sec === sec);
+
+// 팩에 따라 쓸 수 있는 문제 유형 (범위 sec 기준)
+function can(sec) {
+  const some = a => a.some(x => inSec(x, sec));
+  return {
+    mc: idxOf(PACK.mc, sec).length > 0, ox: idxOf(PACK.ox, sec).length > 0, sa: idxOf(PACK.sa, sec).length > 0,
+    combo: sec ? COMBO_SECS.includes(sec) : COMBO_SECS.length > 0,
+    case: some(CASES) && new Set(CASES.map(x => x.concept)).size >= 4, term: some(TERMS) && TERMS.length >= 4,
+    step: some(SEQ), comp: some(PAIRS), num: some(FIGS), chan: some(FEATS),
+  };
+}
+// 무한 모드: 필터에 맞는 다음 문제. 팩에 없는 유형의 몫은 고정 객관식·조합형이 나눠 가진다
+function nextQuestion(sec, type, recent) {
+  const build = (sec, type) => {
+    const c = can(sec), g = [];
+    if (type === "all" || type === "mc") {
+      const W = { case: 9, term: 10, step: 5, comp: 2, num: 4, chan: 3 };
+      let spare = 0; Object.keys(W).forEach(k => { if (!c[k]) spare += W[k]; });
+      const both = c.mc && c.combo;
+      if (c.mc) g.push([22 + (both ? spare / 2 : spare), () => qStatic(draw("mc", idxOf(PACK.mc, sec)))]);
+      if (c.combo) g.push([20 + (both ? spare / 2 : spare), () => qCombo(sec, rnd(2) === 0)]);
+      if (c.case) g.push([W.case, () => qCase(sec, rnd(2) === 0)]);
+      if (c.term) g.push([W.term, () => qTerm(sec, rnd(2) === 0)]);
+      if (c.step) g.push([W.step, () => qStep(undefined, sec)]);
+      if (c.comp) g.push([W.comp, () => qComp(sec)]);
+      if (c.num) g.push([W.num, () => qNum(sec)]);
+      if (c.chan) g.push([W.chan, () => qChannel(sec)]);
+    }
+    if ((type === "all" || type === "ox") && c.ox) g.push([type === "ox" ? 1 : 20, () => qOX(draw("ox", idxOf(PACK.ox, sec)))]);
+    if ((type === "all" || type === "sa") && c.sa) g.push([type === "sa" ? 1 : 12, () => qSA(draw("sa", idxOf(PACK.sa, sec)))]);
+    return g;
+  };
+  let gens = build(sec, type);
+  if (!gens.length) gens = build(0, type);
+  if (!gens.length) gens = build(0, "all");
+  const total = gens.reduce((s, g) => s + g[0], 0);
+  let q;
+  for (let t = 0; t < 40; t++) {
+    let r = Math.random() * total;
+    const g = gens.find(g => (r -= g[0]) < 0) || gens[0];
+    q = g[1]();
+    if (!recent || !recent.includes(q.key)) break;
+  }
+  return q;
+}
+
+// 모의고사 구성: [고정객관식, 조합형, 사례, 용어, 순서, 수치, 특징/구성요소, OX, 단답형]
+const EXAM_MIX = { 20: [6, 3, 1, 2, 1, 1, 0, 4, 2], 30: [9, 4, 2, 2, 2, 1, 1, 5, 4], 40: [12, 6, 3, 3, 2, 1, 1, 7, 5] };
+// 팩에 없는 유형의 몫을 고정 객관식·조합형(없으면 OX)으로 돌리고, 문항이 모자라면 있는 유형으로 채운다
+function examMix(n) {
+  const m = (EXAM_MIX[n] || EXAM_MIX[20].map(x => Math.round(x * n / 20))).slice(), c = can(0);
+  const ok = [c.mc, c.combo, c.case, c.term, c.step, c.num, c.chan || c.comp, c.ox, c.sa];
+  const sum = (a, f) => a.reduce((s, x) => s + f(x), 0);
+  const cap = [PACK.mc.length, c.combo ? sum(COMBO_SECS, s => PACK.ox.filter(o => o.sec === s).length) : 0, c.case ? CASES.length * 2 : 0, c.term ? TERMS.length * 2 : 0, sum(SEQ, s => s.steps.length * 2), sum(FIGS, f => f.rows.length), sum(FEATS, f => f.items.length) + sum(PAIRS, p => p.items.length * 2), PACK.ox.length, PACK.sa.length];
+  let spare = 0;
+  m.forEach((x, i) => { const keep = ok[i] ? Math.min(x, cap[i]) : 0; spare += x - keep; m[i] = keep; });
+  spare += n - (m.reduce((a, b) => a + b, 0) + spare);
+  const order = [0, 1, 7, 8, 3, 2, 4, 5];                 // 남는 몫을 받는 순서
+  for (let guard = 0; spare > 0 && guard < 400; guard++) {
+    const i = order.find((j, t) => ok[j] && m[j] < cap[j] && (t >= 2 || guard % 2 === t || !(ok[order[1 - t]] && m[order[1 - t]] < cap[order[1 - t]])));
+    if (i === undefined) break;
+    m[i]++; spare--;
+  }
+  return m;
+}
+const examTotal = n => examMix(n).reduce((a, b) => a + b, 0);
+// 이 팩으로 만들 수 있는 문항 수 선택지 (20/30/40 중 가능한 것, 하나도 안 되면 만들 수 있는 최대치)
+function examSizes() { const s = [20, 30, 40].filter(n => examTotal(n) === n); return s.length ? s : [examTotal(20)]; }
+function buildExam(n) {
+  const m = examMix(n), keys = new Set(), mc = [], ox = [], sa = [];
+  const uniq = (gen, out) => { for (let t = 0; t < 60; t++) { const q = gen(); if (!keys.has(q.key)) { keys.add(q.key); out.push(q); return; } } };
+  shuffle(idxOf(PACK.mc, 0)).slice(0, m[0]).forEach(i => { const q = qStatic(i); keys.add(q.key); mc.push(q); });
+  for (let i = 0; i < m[1]; i++) uniq(() => qCombo(COMBO_SECS[i % COMBO_SECS.length], i % 2 === 0), mc);
+  for (let i = 0; i < m[2]; i++) uniq(() => qCase(0, i % 2 === 1), mc);
+  for (let i = 0; i < m[3]; i++) uniq(() => qTerm(0, i % 2 === 1), mc);
+  for (let i = 0; i < m[4]; i++) uniq(() => qStep(i % 3), mc);
+  for (let i = 0; i < m[5]; i++) uniq(() => qNum(0), mc);
+  for (let i = 0; i < m[6]; i++) uniq(() => ((FEATS.length && (rnd(2) || !PAIRS.length)) ? qChannel() : qComp()), mc);
+  shuffle(idxOf(PACK.ox, 0)).slice(0, m[7]).forEach(i => { const q = qOX(i); keys.add(q.key); ox.push(q); });
+  shuffle(idxOf(PACK.sa, 0)).slice(0, m[8]).forEach(i => { const q = qSA(i); keys.add(q.key); sa.push(q); });
+  const out = { mc, ox, sa };                              // 중복으로 빠진 만큼 다른 문제로 채운다
+  for (let t = 0; t < 400 && mc.length + ox.length + sa.length < n; t++) { const q = nextQuestion(0, "all"); if (!keys.has(q.key)) { keys.add(q.key); out[q.type].push(q); } }
+  return shuffle(mc).concat(ox, sa);
+}
+
+// ---- 채점
+const norm = s => String(s).toLowerCase().replace(/[\s·.,()\[\]'"’‘“”\-_/~:;!?→]/g, "").replace(/(입니다|이다|이요|요)$/, "");
+function checkSA(q, input) {
+  const a = norm(input); if (!a) return false;
+  return q.accepts.some(x => norm(x) === a) || q.accepts.some(x => /^[\d.]+$/.test(x) && a.replace(/(퍼센트|%|분|억달러|억|단계|번째|개)$/, "") === x);
+}
+const isCorrect = (q, a) => a === null || a === undefined || a === "" ? false : q.type === "sa" ? checkSA(q, a) : a === q.ans;
+const noteId = q => q.type + "|" + q.q + "|" + q.ctx + "|" + (q.opts ? q.opts.map(o => o.t).sort().join("^") : "");
+function reshuffle(q) {
+  if (q.type !== "mc" || q.fixed) return q;
+  const o = shuffle(q.opts.map((x, i) => ({ x, c: i === q.ans })));
+  return Object.assign({}, q, { opts: o.map(y => y.x), ans: o.findIndex(y => y.c) });
+}
+
+// ===== 파트(약점 분석 단위): 문제의 key 로 팩에서 파트 번호를 찾는다 =====
+function topicOf(q) {
+  const k = q.key || ""; let m, x;
+  if ((m = k.match(/^(mc|ox|sa)(\d+)$/)) && (x = PACK[m[1]][m[2]])) return x.tp;
+  if ((m = k.match(/^caser?(\d+)$/)) && (x = CASES[m[1]])) return x.tp;
+  if ((m = k.match(/^termr?(\d+)$/)) && (x = TERMS[m[1]])) return x.tp;
+  if (/^st\d/.test(k) && (x = SEQ[setOf(k)])) return x.tp;
+  if ((m = k.match(/^num(\d+)-/)) && (x = FIGS[m[1]])) return x.tp;
+  if (/^ch\d/.test(k) && (x = FEATS[setOf(k)])) return x.tp;
+  if (/^cpr?\d/.test(k) && (x = PAIRS[setOf(k)])) return x.tp;
+  if (/^cb[np]/.test(k) && q.opts && (x = PACK.ox.find(o => o.text === q.opts[q.ans].t))) return x.tp;
+  return Number(Object.keys(TOPICS).find(t => TOPICS[t].sec === q.sec) || Object.keys(TOPICS)[0]);
+}
+// 힌트: 문제별 문구 없이 기존 데이터로 만든다. 1단계는 파트 안내, 2단계는 유형별 (정답을 직접 말하지 않음)
+function hintOf(q, step) {
+  const t = TOPICS[topicOf(q)];
+  if (step === 1) {
+    let s = "「" + t.name + "」 파트 문제입니다: " + t.what;
+    if (q.type === "sa") q.accepts.forEach(a => {            // 단답형은 힌트 문장 속 정답 글자를 가린다
+      const esc = a.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), mask = "○".repeat(a.length);
+      if (/^[\d.]+$/.test(a)) s = s.replace(new RegExp("(^|[^\\dA-Za-z.])" + esc + "(?![\\dA-Za-z.])", "g"), "$1" + mask);
+      else if (a.length >= 2) s = s.split(a).join(mask);
+    });
+    return s;
+  }
+  if (q.type === "mc" && q.opts.length >= 3) return (pick(q.opts.map((o, i) => i).filter(i => i !== q.ans)) + 1) + "번은 정답이 아닙니다.";
+  if (q.type === "sa") {
+    const a = q.ansText.replace(/\s/g, "");
+    if (/^[\d.]+$/.test(a)) return "정답은 " + a.replace(/\D/g, "").length + "자리 숫자입니다" + (a.includes(".") ? " (소수점 있음)." : ".");
+    return "정답은 띄어쓰기를 빼고 " + a.length + "글자이고, '" + a[0] + "'(으)로 시작합니다.";
+  }
+  return t.fix;
+}
+
+
+// ===== 화면 =====
+const $ = (s, r) => (r || document).querySelector(s);
+function el(tag, attrs, ...kids) {
+  const n = document.createElement(tag);
+  for (const k in (attrs || {})) { const v = attrs[k]; if (v === false || v == null) continue; if (k === "class") n.className = v; else if (k.startsWith("on")) n.addEventListener(k.slice(2), v); else if (k === "value") n.value = v; else n.setAttribute(k, v === true ? "" : v); }
+  kids.flat().forEach(c => { if (c !== null && c !== undefined && c !== false && c !== "") n.append(c.nodeType ? c : document.createTextNode(String(c))); });
+  return n;
+}
+const store = {
+  get(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} },
+  del(k) { try { localStorage.removeItem(k); } catch (e) {} },
+};
+const K = k => PACK.id + "." + k;      // 저장 키: 팩마다 따로 보관
+const ro = w => { const c = String(w).charCodeAt(String(w).length - 1), j = c >= 0xac00 && c <= 0xd7a3 ? (c - 0xac00) % 28 : 0; return w + (j === 0 || j === 8 ? "로" : "으로"); };
+const TYPE_LABEL = { mc: "객관식", ox: "OX", sa: "단답형" };
+const fmtTime = s => { s = Math.max(0, Math.round(s)); return String(Math.floor(s / 60)).padStart(2, "0") + ":" + String(s % 60).padStart(2, "0"); };
+const pill = (t, c) => el("span", { class: "pill " + (c || "") }, t);
+const ansText = (q, v) => v === null || v === undefined || v === "" ? "미응답" : q.type === "sa" ? String(v) : (v + 1) + "번 " + q.opts[v].t;
+const rightText = q => q.type === "sa" ? q.ansText : (q.ans + 1) + "번 " + q.opts[q.ans].t;
+function chips(host, items, cur, on) {
+  const h = typeof host === "string" ? $(host) : host; h.textContent = "";
+  items.forEach(([v, t]) => h.append(el("button", { type: "button", class: "chip" + (v === cur ? " on" : ""), "aria-pressed": v === cur ? "true" : "false", onclick: () => on(v) }, t)));
+  return h;
+}
+
+// ---- 저장 데이터: 무한 풀기 오답 / 모의고사 회차 / 파트별 채점 기록
+let notes = store.get(K("notes"), []);
+let exams = store.get(K("exams"), []);     // [{no,t,n,ok,score,used,wrong:[{id,q,n,t,last}]}]
+let roundNo = store.get(K("round"), 0);
+let weak = store.get(K("weak"), null);     // {파트: [오답 수, 채점 수, 가중 오답]}
+if (!weak) { weak = {}; notes.forEach(x => { const w = wk(topicOf(x.q)); w[0] += x.n; w[1] += x.n; w[2] += 1 + 2 * (x.n - 1); }); store.set(K("weak"), weak); }
+function wk(tp) { return weak[tp] || (weak[tp] = [0, 0, 0]); }
+// 처음 틀리면 가중치 1, 오답노트에 있던 문제를 다시 틀리면 2
+function grade(q, ok, repeat) { const w = wk(topicOf(q)); w[1]++; if (!ok) { w[0]++; w[2] += repeat ? 2 : 1; } store.set(K("weak"), weak); }
+function ungrade(q, repeat) { const w = wk(topicOf(q)); w[0] = Math.max(0, w[0] - 1); w[2] = Math.max(0, w[2] - (repeat ? 2 : 1)); store.set(K("weak"), weak); }
+const saveNotes = () => store.set(K("notes"), notes);
+const saveExams = () => store.set(K("exams"), exams);
+function addTo(list, q, val) { const id = noteId(q), n = list.find(x => x.id === id); if (n) { n.n++; n.t = Date.now(); n.last = val; n.q = q; } else list.unshift({ id, q, n: 1, t: Date.now(), last: val }); }
+function addNote(q, val) { addTo(notes, q, val); if (notes.length > 300) notes.length = 300; saveNotes(); badge(); }
+function removeNote(id) { notes = notes.filter(x => x.id !== id); saveNotes(); badge(); }
+const examWrongTotal = () => exams.reduce((s, r) => s + r.wrong.length, 0);
+function badge() { const n = notes.length + examWrongTotal(); document.querySelectorAll("[data-notes]").forEach(e => { e.textContent = n; }); }
+
+// ---- 문제 카드 (연습·모의고사·복습 공용)
+function qCard(q, st, onPick) {
+  const box = el("div", { class: "q" });
+  box.append(el("div", { class: "q-meta" }, pill(SEC_NAME[q.sec]), pill(TYPE_LABEL[q.type]), st.tag ? pill(st.tag, "hot") : ""));
+  box.append(el("p", { class: "q-text" }, (st.no ? st.no + ". " : "") + q.q));
+  if (q.ctx) box.append(el("div", { class: "q-ctx" }, q.ctx));
+  if (q.type === "sa") {
+    const inp = el("input", { type: "text", id: st.reveal ? null : "sa-input", "aria-label": "단답형 답", class: "sa-in", autocomplete: "off", placeholder: st.reveal ? "미응답" : "답을 입력하세요", value: st.val || "", disabled: st.reveal });
+    // 한글 입력기 대응: 글자를 조합하는 중에는 화면을 다시 그리지 않고, 조합이 끝난 뒤 한 번만 처리한다
+    let composing = false, pending = false;
+    const submit = () => {
+      pending = false;
+      if (st.reveal || !inp.isConnected) return;
+      if (st.live) { onPick(inp.value); if (st.onEnter) st.onEnter(); }
+      else if (inp.value.trim()) onPick(inp.value);
+      else { inp.placeholder = "답을 먼저 입력해 주세요"; inp.focus(); }
+    };
+    const ask = () => { if (composing) { pending = true; setTimeout(() => { if (pending) submit(); }, 300); } else submit(); };
+    inp.addEventListener("compositionstart", () => { composing = true; });
+    inp.addEventListener("compositionend", () => { composing = false; if (st.live) onPick(inp.value); if (pending) setTimeout(() => { if (pending) submit(); }, 0); });
+    inp.addEventListener("keydown", e => {
+      if (e.key !== "Enter" && e.code !== "Enter" && e.code !== "NumpadEnter") return;
+      e.preventDefault();
+      if (e.isComposing) composing = true;
+      ask();
+    });
+    if (st.live) { inp.addEventListener("input", () => onPick(inp.value)); box.append(el("div", { class: "sa" }, inp), el("p", { class: "small" }, "입력한 답은 바로 저장됩니다. Enter를 누르면 다음 문제로 넘어갑니다.")); }
+    else box.append(el("form", { class: "sa", onsubmit: e => { e.preventDefault(); ask(); } }, inp, el("button", { class: "btn primary", type: "submit", disabled: st.reveal }, "답 제출")));
+  } else {
+    const list = el("div", { class: "opts" + (q.type === "ox" ? " two" : "") });
+    q.opts.forEach((o, i) => {
+      const b = el("button", { type: "button", class: "opt", "data-i": i, disabled: st.reveal, onclick: () => onPick(i) }, el("span", { class: "num" }, String(i + 1)), el("span", { class: "txt" }, o.t));
+      if (st.val === i) b.classList.add("sel");
+      if (st.reveal) {
+        if (i === q.ans) { b.classList.add("ok"); b.append(el("span", { class: "mark" }, "정답")); }
+        else if (st.val === i) { b.classList.add("bad"); b.append(el("span", { class: "mark" }, "내 선택")); }
+        if (o.e) b.append(el("span", { class: "oe" }, o.e));
+      }
+      list.append(b);
+    });
+    box.append(list);
+  }
+  return box;
+}
+function feedback(q, val, ok, extra) {
+  return el("div", { class: "fb " + (ok ? "ok" : "bad"), role: "status" },
+    el("strong", {}, ok ? "정답입니다" : "오답입니다"),
+    el("p", {}, "정답: " + rightText(q)), !ok && q.type === "sa" ? el("p", {}, "내 답: " + ansText(q, val)) : "",
+    el("p", { class: "exp" }, "해설: " + q.exp), extra || "");
+}
+
+// 답을 낸 직후의 중복 Enter(한글 입력기가 Enter를 두 번 보내는 경우)로 다음 문제로 건너뛰지 않게 잠깐 잠근다
+let lockUntil = 0;
+const lock = () => { lockUntil = Date.now() + 450; };
+const locked = () => Date.now() < lockUntil;
+
+// ================= 무한 문제 풀기 =================
+const P = { sec: 0, type: "all", tp: 0, recent: [], n: 0, ok: 0, streak: 0, cur: null, val: null, done: false, fromNote: false, okNow: false, hints: [] };
+function pNext() {
+  P.fromNote = false;
+  const cand = notes.filter(x => (!P.sec || x.q.sec === P.sec) && (P.type === "all" || x.q.type === P.type) && (!P.tp || topicOf(x.q) === P.tp) && !P.recent.includes(x.q.key));
+  if (cand.length && Math.random() < 0.15) { P.cur = reshuffle(pick(cand).q); P.fromNote = true; }
+  else if (P.tp) { let q; for (let i = 0; i < 600; i++) { q = nextQuestion(TOPICS[P.tp].sec, P.type, P.recent); if (topicOf(q) === P.tp) break; } P.cur = q; }
+  else P.cur = nextQuestion(P.sec, P.type, P.recent);
+  P.recent.push(P.cur.key); if (P.recent.length > (P.tp ? 6 : 15)) P.recent.shift();
+  P.val = null; P.done = false; P.hints = []; pDraw();
+}
+// 힌트 영역만 다시 그린다 (문제 카드와 단답형 입력칸은 건드리지 않음)
+function pHint() {
+  const h = $("#p-hint"); if (!h) return; h.textContent = "";
+  P.hints.forEach((t, i) => h.append(el("div", { class: "q-ctx" }, pill("힌트 " + (i + 1)), t)));
+  if (!P.done && P.hints.length < 2) h.append(el("button", { class: "btn", type: "button", id: "p-hint-btn", onclick: () => {
+    P.hints.push(hintOf(P.cur, P.hints.length + 1)); pHint();
+    const i = $("#sa-input"); if (i) i.focus();
+  } }, P.hints.length ? "힌트 더 보기" : "힌트 보기"));
+  h.hidden = !h.children.length;
+}
+function pAnswer(v) {
+  if (P.done) return;
+  P.val = v; P.done = true; lock(); P.okNow = isCorrect(P.cur, v); P.n++; grade(P.cur, P.okNow, P.fromNote);
+  if (P.okNow) { P.ok++; P.streak++; if (P.fromNote) removeNote(noteId(P.cur)); } else { P.streak = 0; addNote(P.cur, v); }
+  pDraw();
+}
+function pDraw() {
+  const q = P.cur, host = $("#p-body"); host.textContent = "";
+  $("#p-n").textContent = P.n; $("#p-rate").textContent = P.n ? Math.round(P.ok / P.n * 100) + "%" : "-"; $("#p-streak").textContent = P.streak;
+  host.append(qCard(q, { val: P.val, reveal: P.done, tag: P.fromNote ? "오답 복습" : "" }, pAnswer));
+  host.append(el("div", { class: "hint", id: "p-hint" })); pHint();
+  if (P.done) {
+    let extra = "";
+    if (P.okNow && P.fromNote) extra = el("p", { class: "small" }, "오답노트에서 지웠습니다.");
+    if (!P.okNow) extra = el("p", { class: "small" }, "오답노트에 담았습니다. ", q.type === "sa" ? el("button", { class: "link", type: "button", onclick: () => { P.okNow = true; P.ok++; P.streak = 1; ungrade(q, P.fromNote); removeNote(noteId(q)); pDraw(); } }, "표현만 다른 정답이면 정답으로 처리") : "");
+    host.append(feedback(q, P.val, P.okNow, extra));
+    const nb = el("button", { class: "btn primary", type: "button", id: "p-next", onclick: () => { if (!locked()) pNext(); } }, "다음 문제 (Enter)");
+    host.append(el("div", { class: "row end" }, nb)); nb.focus();
+  } else if (q.type === "sa") { const i = $("#sa-input"); if (i) i.focus(); }
+}
+function pFilters() {
+  chips("#p-sec", [[0, "전체"]].concat(SECS.map(s => [s, secShort(s)])), P.tp ? -1 : P.sec, v => { P.sec = v; P.tp = 0; pFilters(); pNext(); });
+  chips("#p-type", [["all", "전체"], ["mc", "객관식"], ["ox", "OX"], ["sa", "단답형"]], P.type, v => { P.type = v; pFilters(); pNext(); });
+  const f = $("#p-focus"); f.textContent = ""; f.hidden = !P.tp;
+  if (P.tp) f.append(pill("집중 연습", "hot"), el("b", {}, TOPICS[P.tp].name), el("button", { class: "link", type: "button", onclick: () => { P.tp = 0; P.sec = 0; pFilters(); pNext(); } }, "해제"));
+}
+function focusTopic(tp) { P.tp = tp; P.sec = TOPICS[tp].sec; P.recent = []; P.cur = null; location.hash = "#practice"; }
+
+// ================= 실전 모의고사 =================
+const EXAM_SEC = 60 * 60;
+let E = store.get(K("exam"), null), eCount = Math.max(...examSizes()), eTimer = null, eFilter = "all", eConfirm = false;
+const eSave = () => { if (E && !E.done) store.set(K("exam"), E); };
+const newRound = () => { roundNo++; store.set(K("round"), roundNo); return roundNo; };
+function eStart() {
+  const qs = buildExam(eCount);
+  E = { no: newRound(), qs, ans: qs.map(() => null), flag: qs.map(() => false), memo: "", idx: 0, startAt: Date.now(), endAt: Date.now() + EXAM_SEC * 1000, done: false };
+  eConfirm = false; eSave(); eDraw();
+}
+function eFinish(auto) {
+  if (!E || E.done) return;
+  clearInterval(eTimer); eTimer = null;
+  if (!E.no) E.no = newRound();
+  E.done = true; E.auto = !!auto; E.used = auto ? EXAM_SEC : Math.min(EXAM_SEC, Math.round((Date.now() - E.startAt) / 1000));
+  E.res = E.qs.map((q, i) => isCorrect(q, E.ans[i]));
+  const wrong = [];
+  E.qs.forEach((q, i) => { grade(q, E.res[i], false); if (!E.res[i]) addTo(wrong, q, E.ans[i]); });
+  const ok = E.res.filter(Boolean).length;
+  exams.push({ no: E.no, t: Date.now(), n: E.qs.length, ok, score: Math.round(ok / E.qs.length * 100), used: E.used, wrong: wrong.reverse() });
+  if (exams.length > 30) exams.shift();
+  saveExams(); badge();
+  store.del(K("exam")); eFilter = "all"; eDraw(); window.scrollTo(0, 0);
+}
+function eTick() {
+  if (!E || E.done) return;
+  const left = (E.endAt - Date.now()) / 1000, t = $("#e-time");
+  if (left <= 0) return eFinish(true);
+  if (t) { t.textContent = fmtTime(left); t.parentNode.className = "clock" + (left < 300 ? " crit" : left < 600 ? " warn" : ""); }
+}
+function eGo(i) { E.idx = Math.max(0, Math.min(E.qs.length - 1, i)); eConfirm = false; eSave(); eDraw(); }
+function eDraw() {
+  const host = $("#e-body"); host.textContent = ""; host.className = E && !E.done ? "" : "narrow";
+  if (!E) return eSetup(host);
+  if (E.done) return eResult(host);
+  if (E.endAt <= Date.now()) return eFinish(true);
+  if (!eTimer) eTimer = setInterval(eTick, 500);
+  const n = E.qs.length, q = E.qs[E.idx], answered = E.ans.filter(a => a !== null && a !== "").length;
+  host.append(el("div", { class: "e-bar" },
+    el("div", { class: "clock" }, el("span", { class: "lbl" }, (E.no ? "제" + E.no + "회 · " : "") + "남은 시간"), el("span", { id: "e-time", class: "t" }, fmtTime((E.endAt - Date.now()) / 1000))),
+    el("div", { class: "prog" }, "답한 문제 ", el("b", {}, answered + " / " + n)),
+    el("button", { class: "btn primary", type: "button", onclick: () => { eConfirm = true; eDraw(); } }, "제출")));
+  if (eConfirm) host.append(el("div", { class: "confirm", role: "alertdialog" },
+    el("p", {}, n - answered ? "아직 답하지 않은 문제가 " + (n - answered) + "개 있습니다. 제출하면 수정할 수 없습니다." : "모든 문제에 답했습니다. 제출하면 수정할 수 없습니다."),
+    el("div", { class: "row" }, el("button", { class: "btn primary", type: "button", onclick: () => eFinish(false) }, "제출하고 채점"), el("button", { class: "btn", type: "button", onclick: () => { eConfirm = false; eDraw(); } }, "계속 풀기"))));
+  const main = el("div", { class: "e-main" });
+  main.append(qCard(q, { val: E.ans[E.idx], no: E.idx + 1, live: true, onEnter: () => { if (locked() || E.idx >= n - 1) return; lock(); eGo(E.idx + 1); } }, v => { E.ans[E.idx] = q.type === "sa" ? v : (E.ans[E.idx] === v ? null : v); eSave(); if (q.type !== "sa") eDraw(); else eNav(); }));
+  main.append(el("div", { class: "row between" },
+    el("button", { class: "btn", type: "button", disabled: E.idx === 0, onclick: () => eGo(E.idx - 1) }, "이전"),
+    el("button", { class: "btn" + (E.flag[E.idx] ? " flagged" : ""), type: "button", "aria-pressed": E.flag[E.idx] ? "true" : "false", onclick: () => { E.flag[E.idx] = !E.flag[E.idx]; eSave(); eDraw(); } }, E.flag[E.idx] ? "다시 볼 문제로 표시됨" : "다시 볼 문제로 표시"),
+    el("button", { class: "btn primary", type: "button", disabled: E.idx === n - 1, onclick: () => eGo(E.idx + 1) }, "다음")));
+  const memo = el("textarea", { id: "e-memo", class: "memo", placeholder: "계산, 헷갈리는 보기, 나중에 확인할 내용을 적어 두세요. 문제를 넘겨도 지워지지 않습니다.", value: E.memo });
+  memo.addEventListener("input", () => { E.memo = memo.value; eSave(); });
+  const side = el("aside", { class: "e-side" },
+    el("section", { class: "panel" }, el("h3", {}, "문항 번호판"), el("div", { class: "nav", id: "e-nav" }), el("p", { class: "small" }, "채워진 칸은 답한 문제, 점이 찍힌 칸은 다시 볼 문제입니다.")),
+    el("section", { class: "panel" }, el("h3", {}, el("label", { for: "e-memo" }, "메모장")), memo));
+  host.append(el("div", { class: "e-grid" }, main, side));
+  eNav();
+  if (q.type === "sa") { const i = $("#sa-input"); if (i) { i.focus(); i.setSelectionRange(i.value.length, i.value.length); } }
+}
+function eNav() {
+  const nav = $("#e-nav"); if (!nav) return; nav.textContent = "";
+  E.qs.forEach((q, i) => {
+    const a = E.ans[i] !== null && E.ans[i] !== "";
+    nav.append(el("button", { type: "button", class: "nb" + (a ? " a" : "") + (E.flag[i] ? " f" : "") + (i === E.idx ? " cur" : ""), "aria-label": (i + 1) + "번" + (a ? " 답함" : " 안 풂") + (E.flag[i] ? " 다시 볼 문제" : ""), onclick: () => eGo(i) }, String(i + 1)));
+  });
+  const p = $(".prog b"); if (p) p.textContent = E.ans.filter(a => a !== null && a !== "").length + " / " + E.qs.length;
+}
+function eSetup(host) {
+  const mix = examMix(eCount), mcN = mix.slice(0, 7).reduce((a, b) => a + b, 0);
+  const cnt = el("div", { class: "chips" });
+  host.append(el("div", { class: "card" },
+    el("h2", {}, "제" + (roundNo + 1) + "회 실전 모의고사"),
+    el("p", {}, "제한 시간 60분 안에 푸는 시험 형식입니다. 푸는 동안에는 정답이 보이지 않고, 제출하면 한꺼번에 채점해 문제마다 해설을 보여 줍니다. 시간이 다 되면 자동으로 제출됩니다."),
+    el("p", { class: "small" }, "실제 기출문제가 아니라 " + ro(PACK.source || "이 자료") + " 만든 예상문제입니다. 회차마다 문제가 새로 구성됩니다." + (exams.length ? " 지금까지 " + exams.length + "회 응시, 최근 점수 " + exams[exams.length - 1].score + "점." : "")),
+    el("h3", {}, "문항 수"), cnt,
+    el("ul", { class: "facts" }, el("li", {}, "객관식 " + mcN + "문항, OX " + mix[7] + "문항, 단답형 " + mix[8] + "문항"), el("li", {}, "문항당 배점 같음, 100점 만점으로 환산"), el("li", {}, "메모장과 '다시 볼 문제' 표시를 쓸 수 있음"), el("li", {}, "틀린 문제는 오답노트의 실전 모의고사 탭에 회차별로 모임")),
+    el("div", { class: "row" }, el("button", { class: "btn primary big", type: "button", onclick: eStart }, "60분 시험 시작"))));
+  chips(cnt, examSizes().map(n => [n, n + "문항"]), eCount, v => { eCount = v; eDraw(); });
+}
+function eResult(host) {
+  const n = E.qs.length, ok = E.res.filter(Boolean).length, score = Math.round(ok / n * 100);
+  const by = (f) => { const m = {}; E.qs.forEach((q, i) => { const k = f(q); m[k] = m[k] || [0, 0]; m[k][1]++; if (E.res[i]) m[k][0]++; }); return m; };
+  const bars = (title, m, names) => el("div", { class: "panel" }, el("h3", {}, title), Object.keys(m).sort().map(k => el("div", { class: "bar" }, el("span", { class: "bl" }, names[k]), el("span", { class: "bt" }, el("span", { class: "bf", style: "width:" + Math.round(m[k][0] / m[k][1] * 100) + "%" })), el("span", { class: "bv" }, m[k][0] + " / " + m[k][1]))));
+  const filt = el("div", { class: "chips" });
+  host.append(el("div", { class: "card result" },
+    el("h2", {}, "제" + E.no + "회 채점 결과"),
+    E.auto ? el("p", { class: "small" }, "제한 시간이 끝나 자동으로 제출되었습니다.") : "",
+    el("div", { class: "score" }, el("div", { class: "big-n" }, score, el("small", {}, "점")), el("div", {}, el("p", {}, n + "문항 중 ", el("b", {}, ok + "문항 정답")), el("p", {}, "걸린 시간 " + fmtTime(E.used) + " / 60:00"), el("p", { class: "small" }, "틀린 " + (n - ok) + "문항은 오답노트의 실전 모의고사 탭 " + E.no + "회차에 담았습니다."))),
+    el("div", { class: "two-col" }, bars(UNIT + "별 정답", by(q => q.sec), SEC_NAME), bars("유형별 정답", by(q => q.type), TYPE_LABEL)),
+    E.memo.trim() ? el("div", { class: "panel" }, el("h3", {}, "시험 중 메모"), el("pre", { class: "memo-view" }, E.memo)) : "",
+    el("div", { class: "row" }, el("button", { class: "btn primary", type: "button", onclick: () => { E = null; eDraw(); window.scrollTo(0, 0); } }, "다음 회차 보기"),
+      el("button", { class: "btn", type: "button", onclick: () => { N.tab = "exam"; N.round = E.no; N.page = 0; N.on = false; location.hash = "#notes"; } }, E.no + "회차 오답노트"), el("a", { class: "btn", href: "#weak" }, "약점 분석"))));
+  host.append(el("div", { class: "row between wrap" }, el("h2", {}, "문제별 해설"), filt));
+  const list = el("div", { class: "review" });
+  E.qs.forEach((q, i) => {
+    if (eFilter === "wrong" && E.res[i]) return;
+    if (eFilter === "flag" && !E.flag[i]) return;
+    list.append(el("article", { class: "rv " + (E.res[i] ? "ok" : "bad") },
+      el("div", { class: "rv-head" }, el("span", { class: "verdict" }, E.res[i] ? "정답" : "오답"), E.flag[i] ? pill("다시 볼 문제", "hot") : ""),
+      qCard(q, { val: E.ans[i], no: i + 1, reveal: true }, () => {}),
+      el("div", { class: "fb " + (E.res[i] ? "ok" : "bad") }, el("p", {}, "내 답: " + ansText(q, E.ans[i])), el("p", {}, "정답: " + rightText(q)), el("p", { class: "exp" }, "해설: " + q.exp))));
+  });
+  if (!list.children.length) list.append(el("p", { class: "empty" }, "해당하는 문제가 없습니다."));
+  host.append(list);
+  chips(filt, [["all", "전체"], ["wrong", "오답만"], ["flag", "다시 볼 문제"]], eFilter, v => { eFilter = v; eDraw(); });
+}
+
+// ================= 오답노트 =================
+const N = { tab: "practice", round: null, view: store.get(K("view"), "1"), page: 0, on: false, list: [], i: 0, cur: null, val: null, done: false, okNow: false, ok: 0, clear: false, finished: false };
+const curRound = () => exams.find(r => r.no === N.round) || null;
+const srcList = () => N.tab === "practice" ? notes : (curRound() ? curRound().wrong : []);
+function srcRemove(id) { if (N.tab === "practice") return removeNote(id); const r = curRound(); if (r) { r.wrong = r.wrong.filter(x => x.id !== id); saveExams(); badge(); } }
+function srcAdd(q, val) { if (N.tab === "practice") return addNote(q, val); const r = curRound(); if (r) { addTo(r.wrong, q, val); saveExams(); } }
+function nStart() { N.list = shuffle(srcList().map(x => x.id)); N.on = true; N.i = 0; N.ok = 0; nLoad(); }
+function nLoad() {
+  while (N.i < N.list.length && !srcList().find(x => x.id === N.list[N.i])) N.i++;
+  if (N.i >= N.list.length) { N.on = false; N.finished = true; N.page = 0; return nDraw(); }
+  N.cur = reshuffle(srcList().find(x => x.id === N.list[N.i]).q); N.val = null; N.done = false; nDraw();
+}
+function nAnswer(v) {
+  if (N.done) return; N.val = v; N.done = true; lock(); N.okNow = isCorrect(N.cur, v); grade(N.cur, N.okNow, true);
+  if (N.okNow) { N.ok++; srcRemove(N.list[N.i]); } else srcAdd(N.cur, v);
+  nDraw();
+}
+function nGo(d) { N.page += d; nDraw(); const p = $("#n-pager"); if (p && p.getBoundingClientRect().top < 0) p.scrollIntoView(); }
+function noteCard(x) {
+  return el("article", { class: "rv bad" },
+    el("div", { class: "rv-head" }, el("span", { class: "verdict" }, "틀린 횟수 " + x.n), el("button", { class: "link", type: "button", onclick: () => { srcRemove(x.id); nDraw(); } }, "노트에서 지우기")),
+    qCard(x.q, { val: x.q.type === "sa" ? x.last : (typeof x.last === "number" ? x.last : null), reveal: true }, () => {}),
+    el("div", { class: "fb bad" }, el("p", {}, "내 답: " + ansText(x.q, x.last)), el("p", {}, "정답: " + rightText(x.q)), el("p", { class: "exp" }, "해설: " + x.q.exp)));
+}
+function nDraw() {
+  const host = $("#n-body"); host.textContent = "";
+  if (N.tab === "exam" && !curRound() && exams.length) N.round = exams[exams.length - 1].no;
+  const wide = !N.on && (N.view === "2" || N.view === "4");
+  $("#v-notes").classList.toggle("narrow", !wide);
+  chips("#n-tabs", [["practice", "무한 문제 풀기 " + notes.length], ["exam", "실전 모의고사 " + examWrongTotal()]], N.tab, v => { N.tab = v; N.on = false; N.page = 0; N.clear = false; N.finished = false; nDraw(); });
+  const r = curRound();
+  if (N.tab === "exam") {
+    if (!exams.length) { host.append(el("div", { class: "card" }, el("p", { class: "empty" }, "아직 본 모의고사가 없습니다. 시험을 제출하면 회차별로 틀린 문제가 여기에 모입니다."), el("div", { class: "row" }, el("a", { class: "btn primary", href: "#exam" }, "모의고사 보러 가기")))); return; }
+    const rc = el("div", { class: "chips" });
+    host.append(el("div", { class: "panel" }, el("h3", {}, "회차 선택"), rc,
+      el("p", { class: "small" }, r.no + "회차 · " + new Date(r.t).toLocaleString("ko-KR", { month: "long", day: "numeric", hour: "2-digit", minute: "2-digit" }) + " · " + r.n + "문항 중 " + r.ok + "문항 정답(" + r.score + "점) · 걸린 시간 " + fmtTime(r.used) + " · 남은 오답 " + r.wrong.length + "개")));
+    chips(rc, exams.slice().reverse().map(x => [x.no, x.no + "회차 · " + x.score + "점 · 오답 " + x.wrong.length]), N.round, v => { N.round = v; N.on = false; N.page = 0; N.clear = false; nDraw(); });
+  }
+  const label = N.tab === "practice" ? "무한 문제 풀기" : r.no + "회차";
+  if (N.on) {
+    host.append(el("div", { class: "row between" }, el("p", { class: "small" }, label + " 오답 다시 풀기 " + (N.i + 1) + " / " + N.list.length + " · 맞히면 오답노트에서 지워집니다."), el("button", { class: "btn", type: "button", onclick: () => { N.on = false; nDraw(); } }, "목록으로")));
+    host.append(qCard(N.cur, { val: N.val, reveal: N.done }, nAnswer));
+    if (N.done) {
+      const extra = !N.okNow && N.cur.type === "sa" ? el("p", { class: "small" }, el("button", { class: "link", type: "button", onclick: () => { N.okNow = true; N.ok++; ungrade(N.cur, true); srcRemove(N.list[N.i]); nDraw(); } }, "표현만 다른 정답이면 정답으로 처리")) : "";
+      host.append(feedback(N.cur, N.val, N.okNow, extra));
+      const nb = el("button", { class: "btn primary", type: "button", id: "n-next", onclick: () => { if (locked()) return; N.i++; nLoad(); } }, N.i + 1 < N.list.length ? "다음 문제 (Enter)" : "마치기 (Enter)");
+      host.append(el("div", { class: "row end" }, nb)); nb.focus();
+    } else if (N.cur.type === "sa") { const i = $("#sa-input"); if (i) i.focus(); }
+    return;
+  }
+  if (N.finished) { host.append(el("div", { class: "fb ok" }, el("strong", {}, "다시 풀기를 마쳤습니다"), el("p", {}, N.list.length + "문항 중 " + N.ok + "문항을 맞혀 오답노트에서 지웠습니다."))); N.finished = false; }
+  const list = srcList();
+  if (!list.length) {
+    host.append(el("div", { class: "card" }, el("p", { class: "empty" }, N.tab === "practice" ? "무한 문제 풀기에서 틀린 문제가 여기에 모입니다. 지금은 비어 있습니다." : r.no + "회차에는 남은 오답이 없습니다."),
+      N.tab === "practice" ? el("div", { class: "row" }, el("a", { class: "btn primary", href: "#practice" }, "문제 풀러 가기")) : el("div", { class: "row" }, el("button", { class: "btn", type: "button", onclick: () => { N.clear = true; nDraw(); } }, "이 회차 기록 삭제"))));
+    if (!(N.clear && N.tab === "exam")) return;
+  }
+  const vc = el("div", { class: "chips" });
+  if (list.length) host.append(el("div", { class: "row between wrap" }, el("p", {}, label + "에서 틀린 문제 ", el("b", {}, list.length + "개")),
+    el("div", { class: "row" }, el("button", { class: "btn primary", type: "button", onclick: nStart }, "오답 다시 풀기"), el("button", { class: "btn", type: "button", onclick: () => { N.clear = true; nDraw(); } }, N.tab === "practice" ? "전체 삭제" : "이 회차 기록 삭제"))));
+  if (N.clear) host.append(el("div", { class: "confirm" }, el("p", {}, N.tab === "practice" ? "무한 문제 풀기 오답 " + list.length + "개를 모두 지웁니다. 되돌릴 수 없습니다." : r.no + "회차의 점수 기록과 오답 " + list.length + "개를 지웁니다. 되돌릴 수 없습니다."),
+    el("div", { class: "row" }, el("button", { class: "btn danger", type: "button", onclick: () => { if (N.tab === "practice") { notes = []; saveNotes(); } else { exams = exams.filter(x => x.no !== N.round); saveExams(); N.round = null; } badge(); N.clear = false; N.page = 0; nDraw(); } }, "삭제"), el("button", { class: "btn", type: "button", onclick: () => { N.clear = false; nDraw(); } }, "취소"))));
+  if (!list.length) return;
+  const size = N.view === "all" ? list.length : Number(N.view), pages = Math.max(1, Math.ceil(list.length / size));
+  N.page = Math.max(0, Math.min(N.page, pages - 1));
+  const from = N.page * size, items = list.slice(from, from + size);
+  host.append(el("div", { class: "row between wrap" }, el("div", { class: "row" }, el("span", { class: "lab" }, "보기"), vc),
+    N.view === "all" ? "" : el("p", { class: "small tn" }, (N.page + 1) + " / " + pages + "쪽 · 문제 " + (from + 1) + (items.length > 1 ? "~" + (from + items.length) : "") + " / " + list.length)));
+  chips(vc, [["1", "한쪽 보기"], ["2", "두쪽 보기"], ["4", "4쪽 보기"], ["all", "전체 보기"]], N.view, v => { const first = N.page * (N.view === "all" ? 1 : Number(N.view)); N.view = v; store.set(K("view"), v); N.page = v === "all" ? 0 : Math.floor(first / Number(v)); nDraw(); });
+  const grid = el("div", { class: "ng v" + N.view }, items.map(noteCard));
+  if (N.view === "all") host.append(grid);
+  else host.append(el("div", { class: "pager", id: "n-pager" },
+    el("button", { class: "arrow prev", type: "button", "aria-label": "이전 문제", disabled: N.page === 0, onclick: () => nGo(-1) }, "‹"), grid,
+    el("button", { class: "arrow next", type: "button", "aria-label": "다음 문제", disabled: N.page >= pages - 1, onclick: () => nGo(1) }, "›")));
+}
+
+// ================= 약점 분석 =================
+let wClear = false;
+function shares(vals) { // 합이 100이 되도록 반올림
+  const tot = vals.reduce((a, b) => a + b, 0) || 1, raw = vals.map(v => v / tot * 100), out = raw.map(Math.floor);
+  let rest = 100 - out.reduce((a, b) => a + b, 0);
+  raw.map((v, i) => [v - out[i], i]).sort((a, b) => b[0] - a[0]).forEach(([, i]) => { if (rest > 0) { out[i]++; rest--; } });
+  return out;
+}
+function wDraw() {
+  const host = $("#w-body"); host.textContent = "";
+  const all = Object.keys(TOPICS).map(k => ({ tp: +k, t: TOPICS[k], w: weak[k] || [0, 0, 0] }));
+  const totN = all.reduce((s, r) => s + r.w[1], 0), totWrong = all.reduce((s, r) => s + r.w[0], 0);
+  if (!totN) { host.append(el("div", { class: "card" }, el("p", { class: "empty" }, "아직 채점한 문제가 없습니다. 문제를 풀면 파트별로 틀린 횟수를 모아 약한 부분을 계산합니다."), el("div", { class: "row" }, el("a", { class: "btn primary", href: "#practice" }, "문제 풀러 가기")))); return; }
+  if (!totWrong) { host.append(el("div", { class: "card" }, el("p", {}, "지금까지 채점한 " + totN + "문항을 모두 맞혔습니다. 틀린 문제가 생기면 여기에 약점 비중이 나타납니다."))); return; }
+  const rows = all.filter(r => r.w[2] > 0).sort((a, b) => b.w[2] - a.w[2] || b.w[0] / b.w[1] - a.w[0] / a.w[1]);
+  const pc = shares(rows.map(r => r.w[2])); rows.forEach((r, i) => { r.pc = pc[i]; });
+  const repeat = {}; notes.concat(...exams.map(x => x.wrong)).forEach(x => { if (x.n >= 2) { const t = topicOf(x.q); repeat[t] = (repeat[t] || 0) + 1; } });
+  const secW = SECS.map(s => rows.filter(r => r.t.sec === s).reduce((a, r) => a + r.w[2], 0)), secPc = shares(secW);
+  const top = rows[0], top3 = rows.slice(0, 3).reduce((a, r) => a + r.pc, 0);
+  const shape = top.pc >= 40 ? "오답이 한 파트에 몰려 있어서, 이 파트만 정리해도 점수가 가장 크게 오릅니다."
+    : top3 >= 65 ? "상위 " + Math.min(3, rows.length) + "개 파트가 약점의 " + top3 + "%를 차지합니다. 이 파트들 위주로 보면 됩니다."
+    : "오답이 여러 파트에 퍼져 있습니다. 한 파트를 깊게 보기보다 비중 순서대로 넓게 훑는 쪽이 맞습니다.";
+  host.append(el("div", { class: "card" },
+    el("h2", {}, "가장 약한 부분: " + top.t.name + " (" + top.pc + "%)"),
+    el("p", {}, "채점한 " + totN + "문항 중 " + totWrong + "문항을 틀렸습니다(정답률 " + Math.round((1 - totWrong / totN) * 100) + "%). " + shape),
+    SECS.length > 1 ? el("p", {}, UNIT + "별 약점 비중은 " + SECS.map((s, i) => secShort(s) + " " + secPc[i] + "%").join(", ") + "입니다.") : "",
+    totN < 30 ? el("p", { class: "small" }, "채점한 문제가 " + totN + "개뿐이라 비중이 크게 바뀔 수 있습니다. 30문제 넘게 풀면 안정됩니다.") : "",
+    el("p", { class: "small" }, "계산 방식: 파트별 가중 오답 ÷ 전체 가중 오답. 처음 틀리면 1, 오답노트에 있던 문제를 다시 틀리면 2로 셉니다.")));
+  // 보완 계획
+  const plan = rows.filter((r, i) => i < 3 && (i === 0 || r.pc >= 8));
+  host.append(el("h2", { class: "h" }, "보완 계획"));
+  plan.forEach((r, i) => host.append(el("div", { class: "card plan" },
+    el("div", { class: "row between wrap" }, el("h3", {}, (i + 1) + "순위 · " + r.t.name), el("span", { class: "share" }, "복습 비중 " + r.pc + "%")),
+    el("div", { class: "q-meta" }, pill(SEC_NAME[r.t.sec]), pill("오답 " + r.w[0] + " / 채점 " + r.w[1]), pill("오답률 " + Math.round(r.w[0] / r.w[1] * 100) + "%"), repeat[r.tp] ? pill("반복해서 틀린 문제 " + repeat[r.tp] + "개", "hot") : ""),
+    el("p", {}, el("b", {}, "어떤 내용인가  "), r.t.what),
+    el("p", {}, el("b", {}, "보완할 점  "), r.t.fix),
+    el("p", {}, el("b", {}, "얼마나  "), "복습 시간의 " + r.pc + "%, 20문제를 푼다면 약 " + Math.max(1, Math.round(r.pc / 5)) + "문제를 이 파트에 쓰면 됩니다."),
+    el("div", { class: "row" }, el("button", { class: "btn primary", type: "button", onclick: () => focusTopic(r.tp) }, "이 파트만 집중 연습")))));
+  const rest = rows.filter(r => !plan.includes(r));
+  if (rest.length) host.append(el("p", { class: "small" }, "나머지 " + rest.reduce((a, r) => a + r.pc, 0) + "%: " + rest.map(r => r.t.name + " " + r.pc + "%").join(", ")));
+  // 전체 표
+  host.append(el("h2", { class: "h" }, "파트별 약점 비중"));
+  host.append(el("div", { class: "card" }, rows.map(r => el("div", { class: "wrow" },
+    el("button", { class: "link wl", type: "button", title: "이 파트만 집중 연습", onclick: () => focusTopic(r.tp) }, r.t.name),
+    el("span", { class: "bt" }, el("span", { class: "bf bad", style: "width:" + Math.round(r.pc / rows[0].pc * 100) + "%" })),
+    el("span", { class: "bv" }, r.pc + "%"),
+    el("span", { class: "meta" }, secShort(r.t.sec) + " · 오답 " + r.w[0] + " / 채점 " + r.w[1] + " · 오답률 " + Math.round(r.w[0] / r.w[1] * 100) + "%")))));
+  const clean = all.filter(r => r.w[1] > 0 && !r.w[2]), never = all.filter(r => !r.w[1]);
+  if (clean.length) host.append(el("p", { class: "small" }, "틀린 적 없는 파트: " + clean.map(r => r.t.name + "(" + r.w[1] + "문항)").join(", ")));
+  if (never.length) host.append(el("p", { class: "small" }, "아직 안 풀어 본 파트: " + never.map(r => r.t.name).join(", ")));
+  host.append(el("div", { class: "row end" }, el("button", { class: "btn", type: "button", onclick: () => { wClear = true; wDraw(); } }, "분석 기록 초기화")));
+  if (wClear) host.append(el("div", { class: "confirm" }, el("p", {}, "파트별 채점 기록을 지우고 처음부터 다시 셉니다. 오답노트는 그대로 남습니다."),
+    el("div", { class: "row" }, el("button", { class: "btn danger", type: "button", onclick: () => { weak = {}; store.set(K("weak"), weak); wClear = false; wDraw(); } }, "초기화"), el("button", { class: "btn", type: "button", onclick: () => { wClear = false; wDraw(); } }, "취소"))));
+}
+
+// ================= 라우팅·단축키 =================
+const VIEWS = ["home", "practice", "exam", "notes", "weak"];
+function route() {
+  let v = location.hash.replace("#", ""); if (!VIEWS.includes(v)) v = "home";
+  VIEWS.forEach(x => { $("#v-" + x).hidden = x !== v; const a = $('nav a[href="#' + x + '"]'); if (a) a.classList.toggle("on", x === v); });
+  if (v === "practice") { pFilters(); if (!P.cur) pNext(); else pDraw(); }
+  if (v === "exam") eDraw();
+  if (v === "notes") nDraw();
+  if (v === "weak") { wClear = false; wDraw(); }
+  if (v === "home") $("#h-resume").hidden = !(E && !E.done && E.endAt > Date.now());
+}
+document.addEventListener("keydown", e => {
+  const tag = (e.target.tagName || "").toLowerCase();
+  if (tag === "textarea" || tag === "input" || e.metaKey || e.ctrlKey || e.altKey) return;
+  const v = VIEWS.find(x => !$("#v-" + x).hidden), arrow = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
+  if (/^[1-5]$/.test(e.key)) {
+    const b = $("#v-" + v + " .q .opt[data-i='" + (Number(e.key) - 1) + "']:not([disabled])");
+    if (b && !b.closest(".review")) { b.click(); e.preventDefault(); }
+  } else if (e.key === "Enter" && tag !== "button" && tag !== "a") {
+    const b = v === "practice" ? $("#p-next") : v === "notes" ? $("#n-next") : null; if (b) { b.click(); e.preventDefault(); }
+  } else if (arrow && v === "exam" && E && !E.done) eGo(E.idx + arrow);
+  else if (arrow && v === "notes" && !N.on) { const b = $("#n-pager .arrow." + (arrow > 0 ? "next" : "prev") + ":not([disabled])"); if (b) b.click(); }
+});
+window.addEventListener("hashchange", route);
+// 처음 화면·상단 문구를 팩에서 채운다
+(function fillFromPack() {
+  const c = can(0), made = [c.combo && "진술 조합", c.case && "사례 연결", c.term && "용어 정의"].concat(SEQ.map(s => s.name), c.num && "그림 수치", c.chan && !SEQ.length && !c.num && "특징 분류").filter(Boolean);
+  document.title = PACK.title; $("#h-brand").textContent = PACK.brand; $("#h-title").textContent = PACK.heading || PACK.title;
+  $("#h-intro").append((PACK.intro ? PACK.intro + " " : "") + "고정 문제 ", el("b", {}, PACK.mc.length + PACK.ox.length + PACK.sa.length), "개" + (made.length ? "에 더해, " + made.join("·") + " 문제는 풀 때마다 새로 만들어집니다." : "가 들어 있습니다."));
+  $("#h-unit").textContent = UNIT;
+  SECS.forEach(s => { const x = PACK.sections[s]; $("#h-scope").append(el("div", {}, el("b", {}, x.full || x.name), x.desc ? el("span", {}, x.desc) : "")); });
+})();
+badge(); route();
+
+</script>
+</body>
+</html>
