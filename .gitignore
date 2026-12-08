@@ -1,0 +1,7 @@
+# 강의자료 원본·개인 파일은 올리지 않는다
+materials/
+*.pdf
+*.pptx
+__pycache__/
+.DS_Store
+node_modules/

@@ -1,0 +1,1251 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>11장 인터넷 소비자 편의성 퀴즈</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#ffffff">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="나연이 전용 퀴즈">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="claude:search" content="강의자료로 만든 시험 대비 퀴즈 사이트입니다. 객관식·OX·단답형 문제를 끝없이 풀고 바로 해설을 보거나, 60분 제한 모의고사를 회차별로 치르고, 회차별 오답노트와 파트별 약점 분석으로 복습합니다. 문제 데이터는 문서별 팩(PACK) 하나로 바꿔 끼울 수 있습니다. 초록색 포인트의 깔끔한 문제풀이 화면입니다.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.css">
+<style>
+:root{/* 배치: 상단 탭 + 본문 한 칸(최대 920px). 모의고사만 문제 + 번호판·메모장 두 칸 */
+color-scheme:light;--bg:#fff;--fill:#f4f6f5;--surface:#fff;--ink:#18211d;--muted:#5d6a63;--line:#d9dfd9;--accent:#0f6b5c;--accent-ink:#fff;--soft:#e6f0ec;--good:#17764a;--good-bg:#e5f3ea;--bad:#b93a2b;--bad-bg:#fbeae6;--warn:#9a6a00;
+--font:"Pretendard",-apple-system,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif}
+*{box-sizing:border-box}
+html,body{margin:0}
+[hidden]{display:none!important}
+body{background:var(--bg);color:var(--ink);font-family:var(--font);font-size:16px;line-height:1.6;word-break:keep-all;overflow-wrap:anywhere}
+h1,h2,h3{text-wrap:balance;line-height:1.3;margin:0}
+p{margin:0}
+button,input,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.top{background:var(--surface);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.top-in{max-width:1120px;margin:0 auto;padding:10px 16px;display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;justify-content:space-between}
+.brand{font-weight:700;font-size:17px;color:var(--ink);text-decoration:none}
+.brand small{color:var(--muted);font-weight:500;margin-left:6px}
+nav{display:flex;gap:4px;flex-wrap:wrap}
+nav a{padding:7px 12px;border-radius:8px;color:var(--muted);text-decoration:none;font-weight:600;font-size:15px}
+nav a.on{background:var(--soft);color:var(--accent)}
+nav a .cnt{font-variant-numeric:tabular-nums;font-size:12px;background:var(--bad-bg);color:var(--bad);border-radius:10px;padding:1px 7px;margin-left:4px}
+main{max-width:1120px;margin:0 auto;padding:22px 16px 60px}
+.narrow{max-width:920px;margin:0 auto;display:flex;flex-direction:column;gap:16px}
+#v-notes:not(.narrow){max-width:1120px}
+.card,.panel{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:20px;display:flex;flex-direction:column;gap:12px}
+.panel{padding:14px;gap:8px}
+.panel h3{font-size:14px;color:var(--muted)}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.row.end{justify-content:flex-end}.row.between{justify-content:space-between}
+.small{font-size:13.5px;color:var(--muted)}
+.btn{border:1px solid var(--line);background:var(--surface);border-radius:9px;padding:9px 16px;font-weight:600;cursor:pointer;text-decoration:none;color:var(--ink);display:inline-block}
+.btn:hover:not(:disabled){border-color:var(--accent)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.btn.danger{background:var(--bad);border-color:var(--bad);color:#fff}
+.btn.big{padding:12px 22px;font-size:17px}
+.btn:disabled{opacity:.45;cursor:default}
+.btn.flagged{border-color:var(--warn);color:var(--warn)}
+.link{background:none;border:0;padding:0;color:var(--accent);text-decoration:underline;cursor:pointer;font-weight:600}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:5px 14px;font-size:14px;font-weight:600;cursor:pointer;color:var(--muted)}
+.chip.on{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.pill{font-size:12.5px;font-weight:600;color:var(--muted);background:var(--fill);border:1px solid var(--line);border-radius:6px;padding:1px 8px}
+.pill.hot{color:var(--warn);border-color:var(--warn)}
+/* 문제 카드 */
+.q{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:20px;display:flex;flex-direction:column;gap:12px}
+.q-meta{display:flex;gap:6px;flex-wrap:wrap}
+.q-text{font-size:18px;font-weight:650;line-height:1.5}
+.q-ctx{background:var(--soft);border-left:3px solid var(--accent);border-radius:0 8px 8px 0;padding:10px 14px;font-weight:500}
+.opts{display:flex;flex-direction:column;gap:8px}
+.opts.two{flex-direction:row}.opts.two .opt{flex:1}
+.opt{display:grid;grid-template-columns:28px 1fr auto;gap:4px 10px;align-items:start;text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:11px 12px;cursor:pointer}
+.opt:hover:not(:disabled){border-color:var(--accent);background:var(--soft)}
+.opt .num{width:26px;height:26px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;font-size:13px;font-weight:700;color:var(--muted);font-variant-numeric:tabular-nums}
+.opt.sel{border-color:var(--accent);background:var(--soft)}.opt.sel .num{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.opt:disabled{cursor:default;color:var(--ink)}
+.opt.ok{border-color:var(--good);background:var(--good-bg)}.opt.ok .num{background:var(--good);border-color:var(--good);color:var(--surface)}
+.opt.bad{border-color:var(--bad);background:var(--bad-bg)}.opt.bad .num{background:var(--bad);border-color:var(--bad);color:var(--surface)}
+.opt .mark{font-size:12px;font-weight:700;align-self:center}.opt.ok .mark{color:var(--good)}.opt.bad .mark{color:var(--bad)}
+.opt .oe{grid-column:2/-1;font-size:13.5px;color:var(--muted)}
+.sa{display:flex;gap:8px;flex-wrap:wrap}
+.sa-in{flex:1;min-width:200px;border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:11px 14px;font-size:17px}
+.fb{border-radius:12px;padding:14px 18px;display:flex;flex-direction:column;gap:4px;border:1px solid}
+.fb.ok{background:var(--good-bg);border-color:var(--good)}.fb.bad{background:var(--bad-bg);border-color:var(--bad)}
+.fb strong{font-size:17px}.fb.ok strong{color:var(--good)}.fb.bad strong{color:var(--bad)}
+.fb .exp{margin-top:2px}
+.confirm{background:var(--surface);border:2px solid var(--warn);border-radius:12px;padding:14px 18px;display:flex;flex-direction:column;gap:10px}
+.empty{color:var(--muted);text-align:center;padding:18px 0}
+.lab{font-size:13px;color:var(--muted);font-weight:600}.tn{font-variant-numeric:tabular-nums}
+.h{font-size:19px;margin-top:6px}
+</style>
+<header class="top"><div class="top-in">
+  <a class="brand" href="#home" id="h-brand">퀴즈</a>
+  <nav aria-label="메뉴"><a href="#home">처음</a><a href="#practice">무한 문제 풀기</a><a href="#exam">실전 모의고사</a><a href="#notes">오답노트<span class="cnt" data-notes>0</span></a><a href="#weak">약점 분석</a></nav>
+</div></header>
+<main>
+
+<style>
+.hero h1{font-size:26px}.hero p{color:var(--muted);max-width:62ch}
+.modes{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+.mode{justify-content:space-between}.mode h2{font-size:19px}
+.mode-head{display:flex;align-items:center;gap:6px;margin-right:-14px}.mode-head h2{white-space:nowrap}.resume{flex:none;white-space:nowrap;padding:2px 6px;font-size:12px;line-height:1.4;border-radius:7px}.mode ul{margin:0;padding-left:18px;color:var(--muted);font-size:14.5px}
+.scope{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:10px}
+.pack-warn{margin:0;padding:10px 14px;border:1px solid #e3b7ae;background:#fdf3f1;color:#8a2c1c;border-radius:10px;font-size:14px}
+.scope div{border-left:3px solid var(--accent);padding:2px 0 2px 12px}.scope b{display:block}.scope span{font-size:14px;color:var(--muted)}
+</style>
+<section id="v-home" class="narrow">
+  <p class="pack-warn" id="h-warn" role="alert" hidden></p>
+  <div class="hero card">
+    <h1 id="h-title">퀴즈</h1>
+    <p id="h-intro"></p>
+    <p class="small">실제 기출문제가 아니라 강의자료로 만든 예상문제입니다.</p>
+  </div>
+  <div class="modes">
+    <div class="card mode"><h2>무한 문제 풀기</h2><ul><li>끝없이 이어지는 문제</li><li>답하면 바로 정답과 해설</li><li><span id="h-unit">절</span>·유형을 골라 집중 연습</li></ul><a class="btn primary" href="#practice">문제 풀기</a></div>
+    <div class="card mode"><div class="mode-head"><h2>실전 모의고사</h2><a class="btn primary resume" href="#exam" id="h-resume" hidden>이어서 풀기</a></div><ul><li>제한 시간 60분, 자동 제출</li><li>메모장과 문항 번호판</li><li>제출 후 문제별 해설</li></ul><a class="btn primary" href="#exam" id="h-exam">60분 시험 보기</a></div>
+    <div class="card mode"><h2>오답노트</h2><ul><li>틀린 문제가 자동으로 모임 (<span data-notes>0</span>개)</li><li>무한 풀기·모의고사 회차별로 구분</li><li>화살표로 넘겨 보고 다시 풀기</li></ul><a class="btn" href="#notes">오답 확인</a></div>
+    <div class="card mode"><h2>약점 분석</h2><ul><li>틀린 횟수로 파트별 약점 비중 계산</li><li>어느 파트를 얼마나 볼지 안내</li><li>약한 파트만 골라 집중 연습</li></ul><a class="btn" href="#weak">분석 보기</a></div>
+  </div>
+  <div class="card"><h2 style="font-size:17px">출제 범위</h2><div class="scope" id="h-scope">
+  </div><p class="small">단축키: 숫자 1~5로 보기 선택, Enter로 다음 문제, 모의고사에서는 좌우 화살표로 문제 이동.</p></div>
+</section>
+
+<style>
+.stats{display:flex;gap:18px;flex-wrap:wrap;font-size:14px;color:var(--muted)}.stats b{color:var(--ink);font-size:17px;font-variant-numeric:tabular-nums;margin-left:4px}
+.filters{display:flex;gap:10px 22px;flex-wrap:wrap;align-items:center}.filters>div{display:flex;gap:8px;align-items:center}.filters .lab{font-size:13px;color:var(--muted);font-weight:600}
+#p-body,#n-body,#e-body,#w-body{display:flex;flex-direction:column;gap:14px}
+#p-focus{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.hint{display:flex;flex-direction:column;gap:8px;align-items:flex-start}.hint .q-ctx{width:100%;font-weight:400}.hint .pill{margin-right:8px}
+</style>
+<section id="v-practice" class="narrow" hidden>
+  <div class="panel"><div class="filters"><div><span class="lab">범위</span><div class="chips" id="p-sec"></div></div><div><span class="lab">유형</span><div class="chips" id="p-type"></div></div></div>
+  <div id="p-focus" hidden></div>
+  <div class="stats"><span>푼 문제<b id="p-n">0</b></span><span>정답률<b id="p-rate">-</b></span><span>연속 정답<b id="p-streak">0</b></span></div></div>
+  <div id="p-body"></div>
+</section>
+
+<style>
+.e-bar{position:sticky;top:58px;z-index:4;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 16px;display:flex;gap:10px 22px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.clock{display:flex;align-items:baseline;gap:8px}.clock .lbl{font-size:13px;color:var(--muted);font-weight:600}.clock .t{font-size:26px;font-weight:700;font-variant-numeric:tabular-nums}
+.clock.warn .t{color:var(--warn)}.clock.crit .t{color:var(--bad)}
+.prog b{font-variant-numeric:tabular-nums}
+.e-grid{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:16px;align-items:start}
+.e-main{display:flex;flex-direction:column;gap:12px;min-width:0}
+.e-side{display:flex;flex-direction:column;gap:12px;position:sticky;top:130px}
+.nav{display:grid;grid-template-columns:repeat(8,1fr);gap:5px}
+.nb{position:relative;aspect-ratio:1;border:1px solid var(--line);background:var(--surface);border-radius:7px;font-size:13px;font-weight:600;cursor:pointer;font-variant-numeric:tabular-nums;padding:0;color:var(--muted)}
+.nb.a{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.nb.cur{outline:2px solid var(--ink);outline-offset:1px}
+.nb.f::after{content:"";position:absolute;top:2px;right:2px;width:7px;height:7px;border-radius:50%;background:var(--warn);border:1px solid var(--surface)}
+.memo{width:100%;min-height:240px;resize:vertical;border:1px solid var(--line);border-radius:8px;background:var(--bg);padding:10px 12px;font-size:15px;line-height:1.55}
+.facts{margin:0;padding-left:18px;color:var(--muted)}
+.score{display:flex;gap:22px;align-items:center;flex-wrap:wrap}.big-n{font-size:56px;font-weight:800;color:var(--accent);line-height:1;font-variant-numeric:tabular-nums}.big-n small{font-size:20px;margin-left:2px}
+.two-col{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.bar{display:grid;grid-template-columns:minmax(90px,150px) 1fr 54px;gap:8px;align-items:center;font-size:13.5px}.bt{height:8px;background:var(--fill);border-radius:4px;overflow:hidden;border:1px solid var(--line)}.bf{display:block;height:100%;background:var(--accent)}.bv{text-align:right;font-variant-numeric:tabular-nums}
+.memo-view{margin:0;white-space:pre-wrap;font:inherit;font-size:15px;background:var(--fill);border-radius:8px;padding:10px 12px}
+.review{display:flex;flex-direction:column;gap:18px}
+.rv{display:flex;flex-direction:column;gap:8px}.rv-head{display:flex;gap:8px;align-items:center;justify-content:space-between}
+.verdict{font-weight:700}.rv.ok .verdict{color:var(--good)}.rv.bad .verdict{color:var(--bad)}
+.wrap{flex-wrap:wrap}
+@media (max-width:860px){.top{position:static}.e-bar{top:8px!important}.e-grid{grid-template-columns:minmax(0,1fr)}.e-side{position:static}.nav{grid-template-columns:repeat(10,1fr)}.memo{min-height:150px}.e-bar{top:96px}}
+@media (max-width:480px){.opts.two{flex-direction:column}.q{padding:16px}.q-text{font-size:17px}.nav{grid-template-columns:repeat(8,1fr)}}
+</style>
+<section id="v-exam" hidden><div id="e-body"></div></section>
+
+<style>
+#v-notes,#v-weak{display:flex;flex-direction:column;gap:16px;margin:0 auto}
+.tabs .chip{font-size:15px;padding:8px 18px;border-radius:10px}
+.pager{display:grid;grid-template-columns:48px minmax(0,1fr) 48px;gap:12px;align-items:start}
+.arrow{position:sticky;top:45vh;width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:var(--surface);font-size:26px;line-height:1;cursor:pointer;display:grid;place-items:center;color:var(--accent);padding:0 0 4px}
+.arrow:hover:not(:disabled){border-color:var(--accent);background:var(--soft)}.arrow:disabled{opacity:.3;cursor:default}
+.ng{display:grid;gap:18px;min-width:0;grid-template-columns:minmax(0,1fr);align-items:start}
+.ng.v2,.ng.v4{grid-template-columns:repeat(2,minmax(0,1fr))}
+.ng.v2 .q,.ng.v4 .q{padding:14px;gap:9px}.ng.v2 .q-text,.ng.v4 .q-text{font-size:16px}.ng.v4 .opt,.ng.v2 .opt{padding:8px 10px;font-size:14.5px}.ng.v2 .fb,.ng.v4 .fb{font-size:14.5px;padding:10px 14px}
+.plan{border-left:4px solid var(--bad)}.plan h3{font-size:17px}.share{font-weight:700;color:var(--bad);font-variant-numeric:tabular-nums}
+.wrow{display:grid;grid-template-columns:minmax(120px,250px) 1fr 44px;gap:2px 10px;align-items:center}.wrow .meta{grid-column:1/-1;font-size:13px;color:var(--muted);margin-bottom:8px}
+.wl{text-align:left;text-decoration:none;color:var(--ink)}.wl:hover{text-decoration:underline}.bf.bad{background:var(--bad)}
+@media (max-width:760px){.pager{grid-template-columns:1fr 1fr;grid-template-areas:"p n" "b b"}.pager .prev{grid-area:p;justify-self:start}.pager .next{grid-area:n;justify-self:end}.pager .ng{grid-area:b}.arrow{position:static;width:44px;height:44px}.ng.v2,.ng.v4{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="v-notes" class="narrow" hidden><h1 style="font-size:22px">오답노트</h1><div class="chips tabs" id="n-tabs"></div><div id="n-body"></div></section>
+
+<section id="v-weak" class="narrow" hidden><h1 style="font-size:22px">약점 분석</h1><div id="w-body"></div></section>
+</main>
+<script>
+// ===== 팩(PACK): 문서별 문제 데이터. 다른 문서에 쓰려면 PACK-BEGIN ~ PACK-END 사이만 새 팩으로 바꾼다 (형식은 pack-template.js) =====
+/* PACK-BEGIN */
+const PACK = {
+  id: "ch11",                       // 저장 키 접두어. 바꾸면 오답노트·회차 기록이 새로 시작된다
+  brand: "🐱 나연이 전용 퀴즈",        // 상단 이름
+  title: "11장 인터넷 소비자 편의성 퀴즈",  // 브라우저 탭 제목
+  heading: "제11장 인터넷 소비자 편의성 문제풀이",  // 처음 화면 큰 제목
+  intro: "강의자료 23쪽의 개념을 객관식·OX·단답형으로 바꿔 담았습니다.",
+  source: "11장 강의자료",            // "~로 만든 예상문제" 문구에 쓰는 출처 이름
+  unit: "절",                        // 범위 단위 이름 (절, 장, 단원 …)
+  sections: {
+    1: {name:"제1절 유통경로관리",full:"제1절 인터넷 유통경로관리",short:"1절",desc:"5가지 유통경로, 소비자 편의성, 인터넷의 역할 3가지, 서비스 형태 3가지, 옴니채널·쇼루밍"},
+    2: {name:"제2절 경로 갈등 관리",full:"제2절 유통경로 갈등 관리",short:"2절",desc:"전통적·플랫폼 갈등, 내부·외부 갈등, 완화 전략 2가지, 보완·차별화 전략"},
+    3: {name:"제3절 인터넷 소매·중간상",full:"제3절 인터넷 소매·중간상",short:"3절",desc:"파괴적 기술, 4R, 쇼핑몰 분류와 4대 구성요소, 구매과정, 경매·소셜 커머스"},
+  },
+  topics: {
+    1: {sec:1,name:"유통경로 5가지",what:"소매상점·카탈로그·TV 홈쇼핑·직접 생산자(D2C)·온라인 중간상의 구매 방식, 장점, 한계와 무점포·점포 유통의 성장 속도",fix:"경로별 한계와 예시가 자주 섞입니다. 단일 브랜드라 비교가 어려운 경로(TV 홈쇼핑, D2C)와 모든 상표를 비교해 주는 경로(온라인 중간상), 카탈로그가 저렴한 이유(임대·재고 비용 없음), 510억 달러와 2% 수치를 표로 구분해 두면 됩니다."},
+    2: {sec:1,name:"소비자 편의성과 그림 수치",what:"시간 부족, 24시간 365일 쇼핑, 매장 위치의 의미 변화, 그림 11-2(연령대별 이용률)와 11-3(모바일 비율)",fix:"수치는 최고·최저와 예외만 잡으면 됩니다. 이용률 최고는 20·30대 100%, 최저는 70대 이상 18.3%, 60대는 48.5%. 모바일 비율 최고는 10대 85%, 최저는 50대 66%이고 30대(70)보다 40대(72)가 높습니다."},
+    3: {sec:1,name:"인터넷의 역할 3가지",what:"유통비용 절감, 신속하고 정확한 거래, 고객에게 판매기능 이전",fix:"역할 3가지와 서비스 형태 3가지가 섞이는 것이 가장 흔한 실수입니다. 판매기능 이전은 고객이 웹에서 직접 옵션을 결정하는 것이고, 신속·정확한 거래는 B2B·신선식품·의약품과 연결됩니다."},
+    4: {sec:1,name:"서비스 형태 3가지",what:"영업사원 수준의 동등한 서비스(마샬공업), 개인 맞춤화 및 충성도 제고, 저렴한 비용의 가치 있는 정보 제공",fix:"수단과 형태를 짝지어 보면 정리됩니다. 마샬공업은 영업사원 수준 서비스, 추천 알고리즘은 개인 맞춤화, FAQ·서평·전문가 비평은 가치 있는 정보 제공입니다."},
+    5: {sec:1,name:"옴니채널과 쇼루밍",what:"쇼루밍의 뜻, 옴니채널 전략의 정의, 나이키·스타벅스·세포라 사례",fix:"쇼루밍은 소비자의 행동(오프라인에서 보고 온라인에서 구매), 옴니채널은 기업의 전략(보완)입니다. 사례는 나이키=통합 회원 체계·당일 픽업, 스타벅스=사이렌 오더, 세포라=뷰티 인사이더·콜스·커브사이드 픽업으로 갈립니다."},
+    6: {sec:1,name:"오프라인 매장의 위기와 대응",what:"전통 소매점의 정체성 위기, 독특한 경험 제공, 몰입형 디지털 체험(노스페이스 VR, Iconeme 앱)",fix:"인건비·서비스 절감은 해법이 아니라 온라인의 장점만 강화한다는 점이 핵심입니다. 노스페이스는 VR 남극 캠프, Iconeme는 마네킹 정보 연동입니다."},
+    7: {sec:2,name:"경로 갈등의 원인과 유형",what:"전통적 갈등(리바이스·에스티로더)과 플랫폼 갈등(쿠팡 vs LG생활건강·CJ제일제당), 내부·외부 갈등, 온라인 비중 50.6%",fix:"내부는 기업 직판과 온라인/대리점 간 잠식, 외부는 제3자 오프라인 파트너와의 이해상충입니다. 사례가 전통적 갈등인지 플랫폼 갈등인지도 같이 갈라 두면 됩니다."},
+    8: {sec:2,name:"갈등 완화 전략 2가지",what:"일관된 고객 경험 제공(마일리지·혜택 일원화, SSF샵)과 오프라인 영업조직 수수료 체계",fix:"①은 고객 대상, ②는 영업조직 대상입니다. SSF샵이 ①의 예시라는 점이 자주 바뀌어 나옵니다."},
+    9: {sec:2,name:"오프라인 기업의 인터넷 경로전략",what:"기존 오프라인 유통경로의 보완(포드)과 온라인 유통경로의 차별화(나이키)",fix:"보완은 온라인에서 직접 팔지 않고 딜러를 지원하는 것, 차별화는 믹스를 분리해 고가격·맞춤형 제품을 파는 것입니다. 나이키는 1절 옴니채널 사례로도 나와서 맥락 확인이 필요합니다."},
+    10: {sec:3,name:"소매업의 혁신과 4R",what:"파괴적 기술 4단계, 소매의 4R, 공간의 혁명",fix:"순서(백화점 → 우편주문 카탈로그 → 대형 할인점 → 인터넷)와 4R(제품·장소·가격·시기)은 그대로 외우는 부분입니다. 네 번째 R은 Time입니다."},
+    11: {sec:3,name:"쇼핑몰 분류와 4대 구성요소",what:"단순 광고·판매 촉진·전문몰·종합쇼핑몰, 상품전시 → 고객주문 → 상품대금 처리 → 상품배송",fix:"구성요소는 순서와 세부 내용이 짝으로 나옵니다(상품전시=사진·명세·비교 데이터, 고객주문=결제 편의성, 대금 처리=카드·간편결제, 배송=실시간 배송조회). AK골프는 전문몰, GS샵·인터파크는 종합쇼핑몰입니다."},
+    12: {sec:3,name:"구매과정 12단계",what:"그림 11-7의 참여자 6곳과 12단계 흐름, 결제 전(1~6)과 결제 후(7~12)",fix:"단계마다 보내는 쪽과 받는 쪽을 말로 따라가 보면 잡힙니다. 승인요청·신용조회는 결제 전, 출하·배송·대금지급은 결제 후이고, 대금은 고객 → 은행·카드사 → 쇼핑몰 → 생산자 순서로 흐릅니다."},
+    13: {sec:3,name:"시간 절약 (그림 11-8)",what:"전통적 슈퍼마켓 쇼핑 1시간 40분과 온라인 쇼핑 40분의 단계별 시간",fix:"전통 10·10·45·15·10·10분, 온라인 5·20·15분이고 차이는 60분입니다. 45분(점포에서 쇼핑)과 15분(체크아웃)이 자주 바뀌어 나옵니다."},
+    14: {sec:3,name:"인터넷 경매와 소셜 커머스",what:"메뉴 비용, 네트워크 효과, 인터넷 경매(이베이·당근마켓), 소셜 커머스·SNS 마켓",fix:"메뉴 비용은 가격을 바꿀 때 드는 비용, 네트워크 효과는 다른 사람의 수요가 영향을 주는 효과입니다. 경매는 메뉴 비용이 낮아서 가격 변동이 잦은 모델에 적합합니다."},
+  },
+  // OX: 같은 사실의 참·거짓은 같은 key 로 짝짓는다
+  ox: [
+    {sec:1,tp:1,truth:1,key:"bg",text:"온라인 쇼핑몰의 등장으로 물리적 소매상이 크게 위협받고 있다.",exp:"온라인 탄생 이후 브랜드·유통경로 간 경쟁이 치열해졌고 온라인 쇼핑몰이 물리적 소매상을 크게 위협한다."},
+    {sec:1,tp:1,truth:0,key:"bg",text:"온라인의 등장으로 기업 브랜드 및 유통경로 간 경쟁은 완화되었다.",exp:"완화가 아니라 더욱 치열해졌다."},
+    {sec:1,tp:1,truth:1,key:"retail",text:"소매상점 유통경로는 여러 회사의 제품을 취급하는 오프라인 소매점을 방문해 구매하는 방식이다.",exp:"전자랜드, 하이마트, 할인점이 예시다."},
+    {sec:1,tp:1,truth:1,key:"retail2",text:"소매상점에서는 브랜드를 직접 보고 만져볼 수 있고 판매원에게 전문적인 조언을 들을 수 있다.",exp:"소매상점 유통경로의 장점이다."},
+    {sec:1,tp:1,truth:0,key:"retail3",text:"소매상점 유통경로의 대표적인 예는 델 컴퓨터이다.",exp:"소매상점의 예는 전자랜드·하이마트·할인점이다. 델 컴퓨터는 직접 생산자 유통경로(D2C)의 예다."},
+    {sec:1,tp:1,truth:1,key:"cat1",text:"카탈로그 유통경로에서는 사양과 가격을 검토한 뒤 수신자 부담 전화로 주문한다.",exp:"카탈로그를 받아 검토하고 수신자 부담 전화로 주문하는 방식이다."},
+    {sec:1,tp:1,truth:1,key:"cat2",text:"카탈로그 유통은 소매시설 임대나 재고 유지 비용이 없어 소매상 구매보다 가격이 저렴하다.",exp:"임대·재고 비용이 없다는 점이 저렴한 이유다."},
+    {sec:1,tp:1,truth:0,key:"cat2",text:"카탈로그 유통은 소매시설 임대와 재고 유지 비용 때문에 소매상보다 가격이 비싸다.",exp:"반대다. 임대·재고 유지 비용이 없어서 소매상보다 저렴하다."},
+    {sec:1,tp:1,truth:0,key:"cat3",text:"카탈로그 유통은 평일 낮 시간에만 전화 주문이 가능하다.",exp:"주말과 밤에도 전화 서비스를 이용할 수 있다."},
+    {sec:1,tp:1,truth:1,key:"cat4",text:"카탈로그 유통은 1992년에 510억 달러 이상의 판매를 기록했다.",exp:"자료에 제시된 수치다(1992년 510억 달러 이상)."},
+    {sec:1,tp:1,truth:1,key:"tv1",text:"TV 홈쇼핑은 단일 브랜드와 가격만 노출되어 비교쇼핑이 어렵다.",exp:"단일 브랜드·가격만 노출되고 즉시 결정을 강요받는다."},
+    {sec:1,tp:1,truth:0,key:"tv1",text:"TV 홈쇼핑은 여러 브랜드의 가격을 한 번에 비교해 주기 때문에 비교쇼핑에 유리하다.",exp:"TV 홈쇼핑은 단일 브랜드와 가격만 노출되어 비교쇼핑이 어렵다. 여러 상표를 비교해 주는 것은 온라인 중간상이다."},
+    {sec:1,tp:1,truth:1,key:"tv2",text:"TV 홈쇼핑은 상품 특성 파악과 주문이 쉽고 저렴한 가격을 제시한다.",exp:"TV 홈쇼핑의 장점이다."},
+    {sec:1,tp:1,truth:1,key:"tv3",text:"TV 홈쇼핑의 한계 중 하나는 소비자가 즉시 결정을 강요받는다는 점이다.",exp:"단일 브랜드와 가격만 노출되어 즉시 결정을 강요받는다."},
+    {sec:1,tp:1,truth:1,key:"d2c1",text:"직접 생산자 유통경로(D2C)의 대표 사례는 델 컴퓨터이다.",exp:"델 컴퓨터는 다이렉트 웹페이지에서 맞춤 주문을 받는다."},
+    {sec:1,tp:1,truth:1,key:"d2c2",text:"D2C에서는 생산자의 웹페이지에서 원하는 사양을 맞춤 주문할 수 있다.",exp:"가격이 저렴하고 맞춤형 탑재가 가능하다."},
+    {sec:1,tp:1,truth:0,key:"d2c3",text:"D2C는 여러 브랜드를 한곳에서 비교해 볼 수 있다는 것이 장점이다.",exp:"D2C는 1개 브랜드만 노출된다는 것이 한계다."},
+    {sec:1,tp:1,truth:1,key:"im1",text:"온라인 중간상은 모든 상표의 가격과 특성을 비교·제시하는 정보 중개 역할을 한다.",exp:"가장 좋은 조건에 구매할 수 있도록 돕는다."},
+    {sec:1,tp:1,truth:1,key:"im2",text:"온라인 중간상의 수익원은 광고요금, 구독요금, 사용 건당 요금이다.",exp:"세 가지 요금으로 수익을 올린다."},
+    {sec:1,tp:1,truth:0,key:"im3",text:"온라인 중간상은 생산자 가격을 높이고 고객 서비스를 줄이는 결과를 낳는다.",exp:"반대다. 생산자 가격을 낮추고 고객 서비스를 증진한다."},
+    {sec:1,tp:1,truth:1,key:"grow",text:"무점포 유통경로는 두 자릿수로 증가하는 반면 점포 유통은 인구 증가율(2%) 수준에 머문다.",exp:"이 차이가 디지털 확산을 가속한다."},
+    {sec:1,tp:1,truth:0,key:"grow",text:"점포 유통은 두 자릿수로 성장하고 무점포 유통은 인구 증가율 수준에 머물고 있다.",exp:"반대다. 무점포 유통이 두 자릿수로 증가하고 점포 유통이 인구 증가율(2%) 수준이다."},
+    {sec:1,tp:2,truth:1,key:"conv1",text:"소비자는 가용 시간이 부족해 시간과 노력을 절약하려는 욕구가 커지고 있다.",exp:"소비자 편의성이 중요해진 배경이다."},
+    {sec:1,tp:2,truth:1,key:"conv2",text:"24시간 365일 쇼핑 환경에서는 매장 위치가 중요하지 않게 되었다.",exp:"언제 어디서나 쇼핑할 수 있기 때문이다."},
+    {sec:1,tp:2,truth:0,key:"conv2",text:"온라인 쇼핑 환경에서는 매장 위치의 중요성이 이전보다 더 커졌다.",exp:"매장 위치는 중요하지 않게 되었다."},
+    {sec:1,tp:2,truth:1,key:"fig2a",text:"연령대별 온라인 쇼핑 이용률은 20대와 30대가 100%로 가장 높다.",exp:"그림 11-2: 20대 100, 30대 100, 40대 99.7."},
+    {sec:1,tp:2,truth:0,key:"fig2b",text:"연령대별 온라인 쇼핑 이용률이 가장 낮은 연령대는 60대이다.",exp:"가장 낮은 것은 70대 이상(18.3%)이다. 60대는 48.5%."},
+    {sec:1,tp:2,truth:1,key:"fig2c",text:"60대의 온라인 쇼핑 이용률은 48.5%로 절반에 못 미친다.",exp:"그림 11-2의 수치다."},
+    {sec:1,tp:2,truth:1,key:"fig3a",text:"온라인에서 모바일을 이용하는 비율은 10대가 85%로 가장 높다.",exp:"그림 11-3: 10대 85, 20대 76, 30대 70, 40대 72, 50대 66."},
+    {sec:1,tp:2,truth:0,key:"fig3b",text:"온라인에서 모바일을 이용하는 비율은 연령이 높아질수록 예외 없이 낮아진다.",exp:"30대(70%)보다 40대(72%)가 더 높아 예외가 있다."},
+    {sec:1,tp:3,truth:1,key:"role1",text:"인터넷은 공급업자의 참여 비용을 제로(0)에 가깝게 줄여 유통비용을 절감한다.",exp:"인터넷의 역할 1) 유통비용 절감."},
+    {sec:1,tp:3,truth:1,key:"role1b",text:"디지털 제품의 즉시 배달은 중간상 해체와 마케팅 비용 최소화로 이어진다.",exp:"유통비용 절감의 내용이다."},
+    {sec:1,tp:3,truth:1,key:"role2",text:"인터넷은 B2B 거래나 신선식품·의약품 공급에서 시간과 거리의 장벽을 최소화한다.",exp:"인터넷의 역할 2) 신속하고 정확한 거래."},
+    {sec:1,tp:3,truth:0,key:"role3",text:"'고객에게 판매기능 이전'이란 영업사원이 고객을 방문해 대신 주문해 주는 것을 말한다.",exp:"고객이 웹에서 직접 제품 사양(옵션)을 결정하고 비교하는 것을 말한다."},
+    {sec:1,tp:3,truth:1,key:"role3",text:"'고객에게 판매기능 이전'은 고객이 웹에서 직접 제품 사양을 결정하고 비교하는 것을 말한다.",exp:"서류 작성 같은 오프라인의 불편함을 줄여 준다."},
+    {sec:1,tp:3,truth:0,key:"role4",text:"유통경로로서 인터넷의 역할 세 가지는 유통비용 절감, 신속하고 정확한 거래, 중간상 보호이다.",exp:"세 번째는 '고객에게 판매기능 이전'이다. 인터넷은 오히려 중간상 해체를 가져온다."},
+    {sec:1,tp:4,truth:1,key:"svc1",text:"마샬공업은 부품검색, 주문, 대금지불, 선적회사 연계를 웹에서 직접 처리하게 한 사례이다.",exp:"'영업사원 수준의 동등한 서비스 제공'의 사례다."},
+    {sec:1,tp:4,truth:0,key:"svc1",text:"마샬공업은 옴니채널 전략의 대표적인 성공 사례이다.",exp:"마샬공업은 '영업사원 수준의 동등한 서비스 제공' 사례다. 옴니채널 사례는 나이키, 스타벅스, 세포라다."},
+    {sec:1,tp:4,truth:1,key:"svc2",text:"개인 맞춤화 서비스는 고객의 탐색 경로, 리뷰, 선호도를 추적·분석해 개인별 추천을 제공한다.",exp:"개인별 추천 알고리즘과 충동구매 촉진으로 이어진다."},
+    {sec:1,tp:4,truth:1,key:"svc3",text:"FAQ, 사용자 서평, 전문가 비평의 공유는 '저렴한 비용의 가치 있는 정보 제공'에 해당한다.",exp:"현명한 구매 결정을 지원한다."},
+    {sec:1,tp:4,truth:0,key:"svc3",text:"FAQ와 사용자 서평 제공은 '영업사원 수준의 동등한 서비스 제공'에 해당한다.",exp:"'저렴한 비용의 가치 있는 정보 제공'에 해당한다."},
+    {sec:1,tp:5,truth:1,key:"show1",text:"쇼루밍은 오프라인에서 상품을 보고 온라인에서 최저가를 검색해 구매하는 패턴이다.",exp:"오프라인 매장이 '쇼룸' 역할을 하는 셈이다."},
+    {sec:1,tp:5,truth:0,key:"show1",text:"쇼루밍은 온라인에서 상품 정보를 본 뒤 오프라인 매장에서 구매하는 패턴이다.",exp:"반대다. 오프라인에서 보고 온라인에서 구매한다."},
+    {sec:1,tp:5,truth:1,key:"show2",text:"강의자료는 쇼루밍을 단순한 가격 경쟁이 아닌 가치 소비로 본다.",exp:"자료의 표현 그대로다."},
+    {sec:1,tp:5,truth:1,key:"omni1",text:"옴니채널 전략은 디지털과 물리적 영역이 서로를 보완해 매출을 늘리고 비용을 줄이는 전략이다.",exp:"경쟁 대신 보완으로 시너지를 만든다."},
+    {sec:1,tp:5,truth:0,key:"omni1",text:"옴니채널 전략은 온라인 채널과 오프라인 채널을 서로 경쟁시켜 효율을 높이는 전략이다.",exp:"경쟁이 아니라 서로 보완하게 하는 전략이다."},
+    {sec:1,tp:5,truth:1,key:"nike",text:"나이키는 앱, 온라인, 오프라인을 하나의 회원 체계로 묶었다.",exp:"매장 내 바코드 스캔, 재고 확인, 당일 픽업을 제공한다."},
+    {sec:1,tp:5,truth:1,key:"sbux",text:"스타벅스는 사이렌 오더와 리워드를 통합 운영한다.",exp:"앱 사전 주문, 매장 픽업, 통합 결제, 별 적립."},
+    {sec:1,tp:5,truth:0,key:"sbux",text:"사이렌 오더는 세포라의 옴니채널 서비스이다.",exp:"사이렌 오더는 스타벅스의 서비스다."},
+    {sec:1,tp:5,truth:1,key:"seph",text:"세포라는 뷰티 인사이더 멤버십을 통합하고 콜스와 제휴했다.",exp:"확장형 옴니채널과 커브사이드 픽업을 실현했다."},
+    {sec:1,tp:5,truth:0,key:"seph2",text:"커브사이드 픽업을 실현한 옴니채널 사례로 제시된 기업은 나이키이다.",exp:"세포라다. 나이키는 바코드 스캔·재고 확인·당일 픽업이다."},
+    {sec:1,tp:6,truth:1,key:"off1",text:"매출 감소에 따른 무리한 인건비·서비스 절감은 온라인의 장점을 강화시킬 뿐이다.",exp:"전통 소매점의 정체성 위기에 대한 설명이다."},
+    {sec:1,tp:6,truth:0,key:"off1",text:"전통 소매점이 매출 감소에 대응하는 가장 좋은 방법은 인건비와 서비스를 최대한 줄이는 것이다.",exp:"무리한 절감은 온라인의 장점만 강화한다. 독특한 경험을 제공해야 한다."},
+    {sec:1,tp:6,truth:1,key:"off2",text:"오프라인 매장은 집에서 나올 가치가 있는 독특한 경험을 제공해야 한다.",exp:"오프라인 매장 위기에 대한 해법이다."},
+    {sec:1,tp:6,truth:1,key:"tnf",text:"노스페이스는 매장에 VR 남극 캠프 체험을 도입했다.",exp:"몰입형 디지털 체험의 사례다."},
+    {sec:1,tp:6,truth:1,key:"ico",text:"Iconeme 앱은 매장 마네킹의 정보를 스마트폰과 연동해 준다.",exp:"몰입형 디지털 체험의 사례다."},
+    {sec:1,tp:6,truth:0,key:"ico",text:"Iconeme 앱은 온라인 최저가를 자동으로 비교해 주는 가격 비교 서비스이다.",exp:"마네킹 정보를 연동하는 앱으로, 몰입형 디지털 체험 사례다."},
+    {sec:2,tp:7,truth:1,key:"c1",text:"전통적 경로 갈등은 제조업체가 자사몰을 통해 더 낮은 가격으로 직접 판매할 때 발생한다.",exp:"오프라인 판매를 제한할 때도 발생한다."},
+    {sec:2,tp:7,truth:0,key:"c1b",text:"제조업체가 오프라인 판매를 제한하는 것은 경로 갈등과 관계가 없다.",exp:"자사몰 저가 직판과 함께 전통적 경로 갈등의 원인이다."},
+    {sec:2,tp:7,truth:1,key:"c2",text:"전통적 경로 갈등의 대표 사례는 리바이스와 에스티로더이다.",exp:"자료에 제시된 사례다."},
+    {sec:2,tp:7,truth:0,key:"c2",text:"리바이스와 에스티로더는 대형 플랫폼과의 갈등을 보여 주는 최신 사례이다.",exp:"두 기업은 전통적 경로 갈등 사례다. 플랫폼 갈등 사례는 쿠팡 vs LG생활건강·CJ제일제당이다."},
+    {sec:2,tp:7,truth:1,key:"c3",text:"한국의 온라인 비중은 50.6%를 넘어섰다.",exp:"이로 인해 갈등이 플랫폼 생태계 전반으로 확대되었다."},
+    {sec:2,tp:7,truth:0,key:"c3",text:"한국의 온라인 유통 비중은 아직 30%에 미치지 못한다.",exp:"50.6%를 넘어섰다."},
+    {sec:2,tp:7,truth:1,key:"c4",text:"쿠팡과 LG생활건강·CJ제일제당 간 갈등은 납품단가와 주도권을 둘러싼 갈등이다.",exp:"대형 플랫폼과의 갈등(최신 양상)이다."},
+    {sec:2,tp:7,truth:1,key:"c5",text:"최근의 경로 갈등은 플랫폼 생태계 전반의 구조적 갈등으로 확대되었다.",exp:"온라인 비중 확대가 배경이다."},
+    {sec:2,tp:7,truth:1,key:"c6",text:"내부 경로 갈등은 기업 직판과 온라인/대리점 간의 잠식을 말한다.",exp:"기업 자기 채널끼리의 문제다."},
+    {sec:2,tp:7,truth:0,key:"c6",text:"내부 경로 갈등은 제3자 오프라인 파트너와 제조업체 간의 이해상충을 말한다.",exp:"그것은 외부 경로 갈등이다. 내부는 기업 직판과 온라인/대리점 간 잠식이다."},
+    {sec:2,tp:7,truth:1,key:"c7",text:"외부 경로 갈등은 제3자 오프라인 파트너와 제조업체 간의 이해상충 문제이다.",exp:"제3자가 끼어 있으면 외부다."},
+    {sec:2,tp:8,truth:1,key:"c8",text:"온·오프라인 구매처가 달라도 마일리지나 혜택을 일원화하면 고객 불쾌감을 해소할 수 있다.",exp:"완화 전략 ① 일관된 고객 경험 제공."},
+    {sec:2,tp:8,truth:1,key:"c9",text:"마일리지·혜택 일원화의 예로 SSF샵이 제시되었다.",exp:"일관된 고객 경험 제공의 예시다."},
+    {sec:2,tp:8,truth:0,key:"c9",text:"SSF샵은 오프라인 영업조직에 관리 수수료를 지급하는 전략의 사례로 제시되었다.",exp:"SSF샵은 마일리지·혜택 일원화(일관된 고객 경험 제공)의 예다."},
+    {sec:2,tp:8,truth:1,key:"c10",text:"온라인 신규 판매 시에도 오프라인 조직에 관리 수수료를 지급하면 상생을 도모할 수 있다.",exp:"완화 전략 ② 오프라인 영업조직 수수료 체계."},
+    {sec:2,tp:8,truth:0,key:"c10",text:"경로 갈등을 줄이려면 온라인 판매에 대해 오프라인 조직에는 어떤 보상도 하지 않아야 한다.",exp:"온라인 신규 판매에도 관리 수수료를 지급해 상생을 도모한다."},
+    {sec:2,tp:9,truth:1,key:"c11",text:"포드자동차는 온라인에서 직접 판매하는 대신 정비 예약과 정보 제공으로 딜러의 영업을 지원한다.",exp:"'기존 오프라인 유통경로의 보완' 전략이다."},
+    {sec:2,tp:9,truth:0,key:"c11",text:"포드자동차는 ford.com에서 딜러보다 싼 가격으로 차량을 직접 판매해 온라인 경로를 차별화했다.",exp:"포드는 직접 판매하지 않고 딜러 영업을 지원한다(보완 전략)."},
+    {sec:2,tp:9,truth:1,key:"c12",text:"'기존 오프라인 유통경로의 보완' 전략은 브랜드 일관성을 유지하는 데 도움이 된다.",exp:"포드 사례의 설명이다."},
+    {sec:2,tp:9,truth:1,key:"c13",text:"나이키는 가격·상품·유통 믹스를 분리해 온라인에서 고가격·맞춤형 제품을 제공한다.",exp:"'온라인 유통경로의 차별화' 전략이다."},
+    {sec:2,tp:9,truth:0,key:"c13",text:"'온라인 유통경로의 차별화'는 온라인과 오프라인에서 같은 제품을 같은 가격에 파는 전략이다.",exp:"믹스를 분리해 온라인에서는 고가격·맞춤형 제품을 제공하는 전략이다."},
+    {sec:2,tp:9,truth:1,key:"c14",text:"온라인 유통경로의 차별화는 오프라인과의 충돌을 방지하기 위한 전략이다.",exp:"믹스 분리의 목적이다."},
+    {sec:3,tp:10,truth:1,key:"r1",text:"인터넷은 백화점, 우편주문 카탈로그, 대형 할인점에 이은 네 번째 파괴적 신기술이다.",exp:"순서: 백화점 → 우편주문 카탈로그 → 대형 할인점 → 인터넷."},
+    {sec:3,tp:10,truth:0,key:"r1",text:"소매업의 파괴적 기술은 우편주문 카탈로그, 백화점, 대형 할인점, 인터넷 순서로 등장했다.",exp:"백화점이 먼저다: 백화점 → 우편주문 카탈로그 → 대형 할인점 → 인터넷."},
+    {sec:3,tp:10,truth:1,key:"r2",text:"소매의 4R은 적절한 제품, 적절한 장소, 적절한 가격, 적절한 시기를 말한다.",exp:"Product, Place, Price, Time."},
+    {sec:3,tp:10,truth:0,key:"r2",text:"소매의 4R에는 적절한 제품, 적절한 장소, 적절한 가격, 적절한 판매원이 포함된다.",exp:"네 번째는 판매원이 아니라 적절한 시기(Time)다."},
+    {sec:3,tp:10,truth:1,key:"r3",text:"인터넷은 점포 위치의 제약을 없애 전 세계를 대상으로 24시간 영업을 가능하게 한다.",exp:"'공간의 혁명'의 내용이다."},
+    {sec:3,tp:10,truth:1,key:"r4",text:"인터넷은 소매업에 뛰어난 가격 유연성을 제공한다.",exp:"'공간의 혁명'에서 함께 언급된다."},
+    {sec:3,tp:11,truth:1,key:"m1",text:"인터넷 쇼핑몰은 단순 광고, 판매 촉진, 전문몰, 종합쇼핑몰로 분류할 수 있다.",exp:"쇼핑몰의 형태 분류 네 가지다."},
+    {sec:3,tp:11,truth:1,key:"m2",text:"AK골프는 특정 상품 전문몰의 예이다.",exp:"전문몰의 예시다."},
+    {sec:3,tp:11,truth:0,key:"m3",text:"GS샵과 인터파크는 특정 상품만 취급하는 전문몰의 예이다.",exp:"GS샵과 인터파크는 종합쇼핑몰이다. 전문몰의 예는 AK골프다."},
+    {sec:3,tp:11,truth:1,key:"m4",text:"인터넷 쇼핑몰의 4대 핵심 구성요소는 상품전시, 고객주문, 상품대금 처리, 상품배송이다.",exp:"순서대로 암기한다."},
+    {sec:3,tp:11,truth:0,key:"m4",text:"인터넷 쇼핑몰의 4대 핵심 구성요소에는 고객상담이 포함된다.",exp:"상품전시, 고객주문, 상품대금 처리, 상품배송이다."},
+    {sec:3,tp:11,truth:1,key:"m5",text:"4대 구성요소 중 상품전시에는 사진, 명세, 비교 데이터가 포함된다.",exp:"상품전시의 세부 내용이다."},
+    {sec:3,tp:11,truth:0,key:"m6",text:"4대 구성요소 중 실시간 배송조회는 상품대금 처리에 해당한다.",exp:"실시간 배송조회는 상품배송에 해당한다."},
+    {sec:3,tp:11,truth:1,key:"m7",text:"4대 구성요소 중 카드·간편결제는 상품대금 처리에 해당한다.",exp:"상품대금 처리의 세부 내용이다."},
+    {sec:3,tp:12,truth:1,key:"p1",text:"인터넷 쇼핑몰 구매과정에서 쇼핑몰은 전자지불서버·인증기관에 승인을 요청한다.",exp:"2단계 승인요청이다."},
+    {sec:3,tp:12,truth:1,key:"p2",text:"구매과정에서 신용조회는 전자지불서버·인증기관과 은행·카드사 사이에서 이루어진다.",exp:"3단계 신용조회, 4단계 신용조회 결과."},
+    {sec:3,tp:12,truth:0,key:"p2",text:"구매과정에서 신용조회는 고객과 생산자 사이에서 직접 이루어진다.",exp:"전자지불서버·인증기관과 은행·카드사 사이에서 이루어진다."},
+    {sec:3,tp:12,truth:1,key:"p3",text:"구매과정에서 생산자는 물류업체에 상품 출하를 요청한다.",exp:"8단계 상품 출하 요청이다."},
+    {sec:3,tp:12,truth:1,key:"p4",text:"구매과정에서 물품배송은 물류업체가 고객에게 한다.",exp:"9단계 물품배송이다."},
+    {sec:3,tp:12,truth:0,key:"p5",text:"구매과정의 마지막 단계인 물품대금 지급은 고객이 생산자에게 직접 한다.",exp:"12단계 물품대금 지급은 쇼핑몰이 생산자에게 한다."},
+    {sec:3,tp:12,truth:1,key:"p6",text:"구매과정 그림에서 1~6단계는 결제 전, 7~12단계는 결제 후에 발생한다.",exp:"파란 선이 결제 전, 빨간 선이 결제 후다."},
+    {sec:3,tp:12,truth:0,key:"p6b",text:"구매과정에서 출하정보 전달(7단계)은 결제 전에 발생한다.",exp:"7단계부터는 결제 후에 발생한다."},
+    {sec:3,tp:13,truth:1,key:"t1",text:"그림 11-8에서 전통적인 슈퍼마켓 쇼핑의 총 소비시간은 1시간 40분, 온라인 쇼핑은 40분이다.",exp:"온라인 쇼핑이 60분을 절약한다."},
+    {sec:3,tp:13,truth:0,key:"t1",text:"그림 11-8에서 온라인 쇼핑의 총 소비시간은 1시간 40분이다.",exp:"온라인 쇼핑은 40분이다. 1시간 40분은 전통적 슈퍼마켓 쇼핑이다."},
+    {sec:3,tp:13,truth:1,key:"t2",text:"전통적인 슈퍼마켓 쇼핑에서 가장 시간이 많이 드는 단계는 점포에서 쇼핑(45분)이다.",exp:"10+10+45+15+10+10 = 100분 중 45분이다."},
+    {sec:3,tp:13,truth:1,key:"t3",text:"그림 11-8의 온라인 쇼핑에는 점포로 이동하는 단계와 체크아웃 단계가 없다.",exp:"온라인은 목록 조정(5분), 온라인 쇼핑(20분), 수취 및 정리(15분) 3단계다."},
+    {sec:3,tp:14,truth:1,key:"a1",text:"인터넷 경매는 메뉴 비용이 낮아 가격 변동이 잦은 모델에 적합하다.",exp:"가격을 바꾸는 부담이 작기 때문이다."},
+    {sec:3,tp:14,truth:0,key:"a1",text:"인터넷 경매는 메뉴 비용이 높아 가격 변동이 거의 없는 모델에 적합하다.",exp:"메뉴 비용이 낮아 가격 변동이 잦은 모델에 적합하다."},
+    {sec:3,tp:14,truth:1,key:"a2",text:"메뉴 비용은 상품 가격을 변경할 때 발생하는 비용이나 번거로움이다.",exp:"menu cost의 정의다."},
+    {sec:3,tp:14,truth:0,key:"a2",text:"메뉴 비용은 사용자가 늘어날수록 혜택이 커지는 효과를 말한다.",exp:"그것은 네트워크 효과다. 메뉴 비용은 가격을 변경할 때 드는 비용이나 번거로움이다."},
+    {sec:3,tp:14,truth:1,key:"a3",text:"네트워크 효과는 어떤 사람의 수요가 다른 사람들의 수요에 의해 영향을 받는 효과이다.",exp:"network effect의 정의다."},
+    {sec:3,tp:14,truth:1,key:"a4",text:"인터넷 경매의 예로 이베이와 당근마켓이 제시되었다.",exp:"자료의 예시다."},
+    {sec:3,tp:14,truth:1,key:"a5",text:"인터넷 경매에서는 네트워크 효과가 철저히 작동한다.",exp:"사용자가 늘어날수록 혜택이 커진다."},
+    {sec:3,tp:14,truth:1,key:"s1",text:"소셜 커머스는 인맥과 입소문을 활용해 비용 없이 판매를 촉진한다.",exp:"소셜 커머스·SNS 마켓의 특징이다."},
+    {sec:3,tp:14,truth:0,key:"s1",text:"소셜 커머스는 대규모 TV 광고비를 투입해 판매를 촉진하는 방식이다.",exp:"인맥과 입소문을 활용해 비용 없이 판매를 촉진한다."},
+    {sec:3,tp:14,truth:1,key:"s2",text:"SNS 마켓에서는 인플루언서를 중심으로 공동구매 형태의 거래가 활발하다.",exp:"소셜 커머스·SNS 마켓의 특징이다."},
+  ],
+  // 객관식: 정답 1개 + 오답 3개 (화면에서 순서를 섞는다)
+  mc: [
+    {sec:1,tp:1,q:"다음 중 강의자료에서 다룬 유통경로가 아닌 것은?",answer:"다단계 방문판매 유통경로",wrongs:["카탈로그 유통경로","TV 홈쇼핑 유통경로","온라인 중간상 유통경로"],exp:"자료의 유통경로는 소매상점, 카탈로그, TV 홈쇼핑, 직접 생산자(D2C), 온라인 중간상 5가지다."},
+    {sec:1,tp:1,q:"여러 브랜드를 직접 보고 만져 본 뒤 판매원의 조언을 듣고 사고 싶은 소비자에게 가장 알맞은 유통경로는?",answer:"소매상점 유통경로",wrongs:["카탈로그 유통경로","TV 홈쇼핑 유통경로","직접 생산자 유통경로"],exp:"직접 보고 만져볼 수 있고 판매원의 전문 정보·조언을 들을 수 있는 것은 소매상점이다."},
+    {sec:1,tp:1,q:"카탈로그 유통이 소매상 구매보다 저렴한 이유로 옳은 것은?",answer:"소매시설 임대나 재고 유지 비용이 없기 때문",wrongs:["광고요금과 구독요금으로 수익을 올리기 때문","단일 브랜드만 방송에 노출하기 때문","판매원이 전문 조언을 해 주기 때문"],exp:"카탈로그 유통은 소매시설 임대·재고 유지 비용이 없어 가격이 저렴하다."},
+    {sec:1,tp:1,q:"TV 홈쇼핑 유통경로의 한계로 가장 적절한 것은?",answer:"단일 브랜드와 가격만 노출되어 비교쇼핑이 어렵다",wrongs:["주문 절차가 복잡해 주문하기 어렵다","상품의 특성을 파악하기 어렵다","소매상점보다 가격이 항상 비싸다"],exp:"TV 홈쇼핑은 상품 특성 파악과 주문이 쉽고 가격도 저렴하지만, 단일 브랜드·가격만 노출되어 즉시 결정을 강요받는다."},
+    {sec:1,tp:1,q:"직접 생산자 유통경로(D2C)에 대한 설명으로 옳지 않은 것은?",answer:"여러 브랜드의 가격을 한 화면에서 비교해 준다",wrongs:["다이렉트 웹페이지에서 원하는 사양을 맞춤 주문한다","가격이 저렴하다","델 컴퓨터가 대표 사례이다"],exp:"D2C는 1개 브랜드만 노출된다. 여러 상표를 비교해 주는 것은 온라인 중간상이다."},
+    {sec:1,tp:1,q:"온라인 중간상의 수익원에 해당하지 않는 것은?",answer:"매장 임대료",wrongs:["광고요금","구독요금","사용 건당 요금"],exp:"온라인 중간상은 광고요금, 구독요금, 사용 건당 요금으로 수익을 올린다."},
+    {sec:1,tp:1,q:"모든 상표의 가격과 특성을 비교·제시해 가장 좋은 조건에 구매하도록 돕는 유통경로는?",answer:"온라인 중간상 유통경로",wrongs:["TV 홈쇼핑 유통경로","직접 생산자 유통경로","카탈로그 유통경로"],exp:"정보 중개 역할을 하는 온라인(전자적) 중간상의 특징이다."},
+    {sec:1,tp:2,q:"소비자 편의성이 중요해진 배경으로 가장 적절한 것은?",answer:"가용 시간이 부족해 시간과 노력을 절약하려는 욕구가 커졌다",wrongs:["소비자가 쇼핑에 더 많은 시간을 쓰고 싶어 한다","매장 위치의 중요성이 더 커졌다","오프라인 매장의 영업시간이 길어졌다"],exp:"소비자는 쇼핑에 적은 시간을 쓰고 다른 일에 집중하려 한다."},
+    {sec:1,tp:2,q:"그림 11-2(연령대별 온라인 쇼핑 이용률)에서 이용률이 50% 미만인 연령대만 고른 것은?",answer:"60대, 70대 이상",wrongs:["50대, 60대, 70대 이상","70대 이상","12~19세, 70대 이상"],exp:"60대 48.5%, 70대 이상 18.3%만 50% 미만이다. 50대는 85.7%, 12~19세는 75.6%."},
+    {sec:1,tp:2,q:"그림 11-3(온라인에서 모바일 이용 비율)에서 비율이 가장 낮은 연령대는?",answer:"50대",wrongs:["30대","40대","20대"],exp:"10대 85, 20대 76, 30대 70, 40대 72, 50대 66으로 50대가 가장 낮다."},
+    {sec:1,tp:3,q:"유통경로로서 인터넷의 역할 세 가지를 바르게 묶은 것은?",answer:"유통비용 절감, 신속하고 정확한 거래, 고객에게 판매기능 이전",wrongs:["유통비용 절감, 중간상 보호, 고객에게 판매기능 이전","개인 맞춤화, 신속하고 정확한 거래, 가치 있는 정보 제공","유통비용 절감, 신속하고 정확한 거래, 영업사원 수준의 서비스"],exp:"역할 3가지는 유통비용 절감, 신속하고 정확한 거래, 고객에게 판매기능 이전이다. 개인 맞춤화 등은 '서비스 형태'에 속한다."},
+    {sec:1,tp:3,q:"디지털 제품을 인터넷으로 즉시 배달함으로써 얻는 효과로 가장 적절한 것은?",answer:"중간상 해체와 마케팅 비용 최소화",wrongs:["재고 유지 비용의 증가","판매원 수의 증가","매장 임대료의 상승"],exp:"인터넷의 역할 1) 유통비용 절감의 내용이다."},
+    {sec:1,tp:3,q:"고객이 제조사 웹사이트에서 색상과 옵션을 직접 골라 주문서를 완성했다. 인터넷의 어떤 역할에 해당하는가?",answer:"고객에게 판매기능 이전",wrongs:["유통비용 절감","신속하고 정확한 거래","중간상 해체"],exp:"고객이 웹에서 직접 제품 사양(옵션)을 결정하고 비교하는 것이 판매기능 이전이다."},
+    {sec:1,tp:3,q:"신선식품·의약품 공급과 가장 관련이 깊은 인터넷의 역할은?",answer:"신속하고 정확한 거래",wrongs:["고객에게 판매기능 이전","개인 맞춤화","유통비용 절감"],exp:"B2B 거래나 신선식품·의약품 공급에서 시간과 거리의 장벽을 최소화한다."},
+    {sec:1,tp:4,q:"인터넷 유통경로 구축의 3가지 서비스 형태에 해당하지 않는 것은?",answer:"오프라인 매장 수의 확대",wrongs:["영업사원 수준의 동등한 서비스 제공","개인 맞춤화 및 충성도 제고","저렴한 비용의 가치 있는 정보 제공"],exp:"서비스 형태는 영업사원 수준의 서비스, 개인 맞춤화·충성도 제고, 가치 있는 정보 제공이다."},
+    {sec:1,tp:4,q:"고객의 탐색 경로·리뷰·선호도를 분석해 추천 상품을 보여 주고 충동구매를 촉진하는 서비스 형태는?",answer:"개인 맞춤화 및 충성도 제고",wrongs:["영업사원 수준의 동등한 서비스 제공","저렴한 비용의 가치 있는 정보 제공","고객에게 판매기능 이전"],exp:"추적·분석을 통한 개인별 추천 알고리즘이 핵심이다."},
+    {sec:1,tp:5,q:"매장에서 운동화를 신어 본 뒤 스마트폰으로 최저가를 찾아 온라인으로 주문했다. 이 소비자의 행동은?",answer:"쇼루밍",wrongs:["옴니채널","소셜 커머스","네트워크 효과"],exp:"오프라인에서 보고 온라인에서 최저가로 구매하는 패턴이 쇼루밍이다. 옴니채널은 기업의 전략이다."},
+    {sec:1,tp:5,q:"옴니채널 전략에 대한 설명으로 가장 적절한 것은?",answer:"디지털과 물리적 영역이 서로 보완해 매출을 늘리고 비용을 줄인다",wrongs:["오프라인 매장을 모두 없애고 온라인에 집중한다","온라인과 오프라인 채널을 서로 경쟁시킨다","채널마다 회원 체계를 따로 운영한다"],exp:"경쟁 대신 보완으로 시너지를 만드는 전략이다."},
+    {sec:1,tp:5,q:"옴니채널 사례와 내용의 연결이 옳지 않은 것은?",answer:"스타벅스 - 뷰티 인사이더 멤버십 통합",wrongs:["나이키 - 앱·온라인·오프라인을 하나의 회원 체계로 통합","세포라 - 콜스와의 파트너 제휴","스타벅스 - 사이렌 오더와 리워드 통합 운영"],exp:"뷰티 인사이더는 세포라의 멤버십이다."},
+    {sec:1,tp:5,q:"앱으로 미리 주문해 매장에서 픽업하고, 결제와 적립이 하나로 통합된 옴니채널 사례는?",answer:"스타벅스",wrongs:["세포라","노스페이스","포드자동차"],exp:"사이렌 오더와 리워드를 통합 운영하는 스타벅스다."},
+    {sec:1,tp:6,q:"전통 소매점이 정체성 위기를 극복하기 위한 방향으로 가장 적절한 것은?",answer:"집에서 나올 가치가 있는 독특한 경험을 제공한다",wrongs:["인건비를 최대한 줄인다","고객 서비스를 축소한다","온라인보다 가격을 높게 유지한다"],exp:"무리한 인건비·서비스 절감은 온라인의 장점만 강화한다."},
+    {sec:1,tp:6,q:"몰입형 디지털 체험의 사례끼리 묶인 것은?",answer:"노스페이스 VR 남극 캠프, Iconeme 앱",wrongs:["리바이스, 에스티로더","쿠팡, CJ제일제당","AK골프, GS샵"],exp:"두 사례 모두 감성을 자극하는 오프라인 매장의 차별화 사례다."},
+    {sec:1,tp:1,q:"무점포 유통과 점포 유통의 성장에 대한 설명으로 옳은 것은?",answer:"무점포 유통은 두 자릿수로 증가하고 점포 유통은 인구 증가율(2%) 수준이다",wrongs:["점포 유통은 두 자릿수로 증가하고 무점포 유통은 정체되어 있다","두 유통 모두 인구 증가율 수준에 머문다","두 유통 모두 두 자릿수로 증가한다"],exp:"이 격차가 디지털 확산을 가속한다."},
+    {sec:1,tp:5,q:"쇼루밍과 옴니채널의 관계를 가장 바르게 설명한 것은?",answer:"쇼루밍은 소비자의 구매 행동이고, 옴니채널은 이에 대응하는 소매업자의 전략이다",wrongs:["쇼루밍은 기업의 전략이고, 옴니채널은 소비자의 구매 행동이다","둘 다 제조업체와 유통업체 사이의 갈등 유형이다","둘 다 인터넷 쇼핑몰의 구성요소이다"],exp:"소비자가 온·오프라인 경계를 넘나들자(쇼루밍) 소매업자는 두 영역을 보완·통합하는 옴니채널로 대응한다."},
+    {sec:2,tp:7,q:"전통적 경로 갈등이 발생하는 상황으로 가장 적절한 것은?",answer:"제조업체가 자사몰에서 더 낮은 가격으로 직접 판매한다",wrongs:["온·오프라인 마일리지를 일원화한다","오프라인 조직에 관리 수수료를 지급한다","정비 예약 서비스로 딜러 영업을 지원한다"],exp:"자사몰 저가 직판이나 오프라인 판매 제한이 전통적 갈등의 원인이다. 나머지는 갈등을 줄이는 방법이다."},
+    {sec:2,tp:7,q:"쿠팡과 LG생활건강·CJ제일제당 사이 갈등의 핵심 쟁점은?",answer:"납품단가와 주도권",wrongs:["배송 속도","마일리지 적립률","VR 체험 도입"],exp:"대형 플랫폼과의 갈등은 납품단가 및 주도권 갈등이다."},
+    {sec:2,tp:7,q:"본사 직영 온라인몰이 자사 대리점의 매출을 잠식하고 있다. 어떤 유형의 경로 갈등인가?",answer:"내부 경로 갈등",wrongs:["외부 경로 갈등","대형 플랫폼과의 갈등","쇼루밍"],exp:"기업 직판과 온라인/대리점 간의 잠식은 내부 경로 갈등이다."},
+    {sec:2,tp:7,q:"제조업체가 온라인 직판을 시작하자 독립된 제3자 오프라인 유통 파트너가 반발했다. 어떤 유형인가?",answer:"외부 경로 갈등",wrongs:["내부 경로 갈등","옴니채널","네트워크 효과"],exp:"제3자 오프라인 파트너와 제조업체 간의 이해상충은 외부 경로 갈등이다."},
+    {sec:2,tp:8,q:"경로 갈등 완화 전략 두 가지를 바르게 묶은 것은?",answer:"일관된 고객 경험 제공, 오프라인 영업조직 수수료 체계",wrongs:["자사몰 가격 인하, 오프라인 판매 제한","납품단가 인하, 플랫폼 주도권 강화","인건비 절감, 서비스 축소"],exp:"① 마일리지·혜택 일원화(SSF샵), ② 온라인 신규 판매에도 오프라인 조직에 관리 수수료 지급."},
+    {sec:2,tp:8,q:"온라인에서 산 고객과 매장에서 산 고객의 마일리지·혜택을 똑같이 맞추는 조치는 무엇에 해당하는가?",answer:"일관된 고객 경험 제공",wrongs:["오프라인 영업조직 수수료 체계","온라인 유통경로의 차별화","고객에게 판매기능 이전"],exp:"구매처가 달라도 혜택을 일원화해 고객 불쾌감을 해소한다(예: SSF샵)."},
+    {sec:2,tp:8,q:"온라인 신규 판매에 대해서도 오프라인 조직에 관리 수수료를 지급하는 목적은?",answer:"영업 대상을 확대하고 상생을 도모하기 위해",wrongs:["온라인 판매를 억제하기 위해","오프라인 조직을 축소하기 위해","제품 가격을 올리기 위해"],exp:"오프라인 영업조직 수수료 체계의 효과다."},
+    {sec:2,tp:9,q:"포드자동차(ford.com) 사례가 보여 주는 인터넷 경로전략은?",answer:"기존 오프라인 유통경로의 보완",wrongs:["온라인 유통경로의 차별화","직접 생산자 유통경로(D2C)","일관된 고객 경험 제공"],exp:"직접 판매 대신 정비 예약·정보 제공으로 딜러 영업을 지원한다."},
+    {sec:2,tp:9,q:"'온라인 유통경로의 차별화' 전략의 핵심으로 옳은 것은?",answer:"가격·상품·유통 믹스를 분리해 오프라인과의 충돌을 방지한다",wrongs:["오프라인과 같은 제품을 온라인에서 더 싸게 판다","온라인 판매를 하지 않고 딜러를 지원한다","마일리지와 혜택을 일원화한다"],exp:"나이키처럼 온라인에서는 고가격·맞춤형 제품을 제공한다."},
+    {sec:2,tp:8,q:"기업과 관련 개념의 연결이 옳은 것은?",answer:"SSF샵 - 마일리지·혜택 일원화",wrongs:["포드자동차 - 온라인 유통경로의 차별화","리바이스 - 대형 플랫폼과의 갈등","쿠팡 - 전통적 경로 갈등"],exp:"포드는 오프라인 경로의 보완, 리바이스는 전통적 갈등, 쿠팡은 플랫폼 갈등 사례다."},
+    {sec:2,tp:7,q:"경로 갈등이 플랫폼 생태계 전반의 구조적 갈등으로 확대된 배경으로 제시된 것은?",answer:"한국의 온라인 비중이 50.6%를 넘어섰다",wrongs:["카탈로그 판매가 510억 달러를 넘었다","점포 유통이 2% 성장에 머물렀다","10대의 모바일 이용 비율이 85%가 되었다"],exp:"온라인 비중 확대로 쿠팡 같은 대형 플랫폼과의 갈등이 커졌다."},
+    {sec:2,tp:9,q:"오프라인 기업의 인터넷 경로전략인 '보완'과 '차별화'를 가르는 기준으로 가장 적절한 것은?",answer:"온라인에서 제품을 직접 판매하는가",wrongs:["마일리지를 일원화하는가","제3자 파트너가 있는가","플랫폼에 입점하는가"],exp:"보완(포드)은 온라인에서 직접 팔지 않고 딜러를 지원하고, 차별화(나이키)는 믹스를 분리해 온라인에서 다른 제품을 판다."},
+    {sec:2,tp:9,q:"나이키에 대한 설명으로 옳지 않은 것은?",answer:"정비 예약과 정보 제공으로 딜러의 영업을 지원했다",wrongs:["앱·온라인·오프라인을 하나의 회원 체계로 묶었다","믹스를 분리해 온라인에서 고가격·맞춤형 제품을 제공했다","매장 내 바코드 스캔과 당일 픽업을 제공했다"],exp:"딜러 영업 지원은 포드자동차 사례다. 나이키는 옴니채널 사례이자 온라인 차별화 사례다."},
+    {sec:3,tp:10,q:"소매업의 파괴적 기술이 등장한 순서로 옳은 것은?",answer:"백화점 → 우편주문 카탈로그 → 대형 할인점 → 인터넷",wrongs:["우편주문 카탈로그 → 백화점 → 대형 할인점 → 인터넷","백화점 → 대형 할인점 → 우편주문 카탈로그 → 인터넷","대형 할인점 → 백화점 → 우편주문 카탈로그 → 인터넷"],exp:"인터넷은 네 번째 파괴적 신기술이다."},
+    {sec:3,tp:10,q:"소매의 4R 사명에 해당하지 않는 것은?",answer:"적절한 광고",wrongs:["적절한 제품","적절한 장소","적절한 시기"],exp:"4R은 적절한 제품(Product), 장소(Place), 가격(Price), 시기(Time)다."},
+    {sec:3,tp:10,q:"'공간의 혁명'에 대한 설명으로 가장 적절한 것은?",answer:"점포 위치의 제약이 사라져 전 세계를 대상으로 24시간 영업할 수 있다",wrongs:["매장 면적을 넓혀 더 많은 상품을 진열한다","물류창고를 도심 가까이에 짓는다","마네킹 정보를 스마트폰과 연동한다"],exp:"인터넷은 점포 위치의 제약을 없애고 24시간 영업과 가격 유연성을 제공한다."},
+    {sec:3,tp:11,q:"인터넷 쇼핑몰의 형태 분류에 해당하지 않는 것은?",answer:"오프라인 직영몰",wrongs:["단순 광고","특정 상품 전문몰","종합쇼핑몰"],exp:"형태 분류는 단순 광고, 판매 촉진, 전문몰, 종합쇼핑몰이다."},
+    {sec:3,tp:11,q:"쇼핑몰 형태와 예시의 연결이 옳은 것은?",answer:"전문몰 - AK골프",wrongs:["종합쇼핑몰 - AK골프","전문몰 - 인터파크","전문몰 - GS샵"],exp:"AK골프는 전문몰, GS샵·인터파크는 종합쇼핑몰이다."},
+    {sec:3,tp:11,q:"인터넷 쇼핑몰의 4대 핵심 구성요소를 순서대로 나열한 것은?",answer:"상품전시 → 고객주문 → 상품대금 처리 → 상품배송",wrongs:["고객주문 → 상품전시 → 상품배송 → 상품대금 처리","상품전시 → 상품대금 처리 → 고객주문 → 상품배송","상품전시 → 고객주문 → 상품배송 → 상품대금 처리"],exp:"① 상품전시 ② 고객주문 ③ 상품대금 처리 ④ 상품배송."},
+    {sec:3,tp:11,q:"4대 구성요소와 세부 내용의 연결이 옳지 않은 것은?",answer:"고객주문 - 실시간 배송조회",wrongs:["상품전시 - 사진, 명세, 비교 데이터","상품대금 처리 - 카드·간편결제","상품배송 - 실시간 배송조회"],exp:"고객주문은 결제 편의성과 연결된다. 실시간 배송조회는 상품배송이다."},
+    {sec:3,tp:12,q:"인터넷 쇼핑몰 구매과정(그림 11-7)에 등장하는 참여자가 아닌 것은?",answer:"광고대행사",wrongs:["전자지불서버·인증기관","은행·카드사","물류업체"],exp:"참여자는 고객, 쇼핑몰, 전자지불서버·인증기관, 은행·카드사, 생산자, 물류업체 6곳이다."},
+    {sec:3,tp:12,q:"구매과정(그림 11-7)에서 결제 전에 발생하는 단계는?",answer:"신용조회",wrongs:["출하정보 전달","물품배송","물품대금 지급"],exp:"1~6단계(주문·결제 요청, 승인요청, 신용조회, 신용조회 결과, 승인요청 결과, 결제처리 결과)가 결제 전이다."},
+    {sec:3,tp:12,q:"구매과정(그림 11-7)의 결제 후 단계에서 대금이 흘러가는 순서로 옳은 것은?",answer:"고객 → 은행·카드사 → 쇼핑몰 → 생산자",wrongs:["고객 → 쇼핑몰 → 은행·카드사 → 생산자","고객 → 생산자 → 쇼핑몰 → 은행·카드사","은행·카드사 → 고객 → 쇼핑몰 → 생산자"],exp:"10. 대금지급(고객→은행·카드사), 11. 대금지급(은행·카드사→쇼핑몰), 12. 물품대금 지급(쇼핑몰→생산자)."},
+    {sec:3,tp:13,q:"그림 11-8에서 온라인 쇼핑이 전통적인 슈퍼마켓 쇼핑보다 절약해 주는 시간은?",answer:"60분",wrongs:["40분","100분","20분"],exp:"1시간 40분(100분) - 40분 = 60분."},
+    {sec:3,tp:13,q:"그림 11-8의 온라인 쇼핑 단계에 해당하지 않는 것은?",answer:"점포로 이동",wrongs:["개인쇼핑 목록을 조정","'포인트와 클릭' 메뉴로 온라인 쇼핑","쇼핑물 수취 및 쇼핑물 정리"],exp:"점포로 이동은 전통적 슈퍼마켓 쇼핑의 단계다."},
+    {sec:3,tp:14,q:"인터넷 경매가 가격 변동이 잦은 모델에 적합한 이유는?",answer:"메뉴 비용이 낮기 때문",wrongs:["네트워크 효과가 작동하지 않기 때문","재고 유지 비용이 높기 때문","단일 브랜드만 노출하기 때문"],exp:"가격을 바꿀 때 드는 비용·번거로움(메뉴 비용)이 낮다."},
+    {sec:3,tp:14,q:"중고거래 앱의 이용자가 늘수록 살 사람과 팔 물건이 많아져 서비스의 가치가 커진다. 이 현상은?",answer:"네트워크 효과",wrongs:["메뉴 비용","쇼루밍","판매기능 이전"],exp:"사용자가 늘어날수록 혜택이 커지는 것이 네트워크 효과다."},
+    {sec:3,tp:14,q:"가격을 바꾸려면 가격표를 전부 새로 인쇄해 붙여야 하는 부담과 같은 개념은?",answer:"메뉴 비용",wrongs:["네트워크 효과","유통비용 절감","공간의 혁명"],exp:"상품 가격을 변경할 때 발생하는 비용이나 번거로움이 메뉴 비용이다."},
+    {sec:3,tp:14,q:"소셜 커머스 및 SNS 마켓의 특징으로 옳은 것은?",answer:"인맥과 입소문을 활용하고 인플루언서 중심의 공동구매가 활발하다",wrongs:["메뉴 비용이 높아 가격 변동이 거의 없다","수신자 부담 전화로 주문을 받는다","단일 브랜드를 방송으로 노출한다"],exp:"비용 없이 판매를 촉진하는 것이 특징이다."},
+    {sec:3,tp:13,q:"그림 11-8에서 전통적인 슈퍼마켓 쇼핑의 단계별 시간으로 옳지 않은 것은?",answer:"체크아웃 및 지불 - 45분",wrongs:["쇼핑목록 작성 - 10분","점포에서 쇼핑 - 45분","집으로 이동 - 10분"],exp:"체크아웃 및 지불은 15분이다. 45분은 점포에서 쇼핑이다."},
+    {sec:3,tp:12,q:"구매과정(그림 11-7)에서 생산자가 직접 정보를 주고받는 상대만 고른 것은?",answer:"쇼핑몰, 물류업체",wrongs:["고객, 쇼핑몰","은행·카드사, 물류업체","고객, 은행·카드사"],exp:"생산자는 쇼핑몰에서 출하정보(7)와 물품대금(12)을 받고, 물류업체에 상품 출하를 요청(8)한다."},
+  ],
+  // 단답형: accepts 의 첫 번째가 화면에 보이는 정답, 나머지는 허용 표기
+  sa: [
+    {sec:1,tp:5,q:"오프라인에서 상품을 보고 온라인에서 최저가로 구매하는 소비 패턴을 무엇이라 하는가?",accepts:["쇼루밍","showrooming","쇼루밍현상"],exp:"쇼루밍(showrooming)."},
+    {sec:1,tp:5,q:"디지털과 물리적 채널이 서로 보완해 매출 증대와 비용 절감을 얻는 유통 전략은?",accepts:["옴니채널","omnichannel","omni channel","옴니채널전략"],exp:"옴니채널(Omni Channel) 전략."},
+    {sec:1,tp:1,q:"직접 생산자 유통경로의 대표 사례로 제시된 컴퓨터 회사는?",accepts:["델 컴퓨터","델","dell","델컴퓨터"],exp:"델 컴퓨터는 다이렉트 웹페이지에서 맞춤 주문을 받는다."},
+    {sec:1,tp:5,q:"스타벅스가 리워드와 통합 운영하는 앱 사전 주문 서비스의 이름은?",accepts:["사이렌 오더","사이렌오더","siren order"],exp:"사이렌 오더."},
+    {sec:1,tp:5,q:"세포라가 통합한 멤버십의 이름은?",accepts:["뷰티 인사이더","뷰티인사이더","beauty insider"],exp:"뷰티 인사이더 멤버십."},
+    {sec:1,tp:5,q:"세포라가 제휴한 파트너 기업은?",accepts:["콜스","kohls","kohl's","콜스백화점"],exp:"콜스(Kohl's)와 제휴해 확장형 옴니채널을 실현했다."},
+    {sec:1,tp:4,q:"부품검색·주문·대금지불·선적회사 연계를 웹에서 직접 처리하게 한 사례 기업은?",accepts:["마샬공업","마샬"],exp:"'영업사원 수준의 동등한 서비스 제공'의 사례다."},
+    {sec:1,tp:6,q:"매장에 VR 남극 캠프 체험을 도입한 브랜드는?",accepts:["노스페이스","더노스페이스","north face","the north face"],exp:"몰입형 디지털 체험 사례다."},
+    {sec:1,tp:6,q:"매장 마네킹의 정보를 스마트폰과 연동해 주는 앱의 이름은?",accepts:["Iconeme","iconeme","아이코님","아이코네미","아이코넴"],exp:"Iconeme 앱."},
+    {sec:1,tp:1,q:"카탈로그 유통은 1992년에 몇 억 달러 이상을 판매했는가? (숫자)",accepts:["510","510억","510억달러"],exp:"510억 달러 이상."},
+    {sec:1,tp:1,q:"점포 유통의 성장률은 인구 증가율 수준인 몇 %에 머물러 있는가? (숫자)",accepts:["2","2%","2퍼센트"],exp:"인구 증가율(2%) 수준."},
+    {sec:1,tp:2,q:"그림 11-2에서 20대와 30대의 온라인 쇼핑 이용률은 몇 %인가? (숫자)",accepts:["100","100%"],exp:"20대 100, 30대 100."},
+    {sec:1,tp:2,q:"그림 11-2에서 70대 이상의 온라인 쇼핑 이용률은 몇 %인가? (숫자)",accepts:["18.3","18.3%"],exp:"70대 이상 18.3%로 가장 낮다."},
+    {sec:1,tp:2,q:"그림 11-3에서 모바일 이용 비율이 가장 높은 연령대는?",accepts:["10대","10","십대"],exp:"10대 85%."},
+    {sec:1,tp:5,q:"온라인 주문 상품을 매장 앞에서 차에 탄 채 받는 방식으로, 세포라 사례에 등장하는 것은?",accepts:["커브사이드 픽업","커브사이드픽업","커브사이드","curbside pickup"],exp:"커브사이드 픽업."},
+    {sec:1,tp:3,q:"고객이 웹에서 직접 제품 사양을 결정하고 비교하게 하는 인터넷의 역할은? ('고객에게 ○○○○ 이전')",accepts:["판매기능","판매기능이전","고객에게판매기능이전","판매 기능"],exp:"고객에게 판매기능 이전."},
+    {sec:2,tp:7,q:"기업 직판과 온라인/대리점 간의 잠식을 뜻하는 경로 갈등 유형은?",accepts:["내부 경로 갈등","내부경로갈등","내부갈등","내부"],exp:"내부 경로 갈등."},
+    {sec:2,tp:7,q:"제3자 오프라인 파트너와 제조업체 간 이해상충을 뜻하는 경로 갈등 유형은?",accepts:["외부 경로 갈등","외부경로갈등","외부갈등","외부"],exp:"외부 경로 갈등."},
+    {sec:2,tp:8,q:"마일리지·혜택 일원화의 예로 제시된 쇼핑몰은?",accepts:["SSF샵","ssf샵","ssf","ssfshop","ssf숍"],exp:"SSF샵."},
+    {sec:2,tp:9,q:"온라인에서 직접 판매하지 않고 정비 예약·정보 제공으로 딜러를 지원한 자동차 기업은?",accepts:["포드자동차","포드","ford","포드 자동차"],exp:"포드자동차(ford.com)."},
+    {sec:2,tp:7,q:"LG생활건강·CJ제일제당과 납품단가·주도권 갈등을 빚은 플랫폼은?",accepts:["쿠팡","coupang"],exp:"쿠팡."},
+    {sec:2,tp:7,q:"한국의 온라인 비중이 넘어선 수치는 몇 %인가? (숫자)",accepts:["50.6","50.6%"],exp:"50.6%."},
+    {sec:2,tp:9,q:"믹스를 분리해 온라인에서 고가격·맞춤형 제품을 제공한 '온라인 유통경로의 차별화' 사례 기업은?",accepts:["나이키","nike"],exp:"나이키."},
+    {sec:3,tp:10,q:"인터넷은 소매업에서 몇 번째 파괴적 신기술인가? (숫자)",accepts:["4","4번째","네번째","넷째","네 번째"],exp:"백화점, 우편주문 카탈로그, 대형 할인점에 이은 네 번째."},
+    {sec:3,tp:10,q:"소매의 4R 중 Product, Place, Price를 제외한 나머지 하나는?",accepts:["Time","time","타임","시기","적절한시기","시간"],exp:"적절한 시기(Time)."},
+    {sec:3,tp:11,q:"인터넷 쇼핑몰 4대 핵심 구성요소 중 첫 번째는?",accepts:["상품전시","상품 전시"],exp:"상품전시 → 고객주문 → 상품대금 처리 → 상품배송."},
+    {sec:3,tp:11,q:"인터넷 쇼핑몰 4대 핵심 구성요소 중 세 번째는?",accepts:["상품대금 처리","상품대금처리","대금처리","상품대금"],exp:"상품전시 → 고객주문 → 상품대금 처리 → 상품배송."},
+    {sec:3,tp:11,q:"특정 상품 전문몰의 예로 제시된 쇼핑몰은?",accepts:["AK골프","ak골프","에이케이골프"],exp:"AK골프."},
+    {sec:3,tp:13,q:"그림 11-8에서 전통적인 슈퍼마켓 쇼핑의 총 소비시간은 몇 분인가? (숫자)",accepts:["100","100분","1시간40분"],exp:"1시간 40분 = 100분."},
+    {sec:3,tp:13,q:"그림 11-8에서 온라인 쇼핑의 총 소비시간은 몇 분인가? (숫자)",accepts:["40","40분"],exp:"5 + 20 + 15 = 40분."},
+    {sec:3,tp:12,q:"인터넷 쇼핑몰 구매과정(그림 11-7)은 모두 몇 단계인가? (숫자)",accepts:["12","12단계"],exp:"1~6 결제 전, 7~12 결제 후로 총 12단계."},
+    {sec:3,tp:12,q:"구매과정에서 쇼핑몰이 승인요청을 보내는 곳은?",accepts:["전자지불서버·인증기관","전자지불서버","인증기관","전자지불서버인증기관"],exp:"2단계: 쇼핑몰 → 전자지불서버·인증기관."},
+    {sec:3,tp:12,q:"구매과정에서 고객에게 물품을 배송하는 주체는?",accepts:["물류업체","물류","물류회사"],exp:"9단계: 물류업체 → 고객."},
+    {sec:3,tp:14,q:"상품 가격을 변경할 때 발생하는 비용이나 번거로움을 뜻하는 용어는?",accepts:["메뉴 비용","메뉴비용","menu cost"],exp:"메뉴 비용(menu cost)."},
+    {sec:3,tp:14,q:"어떤 사람의 수요가 다른 사람들의 수요에 의해 영향을 받는 효과는?",accepts:["네트워크 효과","네트워크효과","network effect"],exp:"네트워크 효과(network effect)."},
+    {sec:3,tp:14,q:"SNS 마켓에서 인플루언서를 중심으로 활발히 이루어지는 거래 형태는?",accepts:["공동구매","공구"],exp:"공동구매."},
+  ],
+  // 사례 ↔ 개념. group 이 같은 사례끼리는 서로의 오답 보기로 쓰지 않는다
+  cases: [
+    {sec:1,tp:1,case:"전자랜드·하이마트·할인점",concept:"소매상점 유통경로"},
+    {sec:1,tp:1,case:"델 컴퓨터의 다이렉트 웹페이지",concept:"직접 생산자 유통경로(D2C)"},
+    {sec:1,tp:4,case:"마샬공업의 웹 부품검색·주문·대금지불",concept:"영업사원 수준의 동등한 서비스 제공"},
+    {sec:1,tp:5,case:"스타벅스 사이렌 오더",concept:"옴니채널"},
+    {sec:1,tp:5,case:"세포라의 뷰티 인사이더·콜스 제휴",concept:"옴니채널"},
+    {sec:1,tp:5,case:"나이키의 통합 회원 체계·당일 픽업",concept:"옴니채널",group:"나이키"},
+    {sec:1,tp:6,case:"노스페이스의 VR 남극 캠프",concept:"몰입형 디지털 체험"},
+    {sec:1,tp:6,case:"Iconeme 앱의 마네킹 정보 연동",concept:"몰입형 디지털 체험"},
+    {sec:2,tp:7,case:"리바이스·에스티로더",concept:"전통적 경로 갈등"},
+    {sec:2,tp:7,case:"쿠팡과 LG생활건강·CJ제일제당",concept:"대형 플랫폼과의 갈등"},
+    {sec:2,tp:8,case:"SSF샵의 마일리지·혜택 일원화",concept:"일관된 고객 경험 제공"},
+    {sec:2,tp:9,case:"포드자동차(ford.com)의 정비 예약·정보 제공",concept:"기존 오프라인 유통경로의 보완"},
+    {sec:2,tp:9,case:"나이키의 온라인 전용 고가격·맞춤형 제품",concept:"온라인 유통경로의 차별화",group:"나이키"},
+    {sec:3,tp:11,case:"AK골프",concept:"전문몰"},
+    {sec:3,tp:11,case:"GS샵·인터파크",concept:"종합쇼핑몰"},
+    {sec:3,tp:14,case:"이베이·당근마켓",concept:"인터넷 경매"},
+  ],
+  // 용어 ↔ 정의
+  terms: [
+    {sec:1,tp:5,term:"쇼루밍",def:"오프라인에서 상품을 보고 온라인에서 최저가를 검색해 구매하는 소비 패턴"},
+    {sec:1,tp:5,term:"옴니채널",def:"디지털과 물리적 영역이 서로를 보완해 매출을 늘리고 비용을 줄이는 전략"},
+    {sec:1,tp:1,term:"온라인 중간상",def:"모든 상표의 가격과 특성을 비교·제시하는 정보 중개자"},
+    {sec:1,tp:1,term:"직접 생산자 유통경로(D2C)",def:"생산자의 웹페이지에서 원하는 사양을 맞춤 주문하며 1개 브랜드만 노출되는 경로"},
+    {sec:1,tp:1,term:"카탈로그 유통경로",def:"사양과 가격을 검토한 뒤 수신자 부담 전화로 주문하는 경로"},
+    {sec:1,tp:1,term:"TV 홈쇼핑 유통경로",def:"단일 브랜드와 가격만 노출되어 즉시 결정을 강요받는 경로"},
+    {sec:1,tp:1,term:"소매상점 유통경로",def:"여러 회사 제품을 취급하는 오프라인 매장을 방문해 직접 보고 구매하는 경로"},
+    {sec:1,tp:3,term:"고객에게 판매기능 이전",def:"고객이 웹에서 직접 제품 사양을 결정하고 비교하게 하는 것"},
+    {sec:1,tp:3,term:"유통비용 절감",def:"공급업자의 참여 비용을 0에 가깝게 줄이고 중간상을 해체하는 인터넷의 역할"},
+    {sec:1,tp:3,term:"신속하고 정확한 거래",def:"B2B·신선식품·의약품 공급에서 시간과 거리의 장벽을 최소화하는 인터넷의 역할"},
+    {sec:1,tp:4,term:"영업사원 수준의 동등한 서비스 제공",def:"부품검색·주문·대금지불·선적회사 연계를 웹에서 직접 처리하게 하는 서비스"},
+    {sec:1,tp:4,term:"개인 맞춤화 및 충성도 제고",def:"탐색 경로·리뷰·선호도를 추적·분석해 개인별 추천을 제공하는 서비스"},
+    {sec:1,tp:4,term:"저렴한 비용의 가치 있는 정보 제공",def:"FAQ·사용자 서평·전문가 비평을 공유해 구매 결정을 돕는 서비스"},
+    {sec:1,tp:6,term:"몰입형 디지털 체험",def:"VR이나 앱 연동으로 매장에서 감성을 자극하는 경험을 제공하는 차별화"},
+    {sec:2,tp:7,term:"내부 경로 갈등",def:"기업 직판과 온라인/대리점 간의 잠식"},
+    {sec:2,tp:7,term:"외부 경로 갈등",def:"제3자 오프라인 파트너와 제조업체 간의 이해상충"},
+    {sec:2,tp:8,term:"일관된 고객 경험 제공",def:"구매처가 달라도 마일리지와 혜택을 일원화하는 갈등 완화 전략"},
+    {sec:2,tp:8,term:"오프라인 영업조직 수수료 체계",def:"온라인 신규 판매에도 오프라인 조직에 관리 수수료를 지급하는 갈등 완화 전략"},
+    {sec:2,tp:9,term:"기존 오프라인 유통경로의 보완",def:"온라인에서 직접 판매하지 않고 정보 제공 등으로 딜러 영업을 지원하는 전략"},
+    {sec:2,tp:9,term:"온라인 유통경로의 차별화",def:"가격·상품·유통 믹스를 분리해 오프라인과의 충돌을 피하는 전략"},
+    {sec:3,tp:14,term:"메뉴 비용",def:"상품 가격을 변경할 때 발생하는 비용이나 번거로움"},
+    {sec:3,tp:14,term:"네트워크 효과",def:"어떤 사람의 수요가 다른 사람들의 수요에 의해 영향을 받는 효과"},
+    {sec:3,tp:10,term:"공간의 혁명",def:"점포 위치의 제약이 사라져 전 세계를 대상으로 24시간 영업이 가능해진 것"},
+    {sec:3,tp:11,term:"전문몰",def:"특정 상품만 취급하는 인터넷 쇼핑몰"},
+    {sec:3,tp:11,term:"종합쇼핑몰",def:"다양한 상품을 함께 취급하는 인터넷 쇼핑몰"},
+    {sec:3,tp:14,term:"인터넷 경매",def:"메뉴 비용이 낮아 가격 변동이 잦은 모델에 적합한 거래 방식"},
+    {sec:3,tp:14,term:"소셜 커머스",def:"인맥과 입소문을 활용해 비용 없이 판매를 촉진하는 거래 방식"},
+    {sec:3,tp:10,term:"소매의 4R",def:"적절한 제품·장소·가격·시기를 만족시키려는 소매의 사명"},
+  ],
+  // 선택 항목: 순서(sequences), 그림·표 수치(figures), 특징→분류(features), 구성요소↔세부(pairs)
+  extras: {
+    sequences: [
+      {sec:3,tp:12,name:"구매과정 12단계",label:"인터넷 쇼핑몰 구매과정(그림 11-7)",short:"구매과정(그림 11-7)",word:"구매과정",steps:[{from:"고객",to:"쇼핑몰",text:"상품검색·주문·결제 요청"},{from:"쇼핑몰",to:"전자지불서버·인증기관",text:"승인요청"},{from:"전자지불서버·인증기관",to:"은행·카드사",text:"신용조회"},{from:"은행·카드사",to:"전자지불서버·인증기관",text:"신용조회 결과"},{from:"전자지불서버·인증기관",to:"쇼핑몰",text:"승인요청 결과"},{from:"쇼핑몰",to:"고객",text:"결제처리 결과"},{from:"쇼핑몰",to:"생산자",text:"출하정보"},{from:"생산자",to:"물류업체",text:"상품 출하 요청"},{from:"물류업체",to:"고객",text:"물품배송"},{from:"고객",to:"은행·카드사",text:"대금지급"},{from:"은행·카드사",to:"쇼핑몰",text:"대금지급"},{from:"쇼핑몰",to:"생산자",text:"물품대금 지급"}],phases:[{name:"결제 전",upto:6,note:"파란 선"},{name:"결제 후",upto:12,note:"빨간 선"}]},
+    ],
+    figures: [
+      {sec:1,tp:2,label:"그림 11-2(연령대별 온라인 쇼핑 이용률)",unit:"%",rows:[{name:"12~19세",value:75.6},{name:"20대",value:100},{name:"30대",value:100},{name:"40대",value:99.7},{name:"50대",value:85.7},{name:"60대",value:48.5},{name:"70대 이상",value:18.3}]},
+      {sec:1,tp:2,label:"그림 11-3(온라인에서 모바일 이용 비율)",unit:"%",rows:[{name:"10대",value:85},{name:"20대",value:76},{name:"30대",value:70},{name:"40대",value:72},{name:"50대",value:66}]},
+      {sec:3,tp:13,label:"그림 11-8",unit:"분",ask:"{label}에서 {group}의 '{name}' 단계에 걸리는 시간은?",exp:"전통적 쇼핑: 목록 작성 10, 점포로 이동 10, 점포에서 쇼핑 45, 체크아웃·지불 15, 집으로 이동 10, 정리 10 = 100분. 온라인 쇼핑: 목록 조정 5, 온라인 쇼핑 20, 수취·정리 15 = 40분.",rows:[{group:"전통적인 슈퍼마켓 쇼핑",name:"쇼핑목록 작성",value:10},{group:"전통적인 슈퍼마켓 쇼핑",name:"점포로 이동",value:10},{group:"전통적인 슈퍼마켓 쇼핑",name:"점포에서 쇼핑",value:45},{group:"전통적인 슈퍼마켓 쇼핑",name:"체크아웃 및 지불",value:15},{group:"전통적인 슈퍼마켓 쇼핑",name:"집으로 이동",value:10},{group:"전통적인 슈퍼마켓 쇼핑",name:"쇼핑물을 정리",value:10},{group:"온라인 쇼핑",name:"개인쇼핑 목록을 조정",value:5},{group:"온라인 쇼핑",name:"'포인트와 클릭' 메뉴로 온라인 쇼핑",value:20},{group:"온라인 쇼핑",name:"쇼핑물 수취 및 쇼핑물 정리",value:15}]},
+    ],
+    features: [
+      {sec:1,tp:1,noun:"유통경로",categories:["소매상점","카탈로그","TV 홈쇼핑","직접 생산자(D2C)","온라인 중간상"],items:[{cat:0,text:"브랜드를 직접 보고 만져볼 수 있다"},{cat:0,text:"판매원에게 전문적인 정보와 조언을 들을 수 있다"},{cat:0,text:"전자랜드, 하이마트, 할인점이 예시이다"},{cat:1,text:"수신자 부담 전화로 주문한다"},{cat:1,text:"소매시설 임대나 재고 유지 비용이 없어 소매상보다 저렴하다"},{cat:1,text:"1992년에 510억 달러 이상 판매되었다"},{cat:1,text:"주말과 밤에도 전화 서비스를 이용할 수 있다"},{cat:2,text:"단일 브랜드와 가격만 노출되어 즉시 결정을 강요받는다"},{cat:2,text:"상품 특성 파악과 주문은 쉽지만 비교쇼핑이 어렵다"},{cat:3,text:"델 컴퓨터처럼 다이렉트 웹페이지에서 사양을 맞춤 주문한다"},{cat:3,text:"맞춤형 탑재가 가능하지만 1개 브랜드만 노출된다"},{cat:4,text:"모든 상표의 가격과 특성을 비교·제시한다"},{cat:4,text:"광고요금, 구독요금, 사용 건당 요금으로 수익을 올린다"},{cat:4,text:"정보 중개 역할을 수행한다"}]},
+    ],
+    pairs: [
+      {sec:3,tp:11,label:"인터넷 쇼핑몰의 4대 핵심 구성요소",short:"4대 핵심 구성요소",exp:"상품전시(사진·명세·비교 데이터), 고객주문(결제 편의성), 상품대금 처리(카드·간편결제), 상품배송(실시간 배송조회).",items:[{name:"상품전시",detail:"사진, 명세, 비교 데이터"},{name:"고객주문",detail:"결제 편의성"},{name:"상품대금 처리",detail:"카드·간편결제"},{name:"상품배송",detail:"실시간 배송조회"}]},
+    ],
+  },
+};
+/* PACK-END */
+
+// ===== 팩 검사: 형식이 맞는지 확인하고 { errors, warnings } 를 돌려준다 =====
+function validatePack(P) {
+  const errors = [], warnings = [], E = m => errors.push(m), W = m => warnings.push(m);
+  ["id", "brand", "title"].forEach(k => { if (!P[k] || typeof P[k] !== "string") E("필수 항목 누락: " + k); });
+  ["sections", "topics"].forEach(k => { if (!P[k] || !Object.keys(P[k]).length) E("필수 항목 누락: " + k); });
+  ["ox", "mc", "sa"].forEach(k => { if (!Array.isArray(P[k])) E("필수 항목 누락: " + k + " (배열)"); });
+  if (errors.length) return { errors, warnings };
+  const secs = Object.keys(P.sections).map(Number), tps = Object.keys(P.topics).map(Number);
+  secs.forEach(s => { if (!P.sections[s].name) E("sections[" + s + "]: name 누락"); });
+  tps.forEach(t => { const x = P.topics[t]; ["name", "what", "fix"].forEach(k => { if (!x[k]) E("topics[" + t + "]: " + k + " 누락"); }); if (!secs.includes(x.sec)) E("topics[" + t + "]: 없는 sec " + x.sec); });
+  const where = (name, i, x, need) => {
+    need.forEach(k => { if (x[k] === undefined || x[k] === "" || x[k] === null) E(name + "[" + i + "]: " + k + " 누락"); });
+    if (!secs.includes(x.sec)) E(name + "[" + i + "]: 없는 sec " + x.sec);
+    if (!tps.includes(x.tp)) E(name + "[" + i + "]: 없는 tp " + x.tp);
+    else if (P.topics[x.tp].sec !== x.sec) E(name + "[" + i + "]: tp " + x.tp + " 는 sec " + P.topics[x.tp].sec + " 소속인데 문항은 sec " + x.sec);
+  };
+  const seenKey = {};
+  P.ox.forEach((o, i) => {
+    where("ox", i, o, ["key", "text", "exp"]);
+    if (o.truth !== 0 && o.truth !== 1 && o.truth !== true && o.truth !== false) E("ox[" + i + "]: truth 는 1 또는 0");
+    const id = o.key + "|" + (o.truth ? 1 : 0), first = seenKey[o.key];
+    if (seenKey[id] !== undefined) E("ox[" + i + "]: key '" + o.key + "' 에 " + (o.truth ? "참" : "거짓") + " 진술이 2개 이상 (ox[" + seenKey[id] + "] 와 중복)");
+    seenKey[id] = i;
+    if (first && (first.sec !== o.sec || first.tp !== o.tp)) E("ox[" + i + "]: key '" + o.key + "' 가 서로 다른 sec/tp 에 쓰임");
+    seenKey[o.key] = seenKey[o.key] || o;
+  });
+  secs.forEach(s => { const t = P.ox.filter(o => o.sec === s && o.truth).length, f = P.ox.filter(o => o.sec === s && !o.truth).length; if (t < 3 || f < 3) E("sec " + s + ": OX 참 " + t + "개·거짓 " + f + "개 (각 3개 이상 필요)"); });
+  P.mc.forEach((m, i) => {
+    where("mc", i, m, ["q", "answer", "exp"]);
+    if (!Array.isArray(m.wrongs) || !m.wrongs.length) return E("mc[" + i + "]: wrongs 누락");
+    if (m.wrongs.includes(m.answer)) E("mc[" + i + "]: 정답이 오답 목록에 들어 있음");
+    if (new Set(m.wrongs).size !== m.wrongs.length) E("mc[" + i + "]: 보기 중복");
+    if (m.wrongs.length !== 3) W("mc[" + i + "]: 오답이 " + m.wrongs.length + "개 (3개 권장)");
+  });
+  P.sa.forEach((s, i) => { where("sa", i, s, ["q", "exp"]); if (!Array.isArray(s.accepts) || !s.accepts.length) E("sa[" + i + "]: accepts 누락"); else if (s.accepts.length < 2) W("sa[" + i + "]: 허용 답이 1개뿐"); });
+  (P.cases || []).forEach((c, i) => where("cases", i, c, ["case", "concept"]));
+  if ((P.cases || []).length && new Set(P.cases.map(c => c.concept)).size < 4) W("cases: 서로 다른 개념이 4개 미만이라 사례 문제를 만들지 않음");
+  (P.terms || []).forEach((t, i) => where("terms", i, t, ["term", "def"]));
+  if ((P.terms || []).length && P.terms.length < 4) W("terms: 4개 미만이라 용어 문제를 만들지 않음");
+  const ex = P.extras || {};
+  (ex.sequences || []).forEach((s, i) => { where("extras.sequences", i, s, ["name", "label"]); if (!Array.isArray(s.steps) || s.steps.length < 4) E("extras.sequences[" + i + "]: steps 4개 이상 필요"); else s.steps.forEach((x, j) => { if (!x.text) E("extras.sequences[" + i + "].steps[" + j + "]: text 누락"); }); });
+  (ex.figures || []).forEach((f, i) => { where("extras.figures", i, f, ["label"]); if (!Array.isArray(f.rows) || new Set(f.rows.map(r => r.value)).size < 2) E("extras.figures[" + i + "]: 서로 다른 값이 2개 이상 필요"); });
+  (ex.features || []).forEach((f, i) => { where("extras.features", i, f, []); if (!Array.isArray(f.categories) || f.categories.length < 2) return E("extras.features[" + i + "]: categories 2개 이상 필요"); (f.items || []).forEach((x, j) => { if (!(x.cat >= 0 && x.cat < f.categories.length) || !x.text) E("extras.features[" + i + "].items[" + j + "]: cat/text 확인"); }); });
+  (ex.pairs || []).forEach((p, i) => { where("extras.pairs", i, p, ["label"]); if (!Array.isArray(p.items) || p.items.length < 3) E("extras.pairs[" + i + "]: items 3개 이상 필요"); });
+  return { errors, warnings };
+}
+// 검사 결과: 콘솔에 목록, 오류가 있으면 처음 화면 맨 위에 한 줄
+const PACK_CHECK = validatePack(PACK);
+if (typeof console !== "undefined" && (PACK_CHECK.errors.length || PACK_CHECK.warnings.length)) {
+  PACK_CHECK.errors.forEach(m => console.error("[팩 오류] " + m));
+  PACK_CHECK.warnings.forEach(m => console.warn("[팩 주의] " + m));
+}
+if (typeof document !== "undefined" && PACK_CHECK.errors.length) {
+  const w = document.getElementById("h-warn");
+  if (w) { w.hidden = false; w.textContent = "문제 팩에 오류 " + PACK_CHECK.errors.length + "건이 있습니다. 첫 번째: " + PACK_CHECK.errors[0] + " (전체 목록은 개발자 도구 콘솔)"; }
+}
+
+// ===== 문제 생성 엔진 (PACK 만 읽는다. 문서가 바뀌어도 이 아래는 고치지 않는다) =====
+const rnd = n => Math.floor(Math.random() * n);
+const pick = a => a[rnd(a.length)];
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = rnd(i + 1); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const TOPICS = PACK.topics, SECS = Object.keys(PACK.sections).map(Number), UNIT = PACK.unit || "절";
+const SEC_NAME = {}; SECS.forEach(s => { SEC_NAME[s] = PACK.sections[s].name; });
+const secShort = s => PACK.sections[s].short || (s + UNIT);
+const X = PACK.extras || {}, SEQ = X.sequences || [], FIGS = X.figures || [], FEATS = X.features || [], PAIRS = X.pairs || [];
+const CASES = PACK.cases || [], TERMS = PACK.terms || [];
+const inSec = (x, sec) => !sec || x.sec === sec;
+// 받침 유무에 따라 조사 고르기: josa("사과", "과", "와") → "사과와"
+const josa = (w, a, b) => { const c = String(w).charCodeAt(String(w).length - 1); return w + (c >= 0xac00 && c <= 0xd7a3 ? ((c - 0xac00) % 28 ? a : b) : a); };
+const fill = (t, o) => t.replace(/\{(\w+)\}/g, (m, k) => (o[k] === undefined ? "" : o[k]));
+
+// 정답 1개 + 오답 n개 → 섞인 객관식
+function mkMC(sec, key, q, ctx, correct, wrongs, exp, optExp) {
+  const opts = shuffle([{ t: correct, c: 1 }].concat(wrongs.map(w => ({ t: w, c: 0 }))));
+  return { type: "mc", sec, key, q, ctx: ctx || "", opts: opts.map(o => ({ t: o.t, e: optExp ? optExp[o.t] : "" })), ans: opts.findIndex(o => o.c), exp };
+}
+// 순서 고정 객관식
+function mkFixed(sec, key, q, ctx, options, ansIdx, exp) {
+  return { type: "mc", sec, key, fixed: true, q, ctx: ctx || "", opts: options.map(t => ({ t, e: "" })), ans: ansIdx, exp };
+}
+const qStatic = i => { const m = PACK.mc[i]; return mkMC(m.sec, "mc" + i, m.q, "", m.answer, m.wrongs, m.exp); };
+const qOX = i => { const o = PACK.ox[i]; return { type: "ox", sec: o.sec, key: "ox" + i, q: o.text, ctx: "", opts: [{ t: "O (옳다)", e: "" }, { t: "X (옳지 않다)", e: "" }], ans: o.truth ? 0 : 1, exp: o.exp, fixed: true }; };
+const qSA = i => { const s = PACK.sa[i]; return { type: "sa", sec: s.sec, key: "sa" + i, q: s.q, ctx: "", accepts: s.accepts, ansText: s.accepts[0], exp: s.exp }; };
+
+// 조합형: 옳은 것 / 옳지 않은 것 고르기 (OX 진술을 조합). 같은 key 의 진술은 한 문제에 같이 나오지 않는다
+function comboPick(sec, neg) {
+  const pool = PACK.ox.map((o, i) => ({ o, i })).filter(x => x.o.sec === sec);
+  const T = shuffle(pool.filter(x => x.o.truth)), F = shuffle(pool.filter(x => !x.o.truth));
+  for (const first of (neg ? F : T)) {
+    const used = new Set([first.o.key]), chosen = [first];
+    for (const x of (neg ? T : F)) { if (chosen.length >= 4) break; if (used.has(x.o.key)) continue; used.add(x.o.key); chosen.push(x); }
+    if (chosen.length === 4) return chosen;
+  }
+  return null;
+}
+const COMBO_SECS = SECS.filter(s => comboPick(s, true) && comboPick(s, false));
+function qCombo(sec, neg) {
+  if (!COMBO_SECS.includes(sec)) { const w = []; COMBO_SECS.forEach(s => { const n = PACK.ox.filter(o => o.sec === s).length; for (let i = 0; i < n; i++) w.push(s); }); sec = pick(w); }
+  const chosen = comboPick(sec, neg), answer = chosen[0], optExp = {};
+  chosen.forEach(x => { optExp[x.o.text] = (x.o.truth ? "옳은 설명. " : "틀린 설명. ") + x.o.exp; });
+  const q = SEC_NAME[sec].split(" ")[0] + " 내용에 대한 설명으로 " + (neg ? "옳지 않은 것은?" : "옳은 것은?");
+  const key = "cb" + (neg ? "n" : "p") + chosen.map(x => x.i).sort((a, b) => a - b).join("-");
+  return mkMC(sec, key, q, "", answer.o.text, chosen.slice(1).map(x => x.o.text), answer.o.exp, optExp);
+}
+
+// 사례 ↔ 개념. group 이 같은 사례(와 그 개념)는 서로의 오답 보기로 쓰지 않는다
+const groupConcepts = g => CASES.filter(x => x.group === g).map(x => x.concept);
+function qCase(sec, rev) {
+  const c = pick(CASES.filter(x => inSec(x, sec))), ci = CASES.indexOf(c);
+  if (!rev) {
+    const skip = c.group ? groupConcepts(c.group) : [];
+    const others = [...new Set(CASES.map(x => x.concept))].filter(k => k !== c.concept && !skip.includes(k));
+    return mkMC(c.sec, "case" + ci, "다음 사례와 가장 관련이 깊은 개념은?", c.case, c.concept, shuffle(others).slice(0, 3), "'" + c.case + "' 사례는 '" + c.concept + "'의 예로 제시되었다.");
+  }
+  const seen = new Set([c.concept]), wrongs = [], we = {};
+  for (const x of shuffle(CASES)) {
+    if (wrongs.length >= 3) break;
+    if (seen.has(x.concept)) continue;
+    if (x.group && groupConcepts(x.group).includes(c.concept)) continue;
+    seen.add(x.concept); wrongs.push(x.case); we[x.case] = "'" + x.concept + "'의 사례다.";
+  }
+  we[c.case] = "'" + c.concept + "'의 사례가 맞다.";
+  return mkMC(c.sec, "caser" + ci, "다음 개념의 사례로 제시된 것은?", c.concept, c.case, wrongs, "'" + c.concept + "'의 사례는 '" + c.case + "'이다.", we);
+}
+
+function qTerm(sec, rev) {
+  const t = pick(TERMS.filter(x => inSec(x, sec))), ti = TERMS.indexOf(t);
+  const others = shuffle(TERMS.filter(x => x !== t)).slice(0, 3);
+  if (!rev) return mkMC(t.sec, "term" + ti, "다음 설명에 해당하는 것은?", t.def, t.term, others.map(x => x.term), "'" + t.term + "': " + t.def + ".");
+  const we = {}; others.forEach(x => { we[x.def] = "'" + x.term + "'에 대한 설명이다."; }); we[t.def] = "'" + t.term + "'에 대한 설명이 맞다.";
+  return mkMC(t.sec, "termr" + ti, "'" + t.term + "'에 대한 설명으로 옳은 것은?", "", t.def, others.map(x => x.def), "'" + t.term + "': " + t.def + ".", we);
+}
+
+// extras 문제의 key: 첫 번째 묶음은 꼬리표 없이, 두 번째부터 "@번호"
+const tail = k => (k ? "@" + k : "");
+const setOf = k => { const m = String(k).match(/@(\d+)$/); return m ? Number(m[1]) : 0; };
+
+// 순서(sequences): 몇 단계인지, 누가 누구에게, 다음 단계, 어느 구간인지
+function qStep(v, sec) {
+  const cand = SEQ.filter(x => inSec(x, sec)), S = pick(cand.length ? cand : SEQ), k = SEQ.indexOf(S), st = S.steps, n = st.length;
+  const hasDir = st.every(s => s.from && s.to), hasPhase = (S.phases || []).length >= 2;
+  const label = i => st[i].text + (hasDir ? " (" + st[i].from + " → " + st[i].to + ")" : "");
+  const vs = [0, 2].concat(hasDir ? [1] : [], hasPhase ? [3] : []);
+  if (v === undefined || !vs.includes(v)) v = pick(vs);
+  const all = (S.word || S.name) + ": " + st.map((s, i) => (i + 1) + "." + s.text).join(" → ");
+  if (v === 0) {
+    const i = rnd(n), wrongs = shuffle([...Array(n).keys()].filter(j => j !== i && label(j) !== label(i))).slice(0, 3).map(label);
+    return mkMC(S.sec, "st0-" + i + tail(k), S.label + "에서 " + (i + 1) + "단계에 해당하는 것은?", "", label(i), wrongs, (i + 1) + "단계는 " + label(i) + "이다. " + all);
+  }
+  if (v === 1) {
+    const i = rnd(n), ok = st[i].from + " → " + st[i].to;
+    const pairs = [...new Set(st.map(s => s.from + " → " + s.to))].filter(p => p !== ok);
+    return mkMC(S.sec, "st1-" + i + tail(k), (S.short || S.label) + "의 " + (i + 1) + "단계 '" + st[i].text + "'은(는) 누가 누구에게 보내는가?", "", ok, shuffle(pairs).slice(0, 3), (i + 1) + "단계 " + st[i].text + ": " + ok + ".");
+  }
+  if (v === 2) {
+    const i = rnd(n - 1), wrongs = shuffle([...Array(n).keys()].filter(j => j !== i + 1 && j !== i && label(j) !== label(i + 1))).slice(0, 3).map(label);
+    return mkMC(S.sec, "st2-" + i + tail(k), (S.short || S.label) + "에서 다음 단계 바로 뒤에 이어지는 단계는?", (i + 1) + "단계: " + label(i), label(i + 1), wrongs, (i + 2) + "단계는 " + label(i + 1) + "이다. " + all);
+  }
+  const i = rnd(n), ph = S.phases, names = ph.map(p => p.name);
+  const q = (S.short || S.label) + "에서 다음 단계는 " + names.slice(0, -1).map(x => josa(x, "과", "와")).join(" ") + " " + names[names.length - 1] + " 중 언제 발생하는가?";
+  const exp = (i + 1) + "단계다. " + ph.map((p, j) => ((j ? ph[j - 1].upto + 1 : 1) + "~" + p.upto + "단계는 " + p.name + (p.note ? "(" + p.note + ")" : ""))).join(", ") + "에 발생한다.";
+  return mkFixed(S.sec, "st3-" + i + tail(k), q, label(i), names, ph.findIndex(p => i < p.upto), exp);
+}
+
+// 그림·표 수치(figures)
+function qNum(sec) {
+  const cand = FIGS.filter(x => inSec(x, sec)), F = pick(cand.length ? cand : FIGS), v = FIGS.indexOf(F), r = pick(F.rows), fmt = x => x + (F.unit || "");
+  const vals = [...new Set(F.rows.map(x => x.value))].filter(x => x !== r.value);
+  const q = fill(F.ask || "{label}에서 {name}의 수치는?", { label: F.label, name: r.name, group: r.group });
+  return mkMC(F.sec, "num" + v + "-" + r.name, q, "", fmt(r.value), shuffle(vals).slice(0, 3).map(fmt), F.exp || (F.label + ": " + F.rows.map(x => x.name + " " + x.value).join(", ") + "."));
+}
+// 특징 → 분류(features)
+function qChannel(sec) {
+  const cand = FEATS.filter(x => inSec(x, sec)), S = pick(cand.length ? cand : FEATS), k = FEATS.indexOf(S), i = rnd(S.items.length), f = S.items[i], noun = S.noun || "분류";
+  return mkFixed(S.sec, "ch" + i + tail(k), "다음 설명에 해당하는 " + josa(noun, "은", "는") + "?", f.text, S.categories, f.cat, "'" + f.text + "'는 " + S.categories[f.cat] + " " + noun + "의 특징이다.");
+}
+// 구성요소 ↔ 세부(pairs)
+function qComp(sec) {
+  const cand = PAIRS.filter(x => inSec(x, sec)), S = pick(cand.length ? cand : PAIRS), k = PAIRS.indexOf(S), it = S.items, i = rnd(it.length), rev = rnd(2);
+  const exp = S.exp || (it.map(x => x.name + "(" + x.detail + ")").join(", ") + ".");
+  if (!rev) return mkFixed(S.sec, "cp" + i + tail(k), S.label + " 중 다음 내용과 관련된 것은?", it[i].detail, it.map(x => x.name), i, exp);
+  return mkMC(S.sec, "cpr" + i + tail(k), (S.short || S.label) + " 중 '" + it[i].name + "'의 세부 내용으로 옳은 것은?", "", it[i].detail, it.filter((x, j) => j !== i).map(x => x.detail), exp);
+}
+
+// ---- 덱: 고정 문제는 한 바퀴 돌기 전까지 반복하지 않는다
+const decks = {};
+function draw(name, idxs) {
+  const k = name + ":" + idxs.length + ":" + (idxs[0] ?? "");
+  if (!decks[k] || !decks[k].length) decks[k] = shuffle(idxs);
+  return decks[k].pop();
+}
+const idxOf = (arr, sec) => arr.map((x, i) => i).filter(i => !sec || arr[i].sec === sec);
+
+// 팩에 따라 쓸 수 있는 문제 유형 (범위 sec 기준)
+function can(sec) {
+  const some = a => a.some(x => inSec(x, sec));
+  return {
+    mc: idxOf(PACK.mc, sec).length > 0, ox: idxOf(PACK.ox, sec).length > 0, sa: idxOf(PACK.sa, sec).length > 0,
+    combo: sec ? COMBO_SECS.includes(sec) : COMBO_SECS.length > 0,
+    case: some(CASES) && new Set(CASES.map(x => x.concept)).size >= 4, term: some(TERMS) && TERMS.length >= 4,
+    step: some(SEQ), comp: some(PAIRS), num: some(FIGS), chan: some(FEATS),
+  };
+}
+// 무한 모드: 필터에 맞는 다음 문제. 팩에 없는 유형의 몫은 고정 객관식·조합형이 나눠 가진다
+function nextQuestion(sec, type, recent) {
+  const build = (sec, type) => {
+    const c = can(sec), g = [];
+    if (type === "all" || type === "mc") {
+      const W = { case: 9, term: 10, step: 5, comp: 2, num: 4, chan: 3 };
+      let spare = 0; Object.keys(W).forEach(k => { if (!c[k]) spare += W[k]; });
+      const both = c.mc && c.combo;
+      if (c.mc) g.push([22 + (both ? spare / 2 : spare), () => qStatic(draw("mc", idxOf(PACK.mc, sec)))]);
+      if (c.combo) g.push([20 + (both ? spare / 2 : spare), () => qCombo(sec, rnd(2) === 0)]);
+      if (c.case) g.push([W.case, () => qCase(sec, rnd(2) === 0)]);
+      if (c.term) g.push([W.term, () => qTerm(sec, rnd(2) === 0)]);
+      if (c.step) g.push([W.step, () => qStep(undefined, sec)]);
+      if (c.comp) g.push([W.comp, () => qComp(sec)]);
+      if (c.num) g.push([W.num, () => qNum(sec)]);
+      if (c.chan) g.push([W.chan, () => qChannel(sec)]);
+    }
+    if ((type === "all" || type === "ox") && c.ox) g.push([type === "ox" ? 1 : 20, () => qOX(draw("ox", idxOf(PACK.ox, sec)))]);
+    if ((type === "all" || type === "sa") && c.sa) g.push([type === "sa" ? 1 : 12, () => qSA(draw("sa", idxOf(PACK.sa, sec)))]);
+    return g;
+  };
+  let gens = build(sec, type);
+  if (!gens.length) gens = build(0, type);
+  if (!gens.length) gens = build(0, "all");
+  const total = gens.reduce((s, g) => s + g[0], 0);
+  let q;
+  for (let t = 0; t < 40; t++) {
+    let r = Math.random() * total;
+    const g = gens.find(g => (r -= g[0]) < 0) || gens[0];
+    q = g[1]();
+    if (!recent || !recent.includes(q.key)) break;
+  }
+  return q;
+}
+
+// 모의고사 구성: [고정객관식, 조합형, 사례, 용어, 순서, 수치, 특징/구성요소, OX, 단답형]
+const EXAM_MIX = { 20: [6, 3, 1, 2, 1, 1, 0, 4, 2], 30: [9, 4, 2, 2, 2, 1, 1, 5, 4], 40: [12, 6, 3, 3, 2, 1, 1, 7, 5] };
+// 팩에 없는 유형의 몫을 고정 객관식·조합형(없으면 OX)으로 돌리고, 문항이 모자라면 있는 유형으로 채운다
+function examMix(n) {
+  const m = (EXAM_MIX[n] || EXAM_MIX[20].map(x => Math.round(x * n / 20))).slice(), c = can(0);
+  const ok = [c.mc, c.combo, c.case, c.term, c.step, c.num, c.chan || c.comp, c.ox, c.sa];
+  const sum = (a, f) => a.reduce((s, x) => s + f(x), 0);
+  const cap = [PACK.mc.length, c.combo ? sum(COMBO_SECS, s => PACK.ox.filter(o => o.sec === s).length) : 0, c.case ? CASES.length * 2 : 0, c.term ? TERMS.length * 2 : 0, sum(SEQ, s => s.steps.length * 2), sum(FIGS, f => f.rows.length), sum(FEATS, f => f.items.length) + sum(PAIRS, p => p.items.length * 2), PACK.ox.length, PACK.sa.length];
+  let spare = 0;
+  m.forEach((x, i) => { const keep = ok[i] ? Math.min(x, cap[i]) : 0; spare += x - keep; m[i] = keep; });
+  spare += n - (m.reduce((a, b) => a + b, 0) + spare);
+  const order = [0, 1, 7, 8, 3, 2, 4, 5];                 // 남는 몫을 받는 순서
+  for (let guard = 0; spare > 0 && guard < 400; guard++) {
+    const i = order.find((j, t) => ok[j] && m[j] < cap[j] && (t >= 2 || guard % 2 === t || !(ok[order[1 - t]] && m[order[1 - t]] < cap[order[1 - t]])));
+    if (i === undefined) break;
+    m[i]++; spare--;
+  }
+  return m;
+}
+const examTotal = n => examMix(n).reduce((a, b) => a + b, 0);
+// 이 팩으로 만들 수 있는 문항 수 선택지 (20/30/40 중 가능한 것, 하나도 안 되면 만들 수 있는 최대치)
+function examSizes() { const s = [20, 30, 40].filter(n => examTotal(n) === n); return s.length ? s : [examTotal(20)]; }
+function buildExam(n) {
+  const m = examMix(n), keys = new Set(), mc = [], ox = [], sa = [];
+  const uniq = (gen, out) => { for (let t = 0; t < 60; t++) { const q = gen(); if (!keys.has(q.key)) { keys.add(q.key); out.push(q); return; } } };
+  shuffle(idxOf(PACK.mc, 0)).slice(0, m[0]).forEach(i => { const q = qStatic(i); keys.add(q.key); mc.push(q); });
+  for (let i = 0; i < m[1]; i++) uniq(() => qCombo(COMBO_SECS[i % COMBO_SECS.length], i % 2 === 0), mc);
+  for (let i = 0; i < m[2]; i++) uniq(() => qCase(0, i % 2 === 1), mc);
+  for (let i = 0; i < m[3]; i++) uniq(() => qTerm(0, i % 2 === 1), mc);
+  for (let i = 0; i < m[4]; i++) uniq(() => qStep(i % 3), mc);
+  for (let i = 0; i < m[5]; i++) uniq(() => qNum(0), mc);
+  for (let i = 0; i < m[6]; i++) uniq(() => ((FEATS.length && (rnd(2) || !PAIRS.length)) ? qChannel() : qComp()), mc);
+  shuffle(idxOf(PACK.ox, 0)).slice(0, m[7]).forEach(i => { const q = qOX(i); keys.add(q.key); ox.push(q); });
+  shuffle(idxOf(PACK.sa, 0)).slice(0, m[8]).forEach(i => { const q = qSA(i); keys.add(q.key); sa.push(q); });
+  const out = { mc, ox, sa };                              // 중복으로 빠진 만큼 다른 문제로 채운다
+  for (let t = 0; t < 400 && mc.length + ox.length + sa.length < n; t++) { const q = nextQuestion(0, "all"); if (!keys.has(q.key)) { keys.add(q.key); out[q.type].push(q); } }
+  return shuffle(mc).concat(ox, sa);
+}
+
+// ---- 채점
+const norm = s => String(s).toLowerCase().replace(/[\s·.,()\[\]'"’‘“”\-_/~:;!?→]/g, "").replace(/(입니다|이다|이요|요)$/, "");
+function checkSA(q, input) {
+  const a = norm(input); if (!a) return false;
+  return q.accepts.some(x => norm(x) === a) || q.accepts.some(x => /^[\d.]+$/.test(x) && a.replace(/(퍼센트|%|분|억달러|억|단계|번째|개)$/, "") === x);
+}
+const isCorrect = (q, a) => a === null || a === undefined || a === "" ? false : q.type === "sa" ? checkSA(q, a) : a === q.ans;
+const noteId = q => q.type + "|" + q.q + "|" + q.ctx + "|" + (q.opts ? q.opts.map(o => o.t).sort().join("^") : "");
+function reshuffle(q) {
+  if (q.type !== "mc" || q.fixed) return q;
+  const o = shuffle(q.opts.map((x, i) => ({ x, c: i === q.ans })));
+  return Object.assign({}, q, { opts: o.map(y => y.x), ans: o.findIndex(y => y.c) });
+}
+
+// ===== 파트(약점 분석 단위): 문제의 key 로 팩에서 파트 번호를 찾는다 =====
+function topicOf(q) {
+  const k = q.key || ""; let m, x;
+  if ((m = k.match(/^(mc|ox|sa)(\d+)$/)) && (x = PACK[m[1]][m[2]])) return x.tp;
+  if ((m = k.match(/^caser?(\d+)$/)) && (x = CASES[m[1]])) return x.tp;
+  if ((m = k.match(/^termr?(\d+)$/)) && (x = TERMS[m[1]])) return x.tp;
+  if (/^st\d/.test(k) && (x = SEQ[setOf(k)])) return x.tp;
+  if ((m = k.match(/^num(\d+)-/)) && (x = FIGS[m[1]])) return x.tp;
+  if (/^ch\d/.test(k) && (x = FEATS[setOf(k)])) return x.tp;
+  if (/^cpr?\d/.test(k) && (x = PAIRS[setOf(k)])) return x.tp;
+  if (/^cb[np]/.test(k) && q.opts && (x = PACK.ox.find(o => o.text === q.opts[q.ans].t))) return x.tp;
+  return Number(Object.keys(TOPICS).find(t => TOPICS[t].sec === q.sec) || Object.keys(TOPICS)[0]);
+}
+// 힌트: 문제별 문구 없이 기존 데이터로 만든다. 1단계는 파트 안내, 2단계는 유형별 (정답을 직접 말하지 않음)
+function hintOf(q, step) {
+  const t = TOPICS[topicOf(q)];
+  if (step === 1) {
+    let s = "「" + t.name + "」 파트 문제입니다: " + t.what;
+    if (q.type === "sa") q.accepts.forEach(a => {            // 단답형은 힌트 문장 속 정답 글자를 가린다
+      const esc = a.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), mask = "○".repeat(a.length);
+      if (/^[\d.]+$/.test(a)) s = s.replace(new RegExp("(^|[^\\dA-Za-z.])" + esc + "(?![\\dA-Za-z.])", "g"), "$1" + mask);
+      else if (a.length >= 2) s = s.split(a).join(mask);
+    });
+    return s;
+  }
+  if (q.type === "mc" && q.opts.length >= 3) return (pick(q.opts.map((o, i) => i).filter(i => i !== q.ans)) + 1) + "번은 정답이 아닙니다.";
+  if (q.type === "sa") {
+    const a = q.ansText.replace(/\s/g, "");
+    if (/^[\d.]+$/.test(a)) return "정답은 " + a.replace(/\D/g, "").length + "자리 숫자입니다" + (a.includes(".") ? " (소수점 있음)." : ".");
+    return "정답은 띄어쓰기를 빼고 " + a.length + "글자이고, '" + a[0] + "'(으)로 시작합니다.";
+  }
+  return t.fix;
+}
+
+
+// ===== 화면 =====
+const $ = (s, r) => (r || document).querySelector(s);
+function el(tag, attrs, ...kids) {
+  const n = document.createElement(tag);
+  for (const k in (attrs || {})) { const v = attrs[k]; if (v === false || v == null) continue; if (k === "class") n.className = v; else if (k.startsWith("on")) n.addEventListener(k.slice(2), v); else if (k === "value") n.value = v; else n.setAttribute(k, v === true ? "" : v); }
+  kids.flat().forEach(c => { if (c !== null && c !== undefined && c !== false && c !== "") n.append(c.nodeType ? c : document.createTextNode(String(c))); });
+  return n;
+}
+const store = {
+  get(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} },
+  del(k) { try { localStorage.removeItem(k); } catch (e) {} },
+};
+const K = k => PACK.id + "." + k;      // 저장 키: 팩마다 따로 보관
+const ro = w => { const c = String(w).charCodeAt(String(w).length - 1), j = c >= 0xac00 && c <= 0xd7a3 ? (c - 0xac00) % 28 : 0; return w + (j === 0 || j === 8 ? "로" : "으로"); };
+const TYPE_LABEL = { mc: "객관식", ox: "OX", sa: "단답형" };
+const fmtTime = s => { s = Math.max(0, Math.round(s)); return String(Math.floor(s / 60)).padStart(2, "0") + ":" + String(s % 60).padStart(2, "0"); };
+const pill = (t, c) => el("span", { class: "pill " + (c || "") }, t);
+const ansText = (q, v) => v === null || v === undefined || v === "" ? "미응답" : q.type === "sa" ? String(v) : (v + 1) + "번 " + q.opts[v].t;
+const rightText = q => q.type === "sa" ? q.ansText : (q.ans + 1) + "번 " + q.opts[q.ans].t;
+function chips(host, items, cur, on) {
+  const h = typeof host === "string" ? $(host) : host; h.textContent = "";
+  items.forEach(([v, t]) => h.append(el("button", { type: "button", class: "chip" + (v === cur ? " on" : ""), "aria-pressed": v === cur ? "true" : "false", onclick: () => on(v) }, t)));
+  return h;
+}
+
+// ---- 저장 데이터: 무한 풀기 오답 / 모의고사 회차 / 파트별 채점 기록
+let notes = store.get(K("notes"), []);
+let exams = store.get(K("exams"), []);     // [{no,t,n,ok,score,used,wrong:[{id,q,n,t,last}]}]
+let roundNo = store.get(K("round"), 0);
+let weak = store.get(K("weak"), null);     // {파트: [오답 수, 채점 수, 가중 오답]}
+if (!weak) { weak = {}; notes.forEach(x => { const w = wk(topicOf(x.q)); w[0] += x.n; w[1] += x.n; w[2] += 1 + 2 * (x.n - 1); }); store.set(K("weak"), weak); }
+function wk(tp) { return weak[tp] || (weak[tp] = [0, 0, 0]); }
+// 처음 틀리면 가중치 1, 오답노트에 있던 문제를 다시 틀리면 2
+function grade(q, ok, repeat) { const w = wk(topicOf(q)); w[1]++; if (!ok) { w[0]++; w[2] += repeat ? 2 : 1; } store.set(K("weak"), weak); }
+function ungrade(q, repeat) { const w = wk(topicOf(q)); w[0] = Math.max(0, w[0] - 1); w[2] = Math.max(0, w[2] - (repeat ? 2 : 1)); store.set(K("weak"), weak); }
+const saveNotes = () => store.set(K("notes"), notes);
+const saveExams = () => store.set(K("exams"), exams);
+function addTo(list, q, val) { const id = noteId(q), n = list.find(x => x.id === id); if (n) { n.n++; n.t = Date.now(); n.last = val; n.q = q; } else list.unshift({ id, q, n: 1, t: Date.now(), last: val }); }
+function addNote(q, val) { addTo(notes, q, val); if (notes.length > 300) notes.length = 300; saveNotes(); badge(); }
+function removeNote(id) { notes = notes.filter(x => x.id !== id); saveNotes(); badge(); }
+const examWrongTotal = () => exams.reduce((s, r) => s + r.wrong.length, 0);
+function badge() { const n = notes.length + examWrongTotal(); document.querySelectorAll("[data-notes]").forEach(e => { e.textContent = n; }); }
+
+// ---- 문제 카드 (연습·모의고사·복습 공용)
+function qCard(q, st, onPick) {
+  const box = el("div", { class: "q" });
+  box.append(el("div", { class: "q-meta" }, pill(SEC_NAME[q.sec]), pill(TYPE_LABEL[q.type]), st.tag ? pill(st.tag, "hot") : ""));
+  box.append(el("p", { class: "q-text" }, (st.no ? st.no + ". " : "") + q.q));
+  if (q.ctx) box.append(el("div", { class: "q-ctx" }, q.ctx));
+  if (q.type === "sa") {
+    const inp = el("input", { type: "text", id: st.reveal ? null : "sa-input", "aria-label": "단답형 답", class: "sa-in", autocomplete: "off", placeholder: st.reveal ? "미응답" : "답을 입력하세요", value: st.val || "", disabled: st.reveal });
+    // 한글 입력기 대응: 글자를 조합하는 중에는 화면을 다시 그리지 않고, 조합이 끝난 뒤 한 번만 처리한다
+    let composing = false, pending = false;
+    const submit = () => {
+      pending = false;
+      if (st.reveal || !inp.isConnected) return;
+      if (st.live) { onPick(inp.value); if (st.onEnter) st.onEnter(); }
+      else if (inp.value.trim()) onPick(inp.value);
+      else { inp.placeholder = "답을 먼저 입력해 주세요"; inp.focus(); }
+    };
+    const ask = () => { if (composing) { pending = true; setTimeout(() => { if (pending) submit(); }, 300); } else submit(); };
+    inp.addEventListener("compositionstart", () => { composing = true; });
+    inp.addEventListener("compositionend", () => { composing = false; if (st.live) onPick(inp.value); if (pending) setTimeout(() => { if (pending) submit(); }, 0); });
+    inp.addEventListener("keydown", e => {
+      if (e.key !== "Enter" && e.code !== "Enter" && e.code !== "NumpadEnter") return;
+      e.preventDefault();
+      if (e.isComposing) composing = true;
+      ask();
+    });
+    if (st.live) { inp.addEventListener("input", () => onPick(inp.value)); box.append(el("div", { class: "sa" }, inp), el("p", { class: "small" }, "입력한 답은 바로 저장됩니다. Enter를 누르면 다음 문제로 넘어갑니다.")); }
+    else box.append(el("form", { class: "sa", onsubmit: e => { e.preventDefault(); ask(); } }, inp, el("button", { class: "btn primary", type: "submit", disabled: st.reveal }, "답 제출")));
+  } else {
+    const list = el("div", { class: "opts" + (q.type === "ox" ? " two" : "") });
+    q.opts.forEach((o, i) => {
+      const b = el("button", { type: "button", class: "opt", "data-i": i, disabled: st.reveal, onclick: () => onPick(i) }, el("span", { class: "num" }, String(i + 1)), el("span", { class: "txt" }, o.t));
+      if (st.val === i) b.classList.add("sel");
+      if (st.reveal) {
+        if (i === q.ans) { b.classList.add("ok"); b.append(el("span", { class: "mark" }, "정답")); }
+        else if (st.val === i) { b.classList.add("bad"); b.append(el("span", { class: "mark" }, "내 선택")); }
+        if (o.e) b.append(el("span", { class: "oe" }, o.e));
+      }
+      list.append(b);
+    });
+    box.append(list);
+  }
+  return box;
+}
+function feedback(q, val, ok, extra) {
+  return el("div", { class: "fb " + (ok ? "ok" : "bad"), role: "status" },
+    el("strong", {}, ok ? "정답입니다" : "오답입니다"),
+    el("p", {}, "정답: " + rightText(q)), !ok && q.type === "sa" ? el("p", {}, "내 답: " + ansText(q, val)) : "",
+    el("p", { class: "exp" }, "해설: " + q.exp), extra || "");
+}
+
+// 답을 낸 직후의 중복 Enter(한글 입력기가 Enter를 두 번 보내는 경우)로 다음 문제로 건너뛰지 않게 잠깐 잠근다
+let lockUntil = 0;
+const lock = () => { lockUntil = Date.now() + 450; };
+const locked = () => Date.now() < lockUntil;
+
+// ================= 무한 문제 풀기 =================
+const P = { sec: 0, type: "all", tp: 0, recent: [], n: 0, ok: 0, streak: 0, cur: null, val: null, done: false, fromNote: false, okNow: false, hints: [] };
+function pNext() {
+  P.fromNote = false;
+  const cand = notes.filter(x => (!P.sec || x.q.sec === P.sec) && (P.type === "all" || x.q.type === P.type) && (!P.tp || topicOf(x.q) === P.tp) && !P.recent.includes(x.q.key));
+  if (cand.length && Math.random() < 0.15) { P.cur = reshuffle(pick(cand).q); P.fromNote = true; }
+  else if (P.tp) { let q; for (let i = 0; i < 600; i++) { q = nextQuestion(TOPICS[P.tp].sec, P.type, P.recent); if (topicOf(q) === P.tp) break; } P.cur = q; }
+  else P.cur = nextQuestion(P.sec, P.type, P.recent);
+  P.recent.push(P.cur.key); if (P.recent.length > (P.tp ? 6 : 15)) P.recent.shift();
+  P.val = null; P.done = false; P.hints = []; pDraw();
+}
+// 힌트 영역만 다시 그린다 (문제 카드와 단답형 입력칸은 건드리지 않음)
+function pHint() {
+  const h = $("#p-hint"); if (!h) return; h.textContent = "";
+  P.hints.forEach((t, i) => h.append(el("div", { class: "q-ctx" }, pill("힌트 " + (i + 1)), t)));
+  if (!P.done && P.hints.length < 2) h.append(el("button", { class: "btn", type: "button", id: "p-hint-btn", onclick: () => {
+    P.hints.push(hintOf(P.cur, P.hints.length + 1)); pHint();
+    const i = $("#sa-input"); if (i) i.focus();
+  } }, P.hints.length ? "힌트 더 보기" : "힌트 보기"));
+  h.hidden = !h.children.length;
+}
+function pAnswer(v) {
+  if (P.done) return;
+  P.val = v; P.done = true; lock(); P.okNow = isCorrect(P.cur, v); P.n++; grade(P.cur, P.okNow, P.fromNote);
+  if (P.okNow) { P.ok++; P.streak++; if (P.fromNote) removeNote(noteId(P.cur)); } else { P.streak = 0; addNote(P.cur, v); }
+  pDraw();
+}
+function pDraw() {
+  const q = P.cur, host = $("#p-body"); host.textContent = "";
+  $("#p-n").textContent = P.n; $("#p-rate").textContent = P.n ? Math.round(P.ok / P.n * 100) + "%" : "-"; $("#p-streak").textContent = P.streak;
+  host.append(qCard(q, { val: P.val, reveal: P.done, tag: P.fromNote ? "오답 복습" : "" }, pAnswer));
+  host.append(el("div", { class: "hint", id: "p-hint" })); pHint();
+  if (P.done) {
+    let extra = "";
+    if (P.okNow && P.fromNote) extra = el("p", { class: "small" }, "오답노트에서 지웠습니다.");
+    if (!P.okNow) extra = el("p", { class: "small" }, "오답노트에 담았습니다. ", q.type === "sa" ? el("button", { class: "link", type: "button", onclick: () => { P.okNow = true; P.ok++; P.streak = 1; ungrade(q, P.fromNote); removeNote(noteId(q)); pDraw(); } }, "표현만 다른 정답이면 정답으로 처리") : "");
+    host.append(feedback(q, P.val, P.okNow, extra));
+    const nb = el("button", { class: "btn primary", type: "button", id: "p-next", onclick: () => { if (!locked()) pNext(); } }, "다음 문제 (Enter)");
+    host.append(el("div", { class: "row end" }, nb)); nb.focus();
+  } else if (q.type === "sa") { const i = $("#sa-input"); if (i) i.focus(); }
+}
+function pFilters() {
+  chips("#p-sec", [[0, "전체"]].concat(SECS.map(s => [s, secShort(s)])), P.tp ? -1 : P.sec, v => { P.sec = v; P.tp = 0; pFilters(); pNext(); });
+  chips("#p-type", [["all", "전체"], ["mc", "객관식"], ["ox", "OX"], ["sa", "단답형"]], P.type, v => { P.type = v; pFilters(); pNext(); });
+  const f = $("#p-focus"); f.textContent = ""; f.hidden = !P.tp;
+  if (P.tp) f.append(pill("집중 연습", "hot"), el("b", {}, TOPICS[P.tp].name), el("button", { class: "link", type: "button", onclick: () => { P.tp = 0; P.sec = 0; pFilters(); pNext(); } }, "해제"));
+}
+function focusTopic(tp) { P.tp = tp; P.sec = TOPICS[tp].sec; P.recent = []; P.cur = null; location.hash = "#practice"; }
+
+// ================= 실전 모의고사 =================
+const EXAM_SEC = 60 * 60;
+let E = store.get(K("exam"), null), eCount = Math.max(...examSizes()), eTimer = null, eFilter = "all", eConfirm = false;
+const eSave = () => { if (E && !E.done) store.set(K("exam"), E); };
+const newRound = () => { roundNo++; store.set(K("round"), roundNo); return roundNo; };
+function eStart() {
+  const qs = buildExam(eCount);
+  E = { no: newRound(), qs, ans: qs.map(() => null), flag: qs.map(() => false), memo: "", idx: 0, startAt: Date.now(), endAt: Date.now() + EXAM_SEC * 1000, done: false };
+  eConfirm = false; eSave(); eDraw();
+}
+function eFinish(auto) {
+  if (!E || E.done) return;
+  clearInterval(eTimer); eTimer = null;
+  if (!E.no) E.no = newRound();
+  E.done = true; E.auto = !!auto; E.used = auto ? EXAM_SEC : Math.min(EXAM_SEC, Math.round((Date.now() - E.startAt) / 1000));
+  E.res = E.qs.map((q, i) => isCorrect(q, E.ans[i]));
+  const wrong = [];
+  E.qs.forEach((q, i) => { grade(q, E.res[i], false); if (!E.res[i]) addTo(wrong, q, E.ans[i]); });
+  const ok = E.res.filter(Boolean).length;
+  exams.push({ no: E.no, t: Date.now(), n: E.qs.length, ok, score: Math.round(ok / E.qs.length * 100), used: E.used, wrong: wrong.reverse() });
+  if (exams.length > 30) exams.shift();
+  saveExams(); badge();
+  store.del(K("exam")); eFilter = "all"; eDraw(); window.scrollTo(0, 0);
+}
+function eTick() {
+  if (!E || E.done) return;
+  const left = (E.endAt - Date.now()) / 1000, t = $("#e-time");
+  if (left <= 0) return eFinish(true);
+  if (t) { t.textContent = fmtTime(left); t.parentNode.className = "clock" + (left < 300 ? " crit" : left < 600 ? " warn" : ""); }
+}
+function eGo(i) { E.idx = Math.max(0, Math.min(E.qs.length - 1, i)); eConfirm = false; eSave(); eDraw(); }
+function eDraw() {
+  const host = $("#e-body"); host.textContent = ""; host.className = E && !E.done ? "" : "narrow";
+  if (!E) return eSetup(host);
+  if (E.done) return eResult(host);
+  if (E.endAt <= Date.now()) return eFinish(true);
+  if (!eTimer) eTimer = setInterval(eTick, 500);
+  const n = E.qs.length, q = E.qs[E.idx], answered = E.ans.filter(a => a !== null && a !== "").length;
+  host.append(el("div", { class: "e-bar" },
+    el("div", { class: "clock" }, el("span", { class: "lbl" }, (E.no ? "제" + E.no + "회 · " : "") + "남은 시간"), el("span", { id: "e-time", class: "t" }, fmtTime((E.endAt - Date.now()) / 1000))),
+    el("div", { class: "prog" }, "답한 문제 ", el("b", {}, answered + " / " + n)),
+    el("button", { class: "btn primary", type: "button", onclick: () => { eConfirm = true; eDraw(); } }, "제출")));
+  if (eConfirm) host.append(el("div", { class: "confirm", role: "alertdialog" },
+    el("p", {}, n - answered ? "아직 답하지 않은 문제가 " + (n - answered) + "개 있습니다. 제출하면 수정할 수 없습니다." : "모든 문제에 답했습니다. 제출하면 수정할 수 없습니다."),
+    el("div", { class: "row" }, el("button", { class: "btn primary", type: "button", onclick: () => eFinish(false) }, "제출하고 채점"), el("button", { class: "btn", type: "button", onclick: () => { eConfirm = false; eDraw(); } }, "계속 풀기"))));
+  const main = el("div", { class: "e-main" });
+  main.append(qCard(q, { val: E.ans[E.idx], no: E.idx + 1, live: true, onEnter: () => { if (locked() || E.idx >= n - 1) return; lock(); eGo(E.idx + 1); } }, v => { E.ans[E.idx] = q.type === "sa" ? v : (E.ans[E.idx] === v ? null : v); eSave(); if (q.type !== "sa") eDraw(); else eNav(); }));
+  main.append(el("div", { class: "row between" },
+    el("button", { class: "btn", type: "button", disabled: E.idx === 0, onclick: () => eGo(E.idx - 1) }, "이전"),
+    el("button", { class: "btn" + (E.flag[E.idx] ? " flagged" : ""), type: "button", "aria-pressed": E.flag[E.idx] ? "true" : "false", onclick: () => { E.flag[E.idx] = !E.flag[E.idx]; eSave(); eDraw(); } }, E.flag[E.idx] ? "다시 볼 문제로 표시됨" : "다시 볼 문제로 표시"),
+    el("button", { class: "btn primary", type: "button", disabled: E.idx === n - 1, onclick: () => eGo(E.idx + 1) }, "다음")));
+  const memo = el("textarea", { id: "e-memo", class: "memo", placeholder: "계산, 헷갈리는 보기, 나중에 확인할 내용을 적어 두세요. 문제를 넘겨도 지워지지 않습니다.", value: E.memo });
+  memo.addEventListener("input", () => { E.memo = memo.value; eSave(); });
+  const side = el("aside", { class: "e-side" },
+    el("section", { class: "panel" }, el("h3", {}, "문항 번호판"), el("div", { class: "nav", id: "e-nav" }), el("p", { class: "small" }, "채워진 칸은 답한 문제, 점이 찍힌 칸은 다시 볼 문제입니다.")),
+    el("section", { class: "panel" }, el("h3", {}, el("label", { for: "e-memo" }, "메모장")), memo));
+  host.append(el("div", { class: "e-grid" }, main, side));
+  eNav();
+  if (q.type === "sa") { const i = $("#sa-input"); if (i) { i.focus(); i.setSelectionRange(i.value.length, i.value.length); } }
+}
+function eNav() {
+  const nav = $("#e-nav"); if (!nav) return; nav.textContent = "";
+  E.qs.forEach((q, i) => {
+    const a = E.ans[i] !== null && E.ans[i] !== "";
+    nav.append(el("button", { type: "button", class: "nb" + (a ? " a" : "") + (E.flag[i] ? " f" : "") + (i === E.idx ? " cur" : ""), "aria-label": (i + 1) + "번" + (a ? " 답함" : " 안 풂") + (E.flag[i] ? " 다시 볼 문제" : ""), onclick: () => eGo(i) }, String(i + 1)));
+  });
+  const p = $(".prog b"); if (p) p.textContent = E.ans.filter(a => a !== null && a !== "").length + " / " + E.qs.length;
+}
+function eSetup(host) {
+  const mix = examMix(eCount), mcN = mix.slice(0, 7).reduce((a, b) => a + b, 0);
+  const cnt = el("div", { class: "chips" });
+  host.append(el("div", { class: "card" },
+    el("h2", {}, "제" + (roundNo + 1) + "회 실전 모의고사"),
+    el("p", {}, "제한 시간 60분 안에 푸는 시험 형식입니다. 푸는 동안에는 정답이 보이지 않고, 제출하면 한꺼번에 채점해 문제마다 해설을 보여 줍니다. 시간이 다 되면 자동으로 제출됩니다."),
+    el("p", { class: "small" }, "실제 기출문제가 아니라 " + ro(PACK.source || "이 자료") + " 만든 예상문제입니다. 회차마다 문제가 새로 구성됩니다." + (exams.length ? " 지금까지 " + exams.length + "회 응시, 최근 점수 " + exams[exams.length - 1].score + "점." : "")),
+    el("h3", {}, "문항 수"), cnt,
+    el("ul", { class: "facts" }, el("li", {}, "객관식 " + mcN + "문항, OX " + mix[7] + "문항, 단답형 " + mix[8] + "문항"), el("li", {}, "문항당 배점 같음, 100점 만점으로 환산"), el("li", {}, "메모장과 '다시 볼 문제' 표시를 쓸 수 있음"), el("li", {}, "틀린 문제는 오답노트의 실전 모의고사 탭에 회차별로 모임")),
+    el("div", { class: "row" }, el("button", { class: "btn primary big", type: "button", onclick: eStart }, "60분 시험 시작"))));
+  chips(cnt, examSizes().map(n => [n, n + "문항"]), eCount, v => { eCount = v; eDraw(); });
+}
+function eResult(host) {
+  const n = E.qs.length, ok = E.res.filter(Boolean).length, score = Math.round(ok / n * 100);
+  const by = (f) => { const m = {}; E.qs.forEach((q, i) => { const k = f(q); m[k] = m[k] || [0, 0]; m[k][1]++; if (E.res[i]) m[k][0]++; }); return m; };
+  const bars = (title, m, names) => el("div", { class: "panel" }, el("h3", {}, title), Object.keys(m).sort().map(k => el("div", { class: "bar" }, el("span", { class: "bl" }, names[k]), el("span", { class: "bt" }, el("span", { class: "bf", style: "width:" + Math.round(m[k][0] / m[k][1] * 100) + "%" })), el("span", { class: "bv" }, m[k][0] + " / " + m[k][1]))));
+  const filt = el("div", { class: "chips" });
+  host.append(el("div", { class: "card result" },
+    el("h2", {}, "제" + E.no + "회 채점 결과"),
+    E.auto ? el("p", { class: "small" }, "제한 시간이 끝나 자동으로 제출되었습니다.") : "",
+    el("div", { class: "score" }, el("div", { class: "big-n" }, score, el("small", {}, "점")), el("div", {}, el("p", {}, n + "문항 중 ", el("b", {}, ok + "문항 정답")), el("p", {}, "걸린 시간 " + fmtTime(E.used) + " / 60:00"), el("p", { class: "small" }, "틀린 " + (n - ok) + "문항은 오답노트의 실전 모의고사 탭 " + E.no + "회차에 담았습니다."))),
+    el("div", { class: "two-col" }, bars(UNIT + "별 정답", by(q => q.sec), SEC_NAME), bars("유형별 정답", by(q => q.type), TYPE_LABEL)),
+    E.memo.trim() ? el("div", { class: "panel" }, el("h3", {}, "시험 중 메모"), el("pre", { class: "memo-view" }, E.memo)) : "",
+    el("div", { class: "row" }, el("button", { class: "btn primary", type: "button", onclick: () => { E = null; eDraw(); window.scrollTo(0, 0); } }, "다음 회차 보기"),
+      el("button", { class: "btn", type: "button", onclick: () => { N.tab = "exam"; N.round = E.no; N.page = 0; N.on = false; location.hash = "#notes"; } }, E.no + "회차 오답노트"), el("a", { class: "btn", href: "#weak" }, "약점 분석"))));
+  host.append(el("div", { class: "row between wrap" }, el("h2", {}, "문제별 해설"), filt));
+  const list = el("div", { class: "review" });
+  E.qs.forEach((q, i) => {
+    if (eFilter === "wrong" && E.res[i]) return;
+    if (eFilter === "flag" && !E.flag[i]) return;
+    list.append(el("article", { class: "rv " + (E.res[i] ? "ok" : "bad") },
+      el("div", { class: "rv-head" }, el("span", { class: "verdict" }, E.res[i] ? "정답" : "오답"), E.flag[i] ? pill("다시 볼 문제", "hot") : ""),
+      qCard(q, { val: E.ans[i], no: i + 1, reveal: true }, () => {}),
+      el("div", { class: "fb " + (E.res[i] ? "ok" : "bad") }, el("p", {}, "내 답: " + ansText(q, E.ans[i])), el("p", {}, "정답: " + rightText(q)), el("p", { class: "exp" }, "해설: " + q.exp))));
+  });
+  if (!list.children.length) list.append(el("p", { class: "empty" }, "해당하는 문제가 없습니다."));
+  host.append(list);
+  chips(filt, [["all", "전체"], ["wrong", "오답만"], ["flag", "다시 볼 문제"]], eFilter, v => { eFilter = v; eDraw(); });
+}
+
+// ================= 오답노트 =================
+const N = { tab: "practice", round: null, view: store.get(K("view"), "1"), page: 0, on: false, list: [], i: 0, cur: null, val: null, done: false, okNow: false, ok: 0, clear: false, finished: false };
+const curRound = () => exams.find(r => r.no === N.round) || null;
+const srcList = () => N.tab === "practice" ? notes : (curRound() ? curRound().wrong : []);
+function srcRemove(id) { if (N.tab === "practice") return removeNote(id); const r = curRound(); if (r) { r.wrong = r.wrong.filter(x => x.id !== id); saveExams(); badge(); } }
+function srcAdd(q, val) { if (N.tab === "practice") return addNote(q, val); const r = curRound(); if (r) { addTo(r.wrong, q, val); saveExams(); } }
+function nStart() { N.list = shuffle(srcList().map(x => x.id)); N.on = true; N.i = 0; N.ok = 0; nLoad(); }
+function nLoad() {
+  while (N.i < N.list.length && !srcList().find(x => x.id === N.list[N.i])) N.i++;
+  if (N.i >= N.list.length) { N.on = false; N.finished = true; N.page = 0; return nDraw(); }
+  N.cur = reshuffle(srcList().find(x => x.id === N.list[N.i]).q); N.val = null; N.done = false; nDraw();
+}
+function nAnswer(v) {
+  if (N.done) return; N.val = v; N.done = true; lock(); N.okNow = isCorrect(N.cur, v); grade(N.cur, N.okNow, true);
+  if (N.okNow) { N.ok++; srcRemove(N.list[N.i]); } else srcAdd(N.cur, v);
+  nDraw();
+}
+function nGo(d) { N.page += d; nDraw(); const p = $("#n-pager"); if (p && p.getBoundingClientRect().top < 0) p.scrollIntoView(); }
+function noteCard(x) {
+  return el("article", { class: "rv bad" },
+    el("div", { class: "rv-head" }, el("span", { class: "verdict" }, "틀린 횟수 " + x.n), el("button", { class: "link", type: "button", onclick: () => { srcRemove(x.id); nDraw(); } }, "노트에서 지우기")),
+    qCard(x.q, { val: x.q.type === "sa" ? x.last : (typeof x.last === "number" ? x.last : null), reveal: true }, () => {}),
+    el("div", { class: "fb bad" }, el("p", {}, "내 답: " + ansText(x.q, x.last)), el("p", {}, "정답: " + rightText(x.q)), el("p", { class: "exp" }, "해설: " + x.q.exp)));
+}
+function nDraw() {
+  const host = $("#n-body"); host.textContent = "";
+  if (N.tab === "exam" && !curRound() && exams.length) N.round = exams[exams.length - 1].no;
+  const wide = !N.on && (N.view === "2" || N.view === "4");
+  $("#v-notes").classList.toggle("narrow", !wide);
+  chips("#n-tabs", [["practice", "무한 문제 풀기 " + notes.length], ["exam", "실전 모의고사 " + examWrongTotal()]], N.tab, v => { N.tab = v; N.on = false; N.page = 0; N.clear = false; N.finished = false; nDraw(); });
+  const r = curRound();
+  if (N.tab === "exam") {
+    if (!exams.length) { host.append(el("div", { class: "card" }, el("p", { class: "empty" }, "아직 본 모의고사가 없습니다. 시험을 제출하면 회차별로 틀린 문제가 여기에 모입니다."), el("div", { class: "row" }, el("a", { class: "btn primary", href: "#exam" }, "모의고사 보러 가기")))); return; }
+    const rc = el("div", { class: "chips" });
+    host.append(el("div", { class: "panel" }, el("h3", {}, "회차 선택"), rc,
+      el("p", { class: "small" }, r.no + "회차 · " + new Date(r.t).toLocaleString("ko-KR", { month: "long", day: "numeric", hour: "2-digit", minute: "2-digit" }) + " · " + r.n + "문항 중 " + r.ok + "문항 정답(" + r.score + "점) · 걸린 시간 " + fmtTime(r.used) + " · 남은 오답 " + r.wrong.length + "개")));
+    chips(rc, exams.slice().reverse().map(x => [x.no, x.no + "회차 · " + x.score + "점 · 오답 " + x.wrong.length]), N.round, v => { N.round = v; N.on = false; N.page = 0; N.clear = false; nDraw(); });
+  }
+  const label = N.tab === "practice" ? "무한 문제 풀기" : r.no + "회차";
+  if (N.on) {
+    host.append(el("div", { class: "row between" }, el("p", { class: "small" }, label + " 오답 다시 풀기 " + (N.i + 1) + " / " + N.list.length + " · 맞히면 오답노트에서 지워집니다."), el("button", { class: "btn", type: "button", onclick: () => { N.on = false; nDraw(); } }, "목록으로")));
+    host.append(qCard(N.cur, { val: N.val, reveal: N.done }, nAnswer));
+    if (N.done) {
+      const extra = !N.okNow && N.cur.type === "sa" ? el("p", { class: "small" }, el("button", { class: "link", type: "button", onclick: () => { N.okNow = true; N.ok++; ungrade(N.cur, true); srcRemove(N.list[N.i]); nDraw(); } }, "표현만 다른 정답이면 정답으로 처리")) : "";
+      host.append(feedback(N.cur, N.val, N.okNow, extra));
+      const nb = el("button", { class: "btn primary", type: "button", id: "n-next", onclick: () => { if (locked()) return; N.i++; nLoad(); } }, N.i + 1 < N.list.length ? "다음 문제 (Enter)" : "마치기 (Enter)");
+      host.append(el("div", { class: "row end" }, nb)); nb.focus();
+    } else if (N.cur.type === "sa") { const i = $("#sa-input"); if (i) i.focus(); }
+    return;
+  }
+  if (N.finished) { host.append(el("div", { class: "fb ok" }, el("strong", {}, "다시 풀기를 마쳤습니다"), el("p", {}, N.list.length + "문항 중 " + N.ok + "문항을 맞혀 오답노트에서 지웠습니다."))); N.finished = false; }
+  const list = srcList();
+  if (!list.length) {
+    host.append(el("div", { class: "card" }, el("p", { class: "empty" }, N.tab === "practice" ? "무한 문제 풀기에서 틀린 문제가 여기에 모입니다. 지금은 비어 있습니다." : r.no + "회차에는 남은 오답이 없습니다."),
+      N.tab === "practice" ? el("div", { class: "row" }, el("a", { class: "btn primary", href: "#practice" }, "문제 풀러 가기")) : el("div", { class: "row" }, el("button", { class: "btn", type: "button", onclick: () => { N.clear = true; nDraw(); } }, "이 회차 기록 삭제"))));
+    if (!(N.clear && N.tab === "exam")) return;
+  }
+  const vc = el("div", { class: "chips" });
+  if (list.length) host.append(el("div", { class: "row between wrap" }, el("p", {}, label + "에서 틀린 문제 ", el("b", {}, list.length + "개")),
+    el("div", { class: "row" }, el("button", { class: "btn primary", type: "button", onclick: nStart }, "오답 다시 풀기"), el("button", { class: "btn", type: "button", onclick: () => { N.clear = true; nDraw(); } }, N.tab === "practice" ? "전체 삭제" : "이 회차 기록 삭제"))));
+  if (N.clear) host.append(el("div", { class: "confirm" }, el("p", {}, N.tab === "practice" ? "무한 문제 풀기 오답 " + list.length + "개를 모두 지웁니다. 되돌릴 수 없습니다." : r.no + "회차의 점수 기록과 오답 " + list.length + "개를 지웁니다. 되돌릴 수 없습니다."),
+    el("div", { class: "row" }, el("button", { class: "btn danger", type: "button", onclick: () => { if (N.tab === "practice") { notes = []; saveNotes(); } else { exams = exams.filter(x => x.no !== N.round); saveExams(); N.round = null; } badge(); N.clear = false; N.page = 0; nDraw(); } }, "삭제"), el("button", { class: "btn", type: "button", onclick: () => { N.clear = false; nDraw(); } }, "취소"))));
+  if (!list.length) return;
+  const size = N.view === "all" ? list.length : Number(N.view), pages = Math.max(1, Math.ceil(list.length / size));
+  N.page = Math.max(0, Math.min(N.page, pages - 1));
+  const from = N.page * size, items = list.slice(from, from + size);
+  host.append(el("div", { class: "row between wrap" }, el("div", { class: "row" }, el("span", { class: "lab" }, "보기"), vc),
+    N.view === "all" ? "" : el("p", { class: "small tn" }, (N.page + 1) + " / " + pages + "쪽 · 문제 " + (from + 1) + (items.length > 1 ? "~" + (from + items.length) : "") + " / " + list.length)));
+  chips(vc, [["1", "한쪽 보기"], ["2", "두쪽 보기"], ["4", "4쪽 보기"], ["all", "전체 보기"]], N.view, v => { const first = N.page * (N.view === "all" ? 1 : Number(N.view)); N.view = v; store.set(K("view"), v); N.page = v === "all" ? 0 : Math.floor(first / Number(v)); nDraw(); });
+  const grid = el("div", { class: "ng v" + N.view }, items.map(noteCard));
+  if (N.view === "all") host.append(grid);
+  else host.append(el("div", { class: "pager", id: "n-pager" },
+    el("button", { class: "arrow prev", type: "button", "aria-label": "이전 문제", disabled: N.page === 0, onclick: () => nGo(-1) }, "‹"), grid,
+    el("button", { class: "arrow next", type: "button", "aria-label": "다음 문제", disabled: N.page >= pages - 1, onclick: () => nGo(1) }, "›")));
+}
+
+// ================= 약점 분석 =================
+let wClear = false;
+function shares(vals) { // 합이 100이 되도록 반올림
+  const tot = vals.reduce((a, b) => a + b, 0) || 1, raw = vals.map(v => v / tot * 100), out = raw.map(Math.floor);
+  let rest = 100 - out.reduce((a, b) => a + b, 0);
+  raw.map((v, i) => [v - out[i], i]).sort((a, b) => b[0] - a[0]).forEach(([, i]) => { if (rest > 0) { out[i]++; rest--; } });
+  return out;
+}
+function wDraw() {
+  const host = $("#w-body"); host.textContent = "";
+  const all = Object.keys(TOPICS).map(k => ({ tp: +k, t: TOPICS[k], w: weak[k] || [0, 0, 0] }));
+  const totN = all.reduce((s, r) => s + r.w[1], 0), totWrong = all.reduce((s, r) => s + r.w[0], 0);
+  if (!totN) { host.append(el("div", { class: "card" }, el("p", { class: "empty" }, "아직 채점한 문제가 없습니다. 문제를 풀면 파트별로 틀린 횟수를 모아 약한 부분을 계산합니다."), el("div", { class: "row" }, el("a", { class: "btn primary", href: "#practice" }, "문제 풀러 가기")))); return; }
+  if (!totWrong) { host.append(el("div", { class: "card" }, el("p", {}, "지금까지 채점한 " + totN + "문항을 모두 맞혔습니다. 틀린 문제가 생기면 여기에 약점 비중이 나타납니다."))); return; }
+  const rows = all.filter(r => r.w[2] > 0).sort((a, b) => b.w[2] - a.w[2] || b.w[0] / b.w[1] - a.w[0] / a.w[1]);
+  const pc = shares(rows.map(r => r.w[2])); rows.forEach((r, i) => { r.pc = pc[i]; });
+  const repeat = {}; notes.concat(...exams.map(x => x.wrong)).forEach(x => { if (x.n >= 2) { const t = topicOf(x.q); repeat[t] = (repeat[t] || 0) + 1; } });
+  const secW = SECS.map(s => rows.filter(r => r.t.sec === s).reduce((a, r) => a + r.w[2], 0)), secPc = shares(secW);
+  const top = rows[0], top3 = rows.slice(0, 3).reduce((a, r) => a + r.pc, 0);
+  const shape = top.pc >= 40 ? "오답이 한 파트에 몰려 있어서, 이 파트만 정리해도 점수가 가장 크게 오릅니다."
+    : top3 >= 65 ? "상위 " + Math.min(3, rows.length) + "개 파트가 약점의 " + top3 + "%를 차지합니다. 이 파트들 위주로 보면 됩니다."
+    : "오답이 여러 파트에 퍼져 있습니다. 한 파트를 깊게 보기보다 비중 순서대로 넓게 훑는 쪽이 맞습니다.";
+  host.append(el("div", { class: "card" },
+    el("h2", {}, "가장 약한 부분: " + top.t.name + " (" + top.pc + "%)"),
+    el("p", {}, "채점한 " + totN + "문항 중 " + totWrong + "문항을 틀렸습니다(정답률 " + Math.round((1 - totWrong / totN) * 100) + "%). " + shape),
+    SECS.length > 1 ? el("p", {}, UNIT + "별 약점 비중은 " + SECS.map((s, i) => secShort(s) + " " + secPc[i] + "%").join(", ") + "입니다.") : "",
+    totN < 30 ? el("p", { class: "small" }, "채점한 문제가 " + totN + "개뿐이라 비중이 크게 바뀔 수 있습니다. 30문제 넘게 풀면 안정됩니다.") : "",
+    el("p", { class: "small" }, "계산 방식: 파트별 가중 오답 ÷ 전체 가중 오답. 처음 틀리면 1, 오답노트에 있던 문제를 다시 틀리면 2로 셉니다.")));
+  // 보완 계획
+  const plan = rows.filter((r, i) => i < 3 && (i === 0 || r.pc >= 8));
+  host.append(el("h2", { class: "h" }, "보완 계획"));
+  plan.forEach((r, i) => host.append(el("div", { class: "card plan" },
+    el("div", { class: "row between wrap" }, el("h3", {}, (i + 1) + "순위 · " + r.t.name), el("span", { class: "share" }, "복습 비중 " + r.pc + "%")),
+    el("div", { class: "q-meta" }, pill(SEC_NAME[r.t.sec]), pill("오답 " + r.w[0] + " / 채점 " + r.w[1]), pill("오답률 " + Math.round(r.w[0] / r.w[1] * 100) + "%"), repeat[r.tp] ? pill("반복해서 틀린 문제 " + repeat[r.tp] + "개", "hot") : ""),
+    el("p", {}, el("b", {}, "어떤 내용인가  "), r.t.what),
+    el("p", {}, el("b", {}, "보완할 점  "), r.t.fix),
+    el("p", {}, el("b", {}, "얼마나  "), "복습 시간의 " + r.pc + "%, 20문제를 푼다면 약 " + Math.max(1, Math.round(r.pc / 5)) + "문제를 이 파트에 쓰면 됩니다."),
+    el("div", { class: "row" }, el("button", { class: "btn primary", type: "button", onclick: () => focusTopic(r.tp) }, "이 파트만 집중 연습")))));
+  const rest = rows.filter(r => !plan.includes(r));
+  if (rest.length) host.append(el("p", { class: "small" }, "나머지 " + rest.reduce((a, r) => a + r.pc, 0) + "%: " + rest.map(r => r.t.name + " " + r.pc + "%").join(", ")));
+  // 전체 표
+  host.append(el("h2", { class: "h" }, "파트별 약점 비중"));
+  host.append(el("div", { class: "card" }, rows.map(r => el("div", { class: "wrow" },
+    el("button", { class: "link wl", type: "button", title: "이 파트만 집중 연습", onclick: () => focusTopic(r.tp) }, r.t.name),
+    el("span", { class: "bt" }, el("span", { class: "bf bad", style: "width:" + Math.round(r.pc / rows[0].pc * 100) + "%" })),
+    el("span", { class: "bv" }, r.pc + "%"),
+    el("span", { class: "meta" }, secShort(r.t.sec) + " · 오답 " + r.w[0] + " / 채점 " + r.w[1] + " · 오답률 " + Math.round(r.w[0] / r.w[1] * 100) + "%")))));
+  const clean = all.filter(r => r.w[1] > 0 && !r.w[2]), never = all.filter(r => !r.w[1]);
+  if (clean.length) host.append(el("p", { class: "small" }, "틀린 적 없는 파트: " + clean.map(r => r.t.name + "(" + r.w[1] + "문항)").join(", ")));
+  if (never.length) host.append(el("p", { class: "small" }, "아직 안 풀어 본 파트: " + never.map(r => r.t.name).join(", ")));
+  host.append(el("div", { class: "row end" }, el("button", { class: "btn", type: "button", onclick: () => { wClear = true; wDraw(); } }, "분석 기록 초기화")));
+  if (wClear) host.append(el("div", { class: "confirm" }, el("p", {}, "파트별 채점 기록을 지우고 처음부터 다시 셉니다. 오답노트는 그대로 남습니다."),
+    el("div", { class: "row" }, el("button", { class: "btn danger", type: "button", onclick: () => { weak = {}; store.set(K("weak"), weak); wClear = false; wDraw(); } }, "초기화"), el("button", { class: "btn", type: "button", onclick: () => { wClear = false; wDraw(); } }, "취소"))));
+}
+
+// ================= 라우팅·단축키 =================
+const VIEWS = ["home", "practice", "exam", "notes", "weak"];
+function route() {
+  let v = location.hash.replace("#", ""); if (!VIEWS.includes(v)) v = "home";
+  VIEWS.forEach(x => { $("#v-" + x).hidden = x !== v; const a = $('nav a[href="#' + x + '"]'); if (a) a.classList.toggle("on", x === v); });
+  if (v === "practice") { pFilters(); if (!P.cur) pNext(); else pDraw(); }
+  if (v === "exam") eDraw();
+  if (v === "notes") nDraw();
+  if (v === "weak") { wClear = false; wDraw(); }
+  if (v === "home") $("#h-resume").hidden = !(E && !E.done && E.endAt > Date.now());
+}
+document.addEventListener("keydown", e => {
+  const tag = (e.target.tagName || "").toLowerCase();
+  if (tag === "textarea" || tag === "input" || e.metaKey || e.ctrlKey || e.altKey) return;
+  const v = VIEWS.find(x => !$("#v-" + x).hidden), arrow = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
+  if (/^[1-5]$/.test(e.key)) {
+    const b = $("#v-" + v + " .q .opt[data-i='" + (Number(e.key) - 1) + "']:not([disabled])");
+    if (b && !b.closest(".review")) { b.click(); e.preventDefault(); }
+  } else if (e.key === "Enter" && tag !== "button" && tag !== "a") {
+    const b = v === "practice" ? $("#p-next") : v === "notes" ? $("#n-next") : null; if (b) { b.click(); e.preventDefault(); }
+  } else if (arrow && v === "exam" && E && !E.done) eGo(E.idx + arrow);
+  else if (arrow && v === "notes" && !N.on) { const b = $("#n-pager .arrow." + (arrow > 0 ? "next" : "prev") + ":not([disabled])"); if (b) b.click(); }
+});
+window.addEventListener("hashchange", route);
+// 처음 화면·상단 문구를 팩에서 채운다
+(function fillFromPack() {
+  const c = can(0), made = [c.combo && "진술 조합", c.case && "사례 연결", c.term && "용어 정의"].concat(SEQ.map(s => s.name), c.num && "그림 수치", c.chan && !SEQ.length && !c.num && "특징 분류").filter(Boolean);
+  document.title = PACK.title; $("#h-brand").textContent = PACK.brand; $("#h-title").textContent = PACK.heading || PACK.title;
+  $("#h-intro").append((PACK.intro ? PACK.intro + " " : "") + "고정 문제 ", el("b", {}, PACK.mc.length + PACK.ox.length + PACK.sa.length), "개" + (made.length ? "에 더해, " + made.join("·") + " 문제는 풀 때마다 새로 만들어집니다." : "가 들어 있습니다."));
+  $("#h-unit").textContent = UNIT;
+  SECS.forEach(s => { const x = PACK.sections[s]; $("#h-scope").append(el("div", {}, el("b", {}, x.full || x.name), x.desc ? el("span", {}, x.desc) : "")); });
+})();
+badge(); route();
+
+</script>
+</body>
+</html>
